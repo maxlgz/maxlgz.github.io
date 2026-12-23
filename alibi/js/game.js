@@ -176,7 +176,7 @@ const key = (r, c) => `${r},${c}`;
 const fem = (p, m, f) => (p && p.gender === 'f' ? f : m);
 
 export function mountGame(root, opts = {}) {
-  const { level: raw, onExit, onSolved, onNext, onHelp, persist = true, exitLabel = 'Retour', guide = null } = opts;
+  const { level: raw, onExit, onSolved, onNext, onHelp, persist = true, saveAs = null, exitLabel = 'Retour', guide = null } = opts;
   const level = prepare(raw);
   // Dimensions (plan carré : size ; plan rectangulaire : rows × cols).
   const R = level.rows ?? level.size;
@@ -195,7 +195,9 @@ export function mountGame(root, opts = {}) {
     return col ? `--pc:${col.main};--pcp:${col.pastel};--pcd:${col.dark}` : '';
   };
   const roomsByKey = Object.fromEntries((level.rooms || []).map((r) => [r.key, r]));
-  const saveKey = `alibi:save:${raw.id || 'sans-id'}`;
+  // `saveAs` : autre emplacement que celui du niveau (essai depuis l'éditeur : sessionStorage).
+  const saveKey = saveAs?.key ?? `alibi:save:${raw.id || 'sans-id'}`;
+  const saveStore = saveAs?.store ?? 'local';
   const sig = signature(raw);
   // Variantes (champ `twist` du niveau) : rien ne change sur un niveau classique.
   const tw = guide ? { liar: false, weapon: false } : twistOf(raw);
@@ -221,6 +223,9 @@ export function mountGame(root, opts = {}) {
   let modal = null;
   let destroyed = false;
   let lastPointerType = 'mouse';
+  let accuseState = { murderer: null, tried: [] }; // avancement de l'accusation en cours
+  let live = false; // vrai une fois l'écran monté : chaque rendu écrit alors la partie
+  let guarded = false; // confirmation du navigateur avant de quitter la page
 
   // Enquête guidée : le guide peut refuser une action hors sujet (il renvoie alors un rappel).
   function gate(action) {
@@ -235,8 +240,9 @@ export function mountGame(root, opts = {}) {
   const emit = (ev, data) => { if (guide) { try { guide.emit(ev, data); } catch (err) { console.warn(err); } } };
 
   // ---------- reprise ----------
-  const saved = persist ? readJSON(saveKey, null) : null;
+  const saved = persist ? readJSON(saveKey, null, saveStore) : null;
   let resumed = false;
+  let savedStage = null; // accusation ou étape de l'arme interrompue
   if (saved && saved.sig === sig && saved.placements) {
     st = {
       placements: saved.placements || {},
@@ -253,7 +259,13 @@ export function mountGame(root, opts = {}) {
     }
     history = Array.isArray(saved.history) ? saved.history.slice(-80) : [];
     if (saved.selected && byId[saved.selected]) selected = saved.selected;
-    resumed = true;
+    if (saved.mode === 'cross' || saved.mode === 'erase') mode = saved.mode;
+    if (Array.isArray(saved.wrong)) wrong = new Map(saved.wrong.filter(([id]) => byId[id]).map(([id, lines]) => [id, new Set(lines)]));
+    if (Array.isArray(saved.hintSeen)) hintSeen = saved.hintSeen.filter((id) => byId[id]);
+    if (Array.isArray(saved.hintCounted)) hintCounted = new Set(saved.hintCounted.filter((id) => byId[id]));
+    savedStage = saved.stage || null;
+    // Un dossier seulement ouvert (rien de fait) repart comme neuf, avec son introduction.
+    resumed = hasMarks() || st.seconds > 0 || st.hints > 0 || st.errors > 0;
   }
 
   // ---------- DOM ----------
@@ -445,13 +457,35 @@ export function mountGame(root, opts = {}) {
     render();
     save();
   }
+  function hasMarks() {
+    return [st.placements, st.notes, st.crosses].some((o) => Object.keys(o).length > 0);
+  }
+  function stageSnapshot() {
+    if (phase === 'accuse') return { phase, ...accuseState };
+    if (phase === 'weapon' && weaponState) {
+      const { murdererId, liarId, choice, done, skipped } = weaponState;
+      return { phase, murderer: murdererId, liar: liarId, choice, done, skipped };
+    }
+    return null;
+  }
   function save() {
     if (!persist || phase === 'won' || destroyed) return;
     writeJSON(saveKey, {
       sig, placements: st.placements, notes: st.notes, crosses: st.crosses,
       seconds: st.seconds, hints: st.hints, errors: st.errors,
-      selected, history: history.slice(-80), at: Date.now(),
-    });
+      selected, mode, wrong: [...wrong].map(([id, lines]) => [id, [...lines]]),
+      hintSeen, hintCounted: [...hintCounted], stage: stageSnapshot(),
+      history: history.slice(-80), at: Date.now(),
+    }, saveStore);
+  }
+  // Partie en cours : le navigateur demande confirmation avant de recharger ou de fermer la page
+  // (geste « tirer pour rafraîchir », par exemple). La navigation interne par # n'est pas concernée.
+  const onBeforeUnload = (e) => { e.preventDefault(); e.returnValue = ''; };
+  function syncGuard() {
+    const need = !destroyed && phase !== 'won' && hasMarks();
+    if (need === guarded) return;
+    guarded = need;
+    window[need ? 'addEventListener' : 'removeEventListener']('beforeunload', onBeforeUnload);
   }
   // `kind` : 'idle' = consigne d'attente (affichée seulement sur grand écran) ;
   // 'long' = message à lire plus longtemps (bulle ~5 s au lieu de ~3 s sur téléphone).
@@ -570,6 +604,9 @@ export function mountGame(root, opts = {}) {
     tools.cross.disabled = !playing;
     tools.erase.disabled = !playing;
     tools.hint.querySelector('.count').textContent = st.hints ? String(st.hints) : '';
+    // Tout changement d'état passe par ici : on écrit aussitôt, sans attendre la fermeture de la page.
+    syncGuard();
+    if (live) save();
     emit('render');
   }
 
@@ -732,7 +769,6 @@ export function mountGame(root, opts = {}) {
     play('erase');
     commit(() => { st.placements = {}; st.notes = {}; st.crosses = {}; st.seconds = 0; st.hints = 0; st.errors = 0; });
     resetHintSeen();
-    tickCount = 0;
     mode = null;
     render();
     renderTimer();
@@ -914,6 +950,7 @@ export function mountGame(root, opts = {}) {
     try { ev = evaluate(level, st.placements); } catch (err) { console.warn(err); setStatus('Vérification impossible.', 'error'); return; }
     if (ev.ok) {
       closeHelp({ redraw: false });
+      accuseState = { murderer: null, tried: [] };
       phase = 'accuse';
       render();
       renderTimer();
@@ -963,7 +1000,7 @@ export function mountGame(root, opts = {}) {
   function openAccuse(ev) {
     const suspects = people.filter((p) => !p.victim);
     const victim = people.find((p) => p.victim);
-    let murdererId = null;
+    let murdererId = accuseState.murderer;
     modal = openModal((body, close) => {
       let msg = null;
       const drawCulprit = () => {
@@ -997,9 +1034,10 @@ export function mountGame(root, opts = {}) {
       const miss = (b, text) => {
         play('accuseWrong');
         st.errors++;
-        save();
         b.classList.add('nope');
         b.disabled = true;
+        accuseState.tried.push(b.dataset.s ? `s:${b.dataset.s}` : `l:${b.dataset.l}`);
+        save();
         msg.textContent = `${text} Erreurs : ${st.errors}.`;
         msg.dataset.tone = 'error';
       };
@@ -1021,14 +1059,20 @@ export function mountGame(root, opts = {}) {
         if (g !== true) { msg.textContent = g; msg.dataset.tone = 'hint'; return; }
         if (id === ev.murderer) {
           murdererId = id;
-          if (tw.liar && ev.liar) { play('ready'); drawLiar(); return; }
+          if (tw.liar && ev.liar) { accuseState.murderer = id; save(); play('ready'); drawLiar(); return; }
           finish(null);
           return;
         }
         const p = byId[id];
         miss(b, `Mauvaise piste : ${p.name} n’était pas seul${fem(p, '', 'e')} avec la victime.`);
       });
-      drawCulprit();
+      // Reprise après rechargement : même question, mauvaises réponses toujours écartées.
+      if (tw.liar && murdererId && murdererId === ev.murderer) drawLiar(); else drawCulprit();
+      body.querySelectorAll('[data-s], [data-l]').forEach((b) => {
+        if (!accuseState.tried.includes(b.dataset.s ? `s:${b.dataset.s}` : `l:${b.dataset.l}`)) return;
+        b.classList.add('nope');
+        b.disabled = true;
+      });
     }, { label: 'Qui est le coupable ?', onCancel: backToPlay });
   }
   function backToPlay() {
@@ -1119,7 +1163,7 @@ export function mountGame(root, opts = {}) {
   const thumbBox = (o) => { const w = o.w || 1, h = o.h || 1, m = Math.max(w, h); return `width:${Math.round(64 * w / m)}px;height:${Math.round(64 * h / m)}px`; };
   function win(murdererId, { liarId = null, weapon = null } = {}) {
     phase = 'won';
-    if (persist) removeKey(saveKey);
+    if (persist) writeJSON(saveKey, undefined, saveStore);
     render();
     renderTimer();
     const result = { seconds: st.seconds, hints: st.hints, errors: st.errors };
@@ -1451,11 +1495,10 @@ export function mountGame(root, opts = {}) {
   document.addEventListener('visibilitychange', onVis);
   const onUnload = () => save();
   window.addEventListener('pagehide', onUnload);
-  let tickCount = 0;
   const timer = setInterval(() => {
     if (phase === 'play' && !document.hidden) {
       st.seconds++;
-      if (++tickCount % 5 === 0) save();
+      save();
     }
     renderTimer();
   }, 1000);
@@ -1479,23 +1522,49 @@ export function mountGame(root, opts = {}) {
       },
     });
   }
+  // Accusation ou étape de l'arme interrompue par un rechargement : on y revient directement.
+  function resumeStage(stage) {
+    if (!stage || Object.keys(st.placements).length !== count) return false;
+    let ev = null;
+    try { ev = evaluate(level, st.placements); } catch (err) { console.warn(err); }
+    if (!ev || !ev.ok) return false;
+    if (stage.phase === 'accuse') {
+      accuseState = { murderer: stage.murderer || null, tried: Array.isArray(stage.tried) ? stage.tried : [] };
+      phase = 'accuse';
+      render();
+      renderTimer();
+      openAccuse(ev);
+      return true;
+    }
+    if (stage.phase !== 'weapon' || !tw.weapon || !byId[stage.murderer]) return false;
+    startWeapon(stage.murderer, stage.liar || null);
+    if (stage.done && phase === 'weapon') {
+      weaponState.choice = stage.choice;
+      weaponState.ok = !stage.skipped && stage.choice === weaponState.answer;
+      endWeapon(!!stage.skipped);
+    }
+    return true;
+  }
+  const resumedMessage = () => setStatus(`Partie reprise (${formatTime(st.seconds)}). Bonne enquête !`);
+
   render();
   renderTimer();
   if (guide) {
     setStatus('', '', 'idle');
   } else {
-    if (resumed) setStatus(`Partie reprise (${formatTime(st.seconds)}). Bonne enquête !`);
+    if (resumed) resumedMessage();
     else {
       setStatus(settings.oneTap
         ? 'Choisissez un personnage, puis touchez une case pour l’y poser. Appui long : note au crayon.'
         : 'Choisissez un personnage. Toucher une case = note au crayon ; appui long = poser.', '', 'idle');
     }
     // Enquête spéciale : la règle de la variante s'affiche à chaque ouverture, même en reprise.
-    if ((!resumed && (level.intro || rect)) || twistKeys.length) {
+    if (!resumeStage(savedStage) && ((!resumed && (level.intro || rect)) || twistKeys.length)) {
       phase = 'intro';
       render();
       renderTimer();
-      const start = () => { modal = null; if (phase === 'intro') { phase = 'play'; render(); renderTimer(); } };
+      // La fenêtre masque la bulle « Partie reprise » : on la remontre à sa fermeture.
+      const start = () => { modal = null; if (phase === 'intro') { phase = 'play'; render(); renderTimer(); if (resumed) resumedMessage(); } };
       modal = openModal((body, close) => {
         body.innerHTML = `<div class="modal-kicker">${twistKeys.length ? 'Enquête spéciale' : 'Dossier ouvert'}</div>
           <h2>${esc(level.title || 'Enquête')}</h2>
@@ -1507,12 +1576,14 @@ export function mountGame(root, opts = {}) {
       }, { label: 'Introduction', onCancel: start });
     }
   }
+  live = true;
 
   return {
     destroy() {
       if (destroyed) return;
       save();
       destroyed = true;
+      syncGuard();
       stopAmbience();
       clearInterval(timer);
       cancelPress();

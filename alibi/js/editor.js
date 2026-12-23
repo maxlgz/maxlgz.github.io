@@ -330,7 +330,13 @@ export function mountEditor(root, { level = null, onTest, onExit } = {}) {
     updateDirty();
     if (rp) renderPanel();
   }
-  function updateDirty() { $('.ed-dirty').textContent = isDirty() ? '● modifications non enregistrées' : ''; }
+  // Modifications non enregistrées : le navigateur demande confirmation avant de recharger ou fermer.
+  const onBeforeUnload = (e) => { e.preventDefault(); e.returnValue = ''; };
+  function updateDirty() {
+    const dirty = isDirty();
+    $('.ed-dirty').textContent = dirty ? '● modifications non enregistrées' : '';
+    window[dirty ? 'addEventListener' : 'removeEventListener']('beforeunload', onBeforeUnload);
+  }
 
   /* ---- interactions plateau ---- */
   function applyCell(r, c) {
@@ -1040,6 +1046,7 @@ export function mountEditor(root, { level = null, onTest, onExit } = {}) {
   return {
     destroy() {
       destroyed = true;
+      window.removeEventListener('beforeunload', onBeforeUnload);
       if (isListening()) stopAmbience();
       timers.forEach((t) => clearTimeout(t));
       timers.clear();
