@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alibi — planche des animaux</title>
+<!-- Planche de présentation : les dessins de js/art-animals.js, avant leur entrée dans le jeu.
+     ?theme=dark pour le thème sombre. -->
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../theme-dark.css">
+<style>
+  .planche { max-width: 880px; margin: 0 auto; padding: 18px 0 40px; }
+  .planche h1 { margin: 0 0 2px; font: 700 30px/1.15 var(--display); }
+  .planche h2 { margin: 0 0 4px; font: 700 22px/1.2 var(--display); }
+  .planche p { margin: 0 0 12px; color: var(--ink-soft); font-size: 14px; }
+  .planche section { padding: 14px 12px; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+  .fiche { padding: 10px 9px 12px; background: var(--paper-3); border: 3px solid var(--edge, var(--ink)); border-radius: 16px; }
+  #grands { grid-template-columns: 1fr 1fr; }
+  .fiche.large { grid-column: span 2; }
+  .tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .nom { font: 700 17px/1.1 var(--display); }
+  .role { flex: none; padding: 3px 9px; border: 2px solid #1F2147; border-radius: 999px; color: #1F2147; background: #DED8EA; font: 700 11.5px/1.2 var(--display); }
+  .role.occ { background: #4FCFA3; }
+  .vues { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px; }
+  .vue { position: relative; flex: none; border-radius: 7px; overflow: hidden; box-shadow: 0 0 0 2px #1F2147; }
+  .vue svg { display: block; }
+  .vue .case { position: absolute; }
+  .vue .dessin { position: absolute; inset: 0; padding: 0.6%; }
+  .vue .dessin svg { width: 100%; height: 100%; }
+  .vue .token { position: absolute; }
+  .plans { display: grid; grid-template-columns: 6fr 5fr; gap: 22px; align-items: start; }
+  .plans h3 { margin: 0 0 10px; font: 700 18px/1.2 var(--display); }
+  .mini-grille { display: flex; flex-wrap: wrap; gap: 9px; }
+</style>
+</head>
+<body>
+<main class="planche">
+  <section id="intro"><h1>Les animaux d'Alibi</h1><p>Dessins proposés : rien n'est encore dans le jeu. Trois tailles : 40, 72 et 120 px. « Bloquant » : personne ne s'y tient. « Occupable » : une personne peut s'y tenir.</p></section>
+  <section id="animaux-1"><h2>Animaux (1 sur 2)</h2><div class="grille"></div></section>
+  <section id="animaux-2"><h2>Animaux (2 sur 2)</h2><div class="grille"></div></section>
+  <section id="accessoires"><h2>Accessoires de zoo et de ferme</h2><div class="grille"></div>
+    <h2 style="margin-top:20px">Grands formats, sur plusieurs cases</h2><div class="grille" id="grands"></div></section>
+  <section id="situation"><h2>En situation</h2><p>Deux plans d'exemple, à l'échelle d'un vrai niveau.</p>
+    <div class="plans"><div><h3>Le zoo (6 × 6)</h3><div id="zoo"></div></div><div><h3>La ferme (5 × 5)</h3><div id="ferme"></div></div></div></section>
+  <section id="mini"><h2>Tous les dessins à 40 px</h2><div class="mini-grille"></div></section>
+</main>
+
+<script type="module">
+import { objectSVG, ANIMAL_OBJECTS } from '../js/art-animals.js';
+import { floorCSS } from '../js/art.js';
+import { createBoard, tokenHTML } from '../js/board.js';
+import { personColor } from '../js/palette.js';
+
+if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+
+const SOL = {
+  lion: 'sand', tiger: 'grass', elephant: 'sand', giraffe: 'grass', zebra: 'sand', hippo: 'dirt', rhino: 'sand', monkey: 'grass',
+  gorilla: 'grass', panda: 'grass', bear: 'stone', kangaroo: 'sand', crocodile: 'sand', snake: 'sand', turtle: 'sand', flamingo: 'grass',
+  parrot: 'deck', penguin: 'ice', sealion: 'ice', dolphin: 'stone', peacock: 'cobble', ostrich: 'sand', wolf: 'snow', fox: 'grass',
+  camel: 'sand', pig: 'dirt', cow: 'grass', sheep: 'grass', pen: 'grass', feeder: 'dirt', trough: 'dirt', bucket: 'concrete',
+  pool: 'grass', perch: 'deck', kennel: 'grass', monkeyrock: 'grass',
+};
+const TEMOIN = { id: 'A', name: 'Agathe', gender: 'f', look: { skin: 3, hair: 7, hairColor: 2, accessory: 'hat', bg: 6 } };
+const maj = (s) => s[0].toUpperCase() + s.slice(1);
+
+/** Un dessin posé sur son sol, à `px` pixels par case ; un pion dessus si `pion` ([colonne, ligne]). */
+function vue(type, w, h, px, pion) {
+  const v = document.createElement('div');
+  v.className = 'vue';
+  v.style.cssText = `width:${w * px}px;height:${h * px}px`;
+  for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) {
+    const k = document.createElement('div');
+    k.className = 'case';
+    k.style.cssText = `left:${c * px}px;top:${r * px}px;width:${px}px;height:${px}px;background:${floorCSS(SOL[type])}`;
+    v.append(k);
+  }
+  const d = document.createElement('div');
+  d.className = 'dessin';
+  d.innerHTML = objectSVG(type, { w, h });
+  v.append(d);
+  if (pion) {
+    const t = Math.round(px * 0.72), b = document.createElement('div');
+    b.innerHTML = tokenHTML(TEMOIN, { size: t, color: personColor(3) });
+    const jeton = b.firstElementChild;
+    jeton.style.setProperty('--tok', `${t}px`);
+    jeton.style.left = `${pion[0] * px + (px - t) / 2}px`;
+    jeton.style.top = `${pion[1] * px + (px - t) / 2}px`;
+    v.append(jeton);
+  }
+  return v;
+}
+
+function fiche(type, vues, { titre, large } = {}) {
+  const o = ANIMAL_OBJECTS[type], f = document.createElement('article');
+  f.className = 'fiche' + (large ? ' large' : '');
+  f.innerHTML = `<div class="tete"><span class="nom">${titre || maj(o.n)}</span><span class="role${o.occ ? ' occ' : ''}">${o.occ ? `occupable : « ${o.on} »` : 'bloquant'}</span></div><div class="vues"></div>`;
+  f.lastElementChild.append(...vues);
+  return f;
+}
+
+const tous = Object.keys(ANIMAL_OBJECTS), animaux = tous.filter((t) => ANIMAL_OBJECTS[t].kind === 'animal'), decor = tous.filter((t) => !animaux.includes(t));
+const simple = (t) => ANIMAL_OBJECTS[t].sizes.some(([w, h]) => w * h === 1);
+const trois = (t, w = 1, h = 1) => [40, 72, 120].map((px) => vue(t, w, h, px));
+const grille = (id) => document.querySelector(`#${id} .grille`);
+
+animaux.forEach((t, i) => {
+  const occ = ANIMAL_OBJECTS[t].occ;
+  grille(i < 14 ? 'animaux-1' : 'animaux-2').append(fiche(t, occ ? [...trois(t), vue(t, 1, 1, 120, [0, 0])] : trois(t), { large: occ }));
+});
+for (const t of decor.filter(simple)) {
+  const occ = ANIMAL_OBJECTS[t].occ;
+  grille('accessoires').append(fiche(t, occ ? [...trois(t), vue(t, 1, 1, 120, [0, 0])] : trois(t), { large: occ }));
+}
+const grands = tous.flatMap((t) => ANIMAL_OBJECTS[t].sizes.map(([w, h]) => [t, w, h])).filter(([, w, h]) => w * h > 1);
+const debout = ([, w, h]) => (h > w ? 1 : 0);
+for (const [t, w, h] of [...grands.filter((x) => !debout(x) && x[0] !== 'trough' && !ANIMAL_OBJECTS[x[0]].occ), ...grands.filter(debout), ...grands.filter((x) => !debout(x) && (x[0] === 'trough' || ANIMAL_OBJECTS[x[0]].occ))]) {
+  const occ = ANIMAL_OBJECTS[t].occ, px = 120;
+  const v = [vue(t, w, h, 40), vue(t, w, h, 72), vue(t, w, h, px)];
+  if (occ) v.push(vue(t, w, h, px, [w - 1, h - 1]));
+  document.getElementById('grands').append(fiche(t, v, { titre: `${maj(ANIMAL_OBJECTS[t].n)} ${w} × ${h}`, large: w > 1 && (occ || t === 'trough') }));
+}
+for (const t of tous) for (const [w, h] of ANIMAL_OBJECTS[t].sizes) {
+  document.querySelector('.mini-grille').append(vue(t, w, h, 40));
+}
+
+// ------------------------------------------------------------------ deux plans d'exemple
+const P = (id, name, gender, look) => ({ id, name, gender, look, clues: [] });
+const GENS = [
+  TEMOIN,
+  P('B', 'Bruno', 'm', { skin: 2, hair: 9, hairColor: 5, accessory: 'none', bg: 7 }),
+  P('C', 'Colette', 'f', { skin: 1, hair: 0, hairColor: 3, accessory: 'scarf', bg: 2 }),
+  P('D', 'Dario', 'm', { skin: 5, hair: 2, hairColor: 4, accessory: 'moustache', bg: 0 }),
+  P('E', 'Élise', 'f', { skin: 0, hair: 9, hairColor: 5, accessory: 'bow', bg: 1 }),
+  P('F', 'Fernand', 'm', { skin: 4, hair: 3, hairColor: 6, accessory: 'beard', bg: 5 }),
+];
+const ob = (type, r, c, w = 1, h = 1) => ({ type, r, c, w, h });
+
+function plan(id, niveau, places) {
+  const { el, cells, level } = createBoard({ id, title: id, ...niveau });
+  // createBoard ne connaît pas encore ces dessins : on les pose à la place de l'image de repli.
+  for (const o of el.querySelectorAll('.board-object')) {
+    const t = o.dataset.type, [w, h] = (({ w = 1, h = 1 }) => [w, h])(level.objects[[...o.parentNode.children].indexOf(o)]);
+    if (ANIMAL_OBJECTS[t]) o.innerHTML = objectSVG(t, { w, h });
+  }
+  niveau.people.forEach((p, i) => { const [r, c] = places[i]; cells[r][c].querySelector('.cell-layer').innerHTML = tokenHTML(p); });
+  document.getElementById(id).append(el);
+}
+
+plan('zoo', {
+  size: 6,
+  rooms: [
+    { key: 'a', name: 'Savane', floor: 'sand' }, { key: 'b', name: 'Banquise', floor: 'ice' }, { key: 'c', name: 'Allée', floor: 'cobble' },
+    { key: 'd', name: 'Jungle', floor: 'grass' }, { key: 'e', name: 'Plaine', floor: 'dirt' },
+  ],
+  roomMap: ['aaabbb', 'aaabbb', 'aaccbb', 'ddccee', 'ddceee', 'ddceee'],
+  objects: [
+    ob('giraffe', 0, 0, 1, 2), ob('elephant', 0, 1, 2, 1), ob('lion', 2, 1), ob('penguin', 0, 3), ob('pool', 0, 4, 2, 2), ob('sealion', 2, 5),
+    ob('bucket', 2, 4), ob('peacock', 2, 3), ob('bench', 4, 2, 1, 2), ob('monkeyrock', 3, 0), ob('monkey', 4, 0), ob('tiger', 5, 1), ob('palm', 5, 0),
+    ob('pen', 3, 4, 2, 1), ob('zebra', 5, 5), ob('camel', 4, 4), ob('kangaroo', 4, 3), ob('trough', 5, 4),
+  ],
+  people: GENS,
+}, [[0, 5], [1, 1], [2, 0], [3, 4], [4, 2], [5, 3]]);
+
+plan('ferme', {
+  size: 5,
+  rooms: [
+    { key: 'a', name: 'Étable', floor: 'wood' }, { key: 'b', name: 'Pré', floor: 'grass' }, { key: 'c', name: 'Cour', floor: 'dirt' },
+    { key: 'd', name: 'Grange', floor: 'concrete' }, { key: 'e', name: 'Mare', floor: 'sand' },
+  ],
+  roomMap: ['aabbb', 'aabbb', 'accbb', 'ddcee', 'ddcee'],
+  objects: [
+    ob('cow', 0, 1), ob('hay', 0, 0), ob('horse', 1, 0), ob('trough', 2, 0), ob('sheep', 0, 3), ob('tree', 0, 4), ob('sheep', 1, 2), ob('pen', 2, 3, 2, 1),
+    ob('fox', 2, 1), ob('feeder', 3, 0), ob('pig', 4, 1), ob('kennel', 3, 4), ob('pool', 4, 3, 2, 1), ob('barrel', 4, 0),
+  ],
+  people: GENS.slice(0, 5),
+}, [[0, 2], [1, 0], [2, 4], [3, 1], [4, 3]]);
+
+document.body.dataset.ready = '1';
+</script>
+</body>
+</html>
