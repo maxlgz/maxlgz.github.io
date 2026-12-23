@@ -576,7 +576,8 @@ export function mountEditor(root, { level = null, onTest, onExit } = {}) {
   }
 
   function tabObjects() {
-    const keys = Object.keys(OBJECTS);
+    const animals = Object.keys(OBJECTS).filter((t) => OBJECTS[t].kind === 'animal');
+    const keys = Object.keys(OBJECTS).filter((t) => OBJECTS[t].kind !== 'animal');
     const group = (title, list) => `<h3 class="ed-h3">${title}</h3><div class="ed-pal">${list.map((t) => `
       <button type="button" class="ed-palbtn" data-act="pal" data-t="${t}" aria-pressed="${S.objMode === 'put' && S.objTool.type === t}">
         <span class="ed-palimg">${objectSVG(t)}</span><span class="ed-paln">${esc(objLabel(t))}</span>
@@ -588,7 +589,8 @@ export function mountEditor(root, { level = null, onTest, onExit } = {}) {
         <span class="ed-lead ed-inline">${S.objects.length} objet${S.objects.length > 1 ? 's' : ''} sur le plateau</span></div>
       ${sz.length > 1 ? `<div class="ed-field"><span>Taille de « ${esc(objLabel(S.objTool.type))} »</span><div class="ed-seg" role="group">${sz.map(([w, h]) => `<button type="button" class="ed-btn" data-act="osize" data-w="${w}" data-h="${h}" aria-pressed="${S.objTool.w === w && S.objTool.h === h}">${w}×${h}</button>`).join('')}</div></div>` : ''}
       ${group('Occupables', keys.filter((t) => OBJECTS[t].occ))}
-      ${group('Bloquants', keys.filter((t) => !OBJECTS[t].occ))}`;
+      ${group('Bloquants', keys.filter((t) => !OBJECTS[t].occ))}
+      ${group('Animaux', animals)}`;
   }
 
   function lookStepper(p, i) {

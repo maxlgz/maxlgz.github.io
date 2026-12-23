@@ -36,6 +36,9 @@
 <h2>Objets du lot C (40 px et 72 px, jeton sur les occupables)</h2>
 <div class="wrap" id="lotc"></div>
 
+<h2>Animaux et accessoires (40 px et 72 px, jeton sur les occupables)</h2>
+<div class="wrap" id="animaux"></div>
+
 <h2>Objets multi-cases</h2>
 <div class="wrap" id="multis"></div>
 
@@ -47,8 +50,9 @@
 
 <script type="module">
 import { objectSVG, floorCSS, floorColor, avatarSVG, LOOK_OPTIONS } from '../js/art.js';
-import { OBJECTS } from '../js/engine.js';
+import { OBJECTS, OBJECT_SIZES } from '../js/engine.js';
 import { OBJECT_TYPES as LOT_C } from '../js/art-objects-c.js';
+import { OBJECT_TYPES as ANIMAUX } from '../js/art-animals.js';
 
 // ?theme=dark : planche sur fond sombre
 if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
@@ -63,7 +67,11 @@ const FLOOR_FOR = { tree:'grass', bush:'grass', rock:'gravel', plant:'parquet', 
   bench:'gravel', bed:'wood', deckchair:'sand', hammock:'grass', rug:'wood', bathtub:'tile', boat:'sand', car:'concrete', tent:'snow', stage:'deck',
   gondola:'asphalt', bumper:'metal', trampoline:'grass', ferris:'asphalt', candyfloss:'cobble', target:'grass', cage:'terrazzo', basket:'terrazzo',
   scale:'tile', firetruck:'asphalt', hydrant:'asphalt', extinguisher:'concrete', minecart:'cave', goldpile:'cave', drill:'cave', lantern:'dirt',
-  camera:'concrete', spotlight:'wood', backdrop:'wood', vanity:'carpet', sewing:'hex', dressform:'hex', ironing:'parquet', pouf:'hex' };
+  camera:'concrete', spotlight:'wood', backdrop:'wood', vanity:'carpet', sewing:'hex', dressform:'hex', ironing:'parquet', pouf:'hex',
+  lion:'sand', tiger:'grass', elephant:'sand', giraffe:'grass', zebra:'sand', hippo:'dirt', rhino:'sand', monkey:'grass', gorilla:'grass',
+  panda:'grass', bear:'stone', kangaroo:'sand', crocodile:'sand', snake:'sand', turtle:'sand', flamingo:'grass', parrot:'deck', penguin:'ice',
+  sealion:'ice', dolphin:'stone', peacock:'cobble', ostrich:'sand', wolf:'snow', fox:'grass', camel:'sand', pig:'dirt', cow:'grass', sheep:'grass',
+  pen:'grass', feeder:'dirt', trough:'dirt', bucket:'concrete', pool:'grass', perch:'deck', kennel:'grass', monkeyrock:'grass' };
 
 function board(type, w, h, cell, floor, token, gw = w, gh = h) {
   const b = document.createElement('div');
@@ -118,14 +126,17 @@ for (const t of [...BLOCK, ...OCC, 'mystere']) {
   singles.appendChild(item(t, ...nodes));
 }
 
-const lotc = document.getElementById('lotc');
-for (const t of LOT_C) {
-  const f = FLOOR_FOR[t] || 'wood', nodes = [board(t, 1, 1, 40, f), board(t, 1, 1, 72, f)];
-  if (OBJECTS[t].occ) nodes.push(board(t, 1, 1, 72, f, true));
-  lotc.appendChild(item(t, ...nodes));
+const tailles = (t) => OBJECT_SIZES[t] || [[1, 1]];
+for (const [id, lot] of [['lotc', LOT_C], ['animaux', ANIMAUX.filter((t) => tailles(t).some(([w, h]) => w * h === 1))]]) {
+  for (const t of lot) {
+    const f = FLOOR_FOR[t] || 'wood', nodes = [board(t, 1, 1, 40, f), board(t, 1, 1, 72, f)];
+    if (OBJECTS[t].occ) nodes.push(board(t, 1, 1, 72, f, true));
+    document.getElementById(id).appendChild(item(t, ...nodes));
+  }
 }
 
 const MULTI = [
+  ...ANIMAUX.flatMap((t) => tailles(t).filter(([w, h]) => w * h > 1).map(([w, h]) => [t, w, h])),
   ['ferris',2,2],['trampoline',2,2],['firetruck',2,1],['firetruck',3,1],['firetruck',1,2],['drill',2,1],['drill',1,2],
   ['backdrop',2,1],['backdrop',3,1],['backdrop',1,2],['ironing',2,1],['ironing',1,2],
   ['sofa',2,1],['sofa',1,2],['bench',2,1],['bench',1,2],['bed',1,2],['bed',2,1],['bed',2,2],['rug',2,1],['rug',1,2],['rug',2,2],

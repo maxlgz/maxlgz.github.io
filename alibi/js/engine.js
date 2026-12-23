@@ -118,6 +118,45 @@ export const OBJECTS = {
   sewing:       { occ: false, g: 'f', n: 'machine à coudre',   pl: 'machines à coudre' },
   dressform:    { occ: false, g: 'm', n: 'mannequin',          pl: 'mannequins' },
   ironing:      { occ: false, g: 'f', n: 'planche à repasser', pl: 'planches à repasser' },
+
+  // Animaux (`kind` : groupe à part dans l'éditeur)
+  lion:       { occ: false, g: 'm', n: 'lion',        pl: 'lions', kind: 'animal' },
+  tiger:      { occ: false, g: 'm', n: 'tigre',       pl: 'tigres', kind: 'animal' },
+  elephant:   { occ: false, g: 'm', n: 'éléphant',    pl: 'éléphants', kind: 'animal' },
+  giraffe:    { occ: false, g: 'f', n: 'girafe',      pl: 'girafes', kind: 'animal' },
+  zebra:      { occ: false, g: 'm', n: 'zèbre',       pl: 'zèbres', kind: 'animal' },
+  hippo:      { occ: false, g: 'm', n: 'hippopotame', pl: 'hippopotames', kind: 'animal' },
+  rhino:      { occ: false, g: 'm', n: 'rhinocéros',  pl: 'rhinocéros', kind: 'animal' },
+  monkey:     { occ: false, g: 'm', n: 'singe',       pl: 'singes', kind: 'animal' },
+  gorilla:    { occ: false, g: 'm', n: 'gorille',     pl: 'gorilles', kind: 'animal' },
+  panda:      { occ: false, g: 'm', n: 'panda',       pl: 'pandas', kind: 'animal' },
+  bear:       { occ: false, g: 'm', n: 'ours',        pl: 'ours', kind: 'animal' },
+  kangaroo:   { occ: false, g: 'm', n: 'kangourou',   pl: 'kangourous', kind: 'animal' },
+  crocodile:  { occ: false, g: 'm', n: 'crocodile',   pl: 'crocodiles', kind: 'animal' },
+  snake:      { occ: false, g: 'm', n: 'serpent',     pl: 'serpents', kind: 'animal' },
+  turtle:     { occ: false, g: 'f', n: 'tortue',      pl: 'tortues', kind: 'animal' },
+  flamingo:   { occ: false, g: 'm', n: 'flamant rose', pl: 'flamants roses', kind: 'animal' },
+  parrot:     { occ: false, g: 'm', n: 'perroquet',   pl: 'perroquets', kind: 'animal' },
+  penguin:    { occ: false, g: 'm', n: 'manchot',     pl: 'manchots', kind: 'animal' },
+  sealion:    { occ: false, g: 'f', n: 'otarie',      pl: 'otaries', kind: 'animal' },
+  dolphin:    { occ: false, g: 'm', n: 'dauphin',     pl: 'dauphins', kind: 'animal' },
+  peacock:    { occ: false, g: 'm', n: 'paon',        pl: 'paons', kind: 'animal' },
+  ostrich:    { occ: false, g: 'f', n: 'autruche',    pl: 'autruches', kind: 'animal' },
+  wolf:       { occ: false, g: 'm', n: 'loup',        pl: 'loups', kind: 'animal' },
+  fox:        { occ: false, g: 'm', n: 'renard',      pl: 'renards', kind: 'animal' },
+  camel:      { occ: true,  g: 'm', n: 'chameau',     pl: 'chameaux',     on: 'sur', kind: 'animal' },
+  pig:        { occ: false, g: 'm', n: 'cochon',      pl: 'cochons', kind: 'animal' },
+  cow:        { occ: false, g: 'f', n: 'vache',       pl: 'vaches', kind: 'animal' },
+  sheep:      { occ: false, g: 'm', n: 'mouton',      pl: 'moutons', kind: 'animal' },
+  // Accessoires de zoo et de ferme
+  pen:        { occ: true,  g: 'm', n: 'enclos',          pl: 'enclos',            on: 'dans' },
+  feeder:     { occ: false, g: 'f', n: 'mangeoire',       pl: 'mangeoires' },
+  trough:     { occ: false, g: 'm', n: 'abreuvoir',       pl: 'abreuvoirs' },
+  bucket:     { occ: false, g: 'm', n: 'seau de poissons', pl: 'seaux de poissons' },
+  pool:       { occ: true,  g: 'm', n: 'bassin',          pl: 'bassins',           on: 'dans' },
+  perch:      { occ: false, g: 'm', n: 'perchoir',        pl: 'perchoirs' },
+  kennel:     { occ: false, g: 'f', n: 'niche',           pl: 'niches' },
+  monkeyrock: { occ: true,  g: 'm', n: 'rocher à singes', pl: 'rochers à singes',  on: 'sur' },
 };
 
 // Tailles autorisées [w, h] par type (orientations listées) ; type absent = 1×1 seul.
@@ -137,6 +176,9 @@ export const OBJECT_SIZES = {
   // Lot C
   trampoline: [[1, 1], [2, 2]], firetruck: [[2, 1], [3, 1]], ferris: [[2, 2]], drill: [[2, 1]],
   backdrop: [[2, 1], [3, 1]], ironing: [[2, 1], [1, 2]],
+  // Animaux et accessoires
+  elephant: [[1, 1], [2, 1]], giraffe: [[1, 1], [1, 2]], crocodile: [[1, 1], [2, 1]], snake: [[1, 1], [2, 1]], dolphin: [[1, 1], [2, 1]],
+  pen: [[2, 1], [1, 2]], trough: [[1, 1], [2, 1]], pool: [[2, 1], [2, 2]],
 };
 
 export const FLOORS = ['grass', 'wood', 'parquet', 'tile', 'stone', 'carpet', 'sand', 'snow',
@@ -1015,7 +1057,7 @@ const H_ASPIRE = new Set(('hache hachoir haie haillon haine halage halle hall ha
   + 'hanche handball hangar hanneton harde hareng haricot harnais harpe hasard hâte hauban hausse haut hautbois hauteur '
   + 'havre hayon hennin héron héros hérisson hêtre heurtoir hibou hiboux hiérarchie hippie hobby hockey hollande homard '
   + 'honte hoquet horde hors hotte houblon houle houppe housse houx hublot huche huguenot huit hune hurlement hussard hutte').split(' '));
-function elides(s) {
+export function elides(s) {
   const w = String(s).trim();
   if (/^y[aeiouyàâéèêëîïôöùûü]/i.test(w)) return false; // « la yourte », « de Yasmine »
   if (VOWEL.test(w)) return true;

@@ -77,11 +77,11 @@ const P = id => L.people.find(p => p.id === id);
 const chk = (pl, id, clue) => checkClue(L, pl, P(id), clue);
 
 console.log('Catalogue et préparation');
-test('OBJECTS contient les 34 types du contrat d’origine et les 62 ajoutés, complets', () => {
+test('OBJECTS contient les 34 types du contrat d’origine et les 98 ajoutés, complets', () => {
   const ids = ['tree', 'bush', 'rock', 'plant', 'shelf', 'table', 'desk', 'counter', 'wardrobe', 'barrel', 'crate',
     'statue', 'fountain', 'piano', 'stove', 'fireplace', 'lamp', 'telescope', 'aquarium', 'well',
     'chair', 'armchair', 'sofa', 'stool', 'bench', 'bed', 'deckchair', 'hammock', 'rug', 'bathtub', 'boat', 'car', 'tent', 'stage'];
-  assert.equal(Object.keys(OBJECTS).length, 34 + 38 + 24);
+  assert.equal(Object.keys(OBJECTS).length, 34 + 38 + 24 + 36);
   for (const id of ids) {
     const o = OBJECTS[id];
     assert.ok(o, id);
@@ -1176,7 +1176,45 @@ test('objets : « de l’horloge », « l’herbier », mais « le hamac », « 
   assert.equal(strip(clueHTML(one, one.people[1], { t: 'beside', obj: 'hammock' })), 'Il était à côté du hamac.');
   assert.equal(strip(clueHTML(one, one.people[1], { t: 'dir', dir: 'S', of: { obj: 'hammock' } })), 'Il était sur une ligne en dessous de celle du hamac.');
   assert.equal(strip(clueHTML(one, one.people[1], { t: 'sees', obj: 'hammock', not: true })), 'Il ne voyait pas le hamac.');
-  assert.equal(Object.keys(OBJECTS).length, 34 + 38 + 24);
+  assert.equal(Object.keys(OBJECTS).length, 34 + 38 + 24 + 36);
+});
+
+test('animaux et accessoires : les 36 types, genres, élisions, pluriels et prépositions', () => {
+  // [au singulier défini avec « à côté », à l'indéfini, au pluriel]
+  const T = {
+    lion: ['du lion', "d'un lion", 'lions'], tiger: ['du tigre', "d'un tigre", 'tigres'],
+    elephant: ["de l'éléphant", "d'un éléphant", 'éléphants'], giraffe: ['de la girafe', "d'une girafe", 'girafes'],
+    zebra: ['du zèbre', "d'un zèbre", 'zèbres'], hippo: ["de l'hippopotame", "d'un hippopotame", 'hippopotames'],
+    rhino: ['du rhinocéros', "d'un rhinocéros", 'rhinocéros'], monkey: ['du singe', "d'un singe", 'singes'],
+    gorilla: ['du gorille', "d'un gorille", 'gorilles'], panda: ['du panda', "d'un panda", 'pandas'],
+    bear: ["de l'ours", "d'un ours", 'ours'], kangaroo: ['du kangourou', "d'un kangourou", 'kangourous'],
+    crocodile: ['du crocodile', "d'un crocodile", 'crocodiles'], snake: ['du serpent', "d'un serpent", 'serpents'],
+    turtle: ['de la tortue', "d'une tortue", 'tortues'], flamingo: ['du flamant rose', "d'un flamant rose", 'flamants roses'],
+    parrot: ['du perroquet', "d'un perroquet", 'perroquets'], penguin: ['du manchot', "d'un manchot", 'manchots'],
+    sealion: ["de l'otarie", "d'une otarie", 'otaries'], dolphin: ['du dauphin', "d'un dauphin", 'dauphins'],
+    peacock: ['du paon', "d'un paon", 'paons'], ostrich: ["de l'autruche", "d'une autruche", 'autruches'],
+    wolf: ['du loup', "d'un loup", 'loups'], fox: ['du renard', "d'un renard", 'renards'],
+    camel: ['du chameau', "d'un chameau", 'chameaux'], pig: ['du cochon', "d'un cochon", 'cochons'],
+    cow: ['de la vache', "d'une vache", 'vaches'], sheep: ['du mouton', "d'un mouton", 'moutons'],
+    pen: ["de l'enclos", "d'un enclos", 'enclos'], feeder: ['de la mangeoire', "d'une mangeoire", 'mangeoires'],
+    trough: ["de l'abreuvoir", "d'un abreuvoir", 'abreuvoirs'], bucket: ['du seau de poissons', "d'un seau de poissons", 'seaux de poissons'],
+    pool: ['du bassin', "d'un bassin", 'bassins'], perch: ['du perchoir', "d'un perchoir", 'perchoirs'],
+    kennel: ['de la niche', "d'une niche", 'niches'], monkeyrock: ['du rocher à singes', "d'un rocher à singes", 'rochers à singes'],
+  };
+  const ON = { camel: 'sur le chameau', pen: "dans l'enclos", pool: 'dans le bassin', monkeyrock: 'sur le rocher à singes' };
+  assert.deepEqual(Object.keys(OBJECTS).slice(96), Object.keys(T));
+  for (const [t, [def, indef, pl]] of Object.entries(T)) {
+    const plan = n => prepare(base({ objects: Array.from({ length: n }, (_, i) => ({ type: t, r: i * 2, c: 0 })) }));
+    const one = plan(1), two = plan(2), say = (lv, clue) => strip(clueHTML(lv, lv.people[0], clue));
+    const bare = def.replace(/^du /, 'le ').replace(/^de /, '');
+    assert.equal(say(one, { t: 'beside', obj: t }), `Elle était à côté ${def}.`);
+    assert.equal(say(two, { t: 'beside', obj: t }), `Elle était à côté ${indef}.`);
+    assert.equal(say(one, { t: 'sees', obj: t }), `Elle voyait ${bare}.`);
+    assert.equal(say(one, { t: 'sameRow', obj: t }), `Elle était sur la même ligne que ${bare}.`);
+    assert.equal(OBJECTS[t].pl, pl);
+    assert.equal(OBJECTS[t].occ, t in ON, t);
+    if (ON[t]) assert.equal(say(one, { t: 'on', obj: t }), `Elle était ${ON[t]}.`);
+  }
 });
 
 console.log('Aide qui explique');
