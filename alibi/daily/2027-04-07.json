@@ -1,0 +1,37 @@
+{
+  "id": "jour-2027-04-07",
+  "date": "2027-04-07",
+  "title": "La colonie",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "night",
+  "intro": "Ali, animateur de la colonie du Lac-Bleu, ne finira pas l'histoire de la veillée. Cinq moniteurs s'étaient relevés dans la nuit.",
+  "rooms": [
+    {"key":"a","name":"Clairière","g":"f","floor":"dirt"},
+    {"key":"b","name":"Infirmerie","g":"f","floor":"marble"},
+    {"key":"c","name":"Préau","g":"m","floor":"concrete"},
+    {"key":"d","name":"Pinède","g":"f","floor":"grass"}
+  ],
+  "roomMap": ["dddddd","ddddda","cccaaa","cccabb","cccbbb","cccbbb"],
+  "objects": [
+    {"type":"swing","r":0,"c":1},
+    {"type":"tree","r":1,"c":1},
+    {"type":"hammock","r":1,"c":3},
+    {"type":"tent","r":1,"c":4},
+    {"type":"campfire","r":1,"c":5},
+    {"type":"bike","r":2,"c":0},
+    {"type":"bench","r":2,"c":3,"w":2},
+    {"type":"blackboard","r":3,"c":2},
+    {"type":"sink","r":5,"c":4},
+    {"type":"stool","r":5,"c":5}
+  ],
+  "people": [
+    {"id":"E","name":"Éva","gender":"f","look":{"skin":1,"hair":13,"hairColor":6,"accessory":"headphones","bg":3},"clues":[{"t":"beside","obj":"blackboard"}]},
+    {"id":"B","name":"Babette","gender":"f","look":{"skin":3,"hair":8,"hairColor":5,"accessory":"bow","bg":7},"clues":[{"t":"sees","obj":"bike"}]},
+    {"id":"G","name":"Gaël","gender":"m","look":{"skin":5,"hair":4,"hairColor":2,"accessory":"cap","bg":2},"clues":[{"t":"beside","obj":"blackboard"},{"t":"dir","dir":"N","of":{"obj":"blackboard"}}]},
+    {"id":"A","name":"Ali","gender":"m","look":{"skin":0,"hair":1,"hairColor":4,"accessory":"bandana","bg":0},"clues":[],"victim":true},
+    {"id":"K","name":"Katia","gender":"f","look":{"skin":4,"hair":10,"hairColor":0,"accessory":"none","bg":5},"clues":[{"t":"on","obj":"tent"}]},
+    {"id":"T","name":"Tancrède","gender":"m","look":{"skin":2,"hair":5,"hairColor":1,"accessory":"beard","bg":6},"clues":[{"t":"alone"},{"t":"on","obj":"stool"}]}
+  ],
+  "solution": {"A":[0,3],"K":[1,4],"G":[2,2],"E":[3,1],"B":[4,0],"T":[5,5]}
+}

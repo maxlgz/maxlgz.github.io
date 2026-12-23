@@ -1,0 +1,41 @@
+{
+  "id": "jour-2027-01-09",
+  "date": "2027-01-09",
+  "title": "La gare de triage",
+  "difficulty": 3,
+  "size": 7,
+  "ambience": "wind",
+  "intro": "Brouillard épais sur la gare de triage, et Éliott ne répond plus à la radio. Six cheminots étaient de service entre les rails.",
+  "rooms": [
+    {"key":"a","name":"Poste","g":"m","floor":"metal"},
+    {"key":"b","name":"Rotonde","g":"f","floor":"brick"},
+    {"key":"c","name":"Tunnel","g":"m","floor":"gravel"},
+    {"key":"d","name":"Hangar","g":"m","floor":"dirt"},
+    {"key":"e","name":"Guichet","g":"m","floor":"tile"}
+  ],
+  "roomMap": ["aaaaaaa","aaaaaaa","eeeeeee","eeebddd","ebbbbdd","bbbbbcc","bbbbccc"],
+  "objects": [
+    {"type":"console","r":0,"c":1,"h":2},
+    {"type":"seat","r":1,"c":3},
+    {"type":"armchair","r":2,"c":2},
+    {"type":"locker","r":2,"c":5},
+    {"type":"tractor","r":3,"c":6},
+    {"type":"barrel","r":4,"c":3},
+    {"type":"barrel","r":4,"c":6},
+    {"type":"stool","r":5,"c":1},
+    {"type":"ladder","r":5,"c":2},
+    {"type":"trolley","r":5,"c":5},
+    {"type":"lamp","r":5,"c":6},
+    {"type":"crate","r":6,"c":6}
+  ],
+  "people": [
+    {"id":"N","name":"Nestor","gender":"m","look":{"skin":0,"hair":4,"hairColor":2,"accessory":"bow","bg":3},"clues":[{"t":"on","obj":"stool"}]},
+    {"id":"H","name":"Hamza","gender":"m","look":{"skin":3,"hair":0,"hairColor":1,"accessory":"moustache","bg":0},"clues":[{"t":"on","obj":"tractor"}]},
+    {"id":"E","name":"Éliott","gender":"m","look":{"skin":4,"hair":1,"hairColor":3,"accessory":"beard","bg":6},"clues":[],"victim":true},
+    {"id":"I","name":"Igor","gender":"m","look":{"skin":4,"hair":8,"hairColor":5,"accessory":"headphones","bg":7},"clues":[{"t":"alone"}]},
+    {"id":"M","name":"Marthe","gender":"f","look":{"skin":2,"hair":2,"hairColor":6,"accessory":"helmet","bg":2},"clues":[{"t":"beside","obj":"ladder"}]},
+    {"id":"O","name":"Odile","gender":"f","look":{"skin":5,"hair":12,"hairColor":4,"accessory":"none","bg":1},"clues":[{"t":"dir","dir":"E","of":{"obj":"armchair"},"exact":2},{"t":"sameRow","obj":"seat"}]},
+    {"id":"A","name":"Amandine","gender":"f","look":{"skin":1,"hair":3,"hairColor":7,"accessory":"cap","bg":4},"clues":[{"t":"sees","obj":"armchair"},{"t":"dir","dir":"W","of":{"obj":"armchair"},"exact":2}]}
+  ],
+  "solution": {"E":[0,3],"O":[1,4],"A":[2,0],"H":[3,6],"M":[4,2],"N":[5,1],"I":[6,5]}
+}

@@ -1,0 +1,43 @@
+{
+  "id": "jour-2027-04-10",
+  "date": "2027-04-10",
+  "title": "Le ferry",
+  "difficulty": 3,
+  "size": 7,
+  "ambience": "sea",
+  "intro": "Le ferry a corné trois fois : c'était pour Prune. Six passagers n'avaient pas trouvé le sommeil.",
+  "rooms": [
+    {"key":"a","name":"Pont","g":"m","floor":"deck"},
+    {"key":"b","name":"Timonerie","g":"f","floor":"parquet"},
+    {"key":"c","name":"Cabine","g":"f","floor":"carpet"},
+    {"key":"d","name":"Sanitaires","g":"p","floor":"tile"},
+    {"key":"e","name":"Garage","g":"m","floor":"metal"},
+    {"key":"f","name":"Cafétéria","g":"f","floor":"checker"}
+  ],
+  "roomMap": ["ccbbbbb","ccbbbbb","ccbbbbf","ccfffff","dddfffe","dddaaee","daaaaae"],
+  "objects": [
+    {"type":"seat","r":0,"c":6},
+    {"type":"suitcase","r":1,"c":0},
+    {"type":"console","r":1,"c":2,"w":2},
+    {"type":"vending","r":2,"c":6},
+    {"type":"armchair","r":3,"c":0},
+    {"type":"counter","r":3,"c":2},
+    {"type":"chair","r":3,"c":5},
+    {"type":"locker","r":4,"c":0},
+    {"type":"sink","r":4,"c":1},
+    {"type":"buoy","r":5,"c":4},
+    {"type":"crate","r":5,"c":5},
+    {"type":"bike","r":5,"c":6},
+    {"type":"deckchair","r":6,"c":3}
+  ],
+  "people": [
+    {"id":"P","name":"Prune","gender":"f","look":{"skin":4,"hair":12,"hairColor":3,"accessory":"cap","bg":0},"clues":[],"victim":true},
+    {"id":"O","name":"Octavio","gender":"m","look":{"skin":5,"hair":4,"hairColor":1,"accessory":"none","bg":1},"clues":[{"t":"sameCol","obj":"counter"}]},
+    {"id":"J","name":"Jamal","gender":"m","look":{"skin":2,"hair":1,"hairColor":5,"accessory":"bow","bg":3},"clues":[{"t":"on","obj":"deckchair"}]},
+    {"id":"G","name":"Graziella","gender":"f","look":{"skin":0,"hair":8,"hairColor":7,"accessory":"bandana","bg":5},"clues":[{"t":"sameCol","obj":"crate"}]},
+    {"id":"C","name":"Céleste","gender":"f","look":{"skin":1,"hair":10,"hairColor":6,"accessory":"headphones","bg":2},"clues":[{"t":"beside","obj":"crate"}]},
+    {"id":"L","name":"Léonard","gender":"m","look":{"skin":3,"hair":5,"hairColor":4,"accessory":"pilot","bg":4},"clues":[{"t":"dir","dir":"N","of":{"obj":"sink"},"exact":3},{"t":"alone"}]},
+    {"id":"B","name":"Baptiste","gender":"m","look":{"skin":2,"hair":13,"hairColor":2,"accessory":"scarf","bg":6},"clues":[{"t":"dir","dir":"N","of":{"obj":"chair"},"exact":3},{"t":"beside","obj":"suitcase"}]}
+  ],
+  "solution": {"B":[0,0],"L":[1,4],"P":[2,1],"G":[3,5],"O":[4,2],"C":[5,6],"J":[6,3]}
+}

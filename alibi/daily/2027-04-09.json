@@ -1,0 +1,39 @@
+{
+  "id": "jour-2027-04-09",
+  "date": "2027-04-09",
+  "title": "Le vieux moulin",
+  "difficulty": 2,
+  "rows": 5,
+  "cols": 8,
+  "ambience": "river",
+  "intro": "Hortense venait de restaurer le vieux moulin : l'inauguration tourne court. Quatre invités s'étaient partagé la visite.",
+  "rooms": [
+    {"key":"a","name":"Rive","g":"f","floor":"sand"},
+    {"key":"b","name":"Chambre","g":"f","floor":"parquet"},
+    {"key":"c","name":"Verger","g":"m","floor":"grass"},
+    {"key":"d","name":"Bief","g":"m","floor":"water"},
+    {"key":"e","name":"Fournil","g":"m","floor":"brick"},
+    {"key":"f","name":"Meunerie","g":"f","floor":"stone"}
+  ],
+  "roomMap": ["dddbbbbb","dddbbeee","dddaaeee","ddfaaaac","fffccccc"],
+  "objects": [
+    {"type":"boat","r":0,"c":2},
+    {"type":"bed","r":0,"c":3,"h":2},
+    {"type":"stove","r":1,"c":7},
+    {"type":"bench","r":2,"c":3,"h":2},
+    {"type":"buoy","r":3,"c":0},
+    {"type":"bush","r":3,"c":5},
+    {"type":"rock","r":3,"c":6},
+    {"type":"barrel","r":4,"c":0},
+    {"type":"stool","r":4,"c":1},
+    {"type":"tree","r":4,"c":5}
+  ],
+  "people": [
+    {"id":"A","name":"Astrid","gender":"f","look":{"skin":2,"hair":3,"hairColor":1,"accessory":"bandana","bg":5},"clues":[{"t":"beside","obj":"boat"}]},
+    {"id":"L","name":"Lucas","gender":"m","look":{"skin":1,"hair":5,"hairColor":6,"accessory":"hat","bg":2},"clues":[{"t":"sees","obj":"boat"}]},
+    {"id":"H","name":"Hortense","gender":"f","look":{"skin":3,"hair":10,"hairColor":3,"accessory":"none","bg":3},"clues":[],"victim":true},
+    {"id":"I","name":"Ivan","gender":"m","look":{"skin":5,"hair":13,"hairColor":0,"accessory":"cap","bg":6},"clues":[{"t":"sameCol","obj":"bed"},{"t":"dir","dir":"N","of":{"who":"R"},"exact":2}]},
+    {"id":"R","name":"Romain","gender":"m","look":{"skin":0,"hair":7,"hairColor":2,"accessory":"beard","bg":4},"clues":[{"t":"on","obj":"stool"}]}
+  ],
+  "solution": {"L":[0,0],"A":[1,2],"I":[2,3],"H":[3,4],"R":[4,1]}
+}

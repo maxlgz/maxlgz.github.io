@@ -1,0 +1,40 @@
+{
+  "id": "jour-2027-03-06",
+  "date": "2027-03-06",
+  "title": "Le chantier naval",
+  "difficulty": 3,
+  "size": 7,
+  "ambience": "sea",
+  "intro": "La bouteille de champagne était prête pour le baptême du voilier, mais Yvonne ne l'a pas lancée. Un des six suspects vous mène en bateau, mais aucun de leurs récits n'est faux : lisez bien.",
+  "rooms": [
+    {"key":"a","name":"Traçage","g":"m","floor":"tile"},
+    {"key":"b","name":"Jetée","g":"f","floor":"deck"},
+    {"key":"c","name":"Cale sèche","g":"f","floor":"concrete"},
+    {"key":"d","name":"Forge","g":"f","floor":"brick"},
+    {"key":"e","name":"Bassin","g":"m","floor":"water"}
+  ],
+  "roomMap": ["eeeeaaa","eeeeaaa","ebbeccc","ebbbccc","bbbbbdd","bbbbbdd","bbbbddd"],
+  "objects": [
+    {"type":"anchor","r":1,"c":0},
+    {"type":"buoy","r":1,"c":3},
+    {"type":"stool","r":1,"c":4},
+    {"type":"globe","r":1,"c":6},
+    {"type":"boat","r":2,"c":3},
+    {"type":"boat","r":3,"c":4,"w":2},
+    {"type":"barrel","r":3,"c":6},
+    {"type":"cannon","r":4,"c":4},
+    {"type":"lamp","r":5,"c":0},
+    {"type":"stool","r":5,"c":5},
+    {"type":"anchor","r":6,"c":6}
+  ],
+  "people": [
+    {"id":"Y","name":"Yvonne","gender":"f","look":{"skin":4,"hair":10,"hairColor":5,"accessory":"hat","bg":1},"clues":[],"victim":true},
+    {"id":"M","name":"Mehdi","gender":"m","look":{"skin":5,"hair":11,"hairColor":3,"accessory":"beard","bg":6},"clues":[{"t":"dir","dir":"W","of":{"who":"F"},"exact":2}]},
+    {"id":"T","name":"Thibault","gender":"m","look":{"skin":1,"hair":1,"hairColor":6,"accessory":"moustache","bg":5},"clues":[{"t":"sameCol","obj":"cannon"}]},
+    {"id":"V","name":"Viviane","gender":"f","look":{"skin":3,"hair":2,"hairColor":0,"accessory":"earrings","bg":3},"clues":[{"t":"dir","dir":"S","of":{"obj":"boat"},"exact":3},{"t":"beside","obj":"anchor","not":true}]},
+    {"id":"R","name":"Ricardo","gender":"m","look":{"skin":1,"hair":5,"hairColor":4,"accessory":"scarf","bg":4},"clues":[{"t":"with","who":"F"}]},
+    {"id":"I","name":"Iris","gender":"f","look":{"skin":2,"hair":6,"hairColor":2,"accessory":"none","bg":2},"clues":[{"t":"on","obj":"boat"}]},
+    {"id":"F","name":"Florent","gender":"m","look":{"skin":0,"hair":13,"hairColor":1,"accessory":"cap","bg":7},"clues":[{"t":"on","obj":"boat"}]}
+  ],
+  "solution": {"R":[0,0],"M":[1,1],"F":[2,3],"I":[3,5],"Y":[4,6],"V":[5,2],"T":[6,4]}
+}

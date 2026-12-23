@@ -1,0 +1,40 @@
+{
+  "id": "jour-2027-01-15",
+  "date": "2027-01-15",
+  "title": "Les marionnettes",
+  "difficulty": 2,
+  "rows": 5,
+  "cols": 8,
+  "ambience": "music",
+  "intro": "Les pantins sourient toujours, malgré la mort de Farid. Qui tirait les ficelles ? L'un de ces quatre suspects, assurément.",
+  "rooms": [
+    {"key":"a","name":"Salle","g":"f","floor":"carpet"},
+    {"key":"b","name":"Billetterie","g":"f","floor":"checker"},
+    {"key":"c","name":"Fosse","g":"f","floor":"brick"},
+    {"key":"d","name":"Castelet","g":"m","floor":"wood"},
+    {"key":"e","name":"Atelier","g":"m","floor":"tile"},
+    {"key":"f","name":"Cour","g":"f","floor":"cobble"}
+  ],
+  "roomMap": ["aaffeccc","aaffeccc","aaffeecc","abbbedcc","abbbdddc"],
+  "objects": [
+    {"type":"bench","r":0,"c":0,"w":2},
+    {"type":"bike","r":0,"c":3},
+    {"type":"lamp","r":1,"c":0},
+    {"type":"fountain","r":1,"c":2},
+    {"type":"stool","r":1,"c":5},
+    {"type":"piano","r":1,"c":6},
+    {"type":"plant","r":3,"c":1},
+    {"type":"counter","r":3,"c":3},
+    {"type":"stool","r":3,"c":4},
+    {"type":"ladder","r":3,"c":5},
+    {"type":"chair","r":4,"c":2}
+  ],
+  "people": [
+    {"id":"L","name":"Léonie","gender":"f","look":{"skin":5,"hair":3,"hairColor":2,"accessory":"hat","bg":1},"clues":[{"t":"alone"},{"t":"sees","obj":"bench"}]},
+    {"id":"F","name":"Farid","gender":"m","look":{"skin":2,"hair":11,"hairColor":7,"accessory":"scarf","bg":6},"clues":[],"victim":true},
+    {"id":"A","name":"Anaïs","gender":"f","look":{"skin":0,"hair":12,"hairColor":4,"accessory":"beret","bg":0},"clues":[{"t":"sameRow","obj":"plant"},{"t":"alone"}]},
+    {"id":"G","name":"Grégoire","gender":"m","look":{"skin":4,"hair":4,"hairColor":6,"accessory":"cap","bg":3},"clues":[{"t":"on","obj":"bike"}]},
+    {"id":"I","name":"Iris","gender":"f","look":{"skin":3,"hair":6,"hairColor":5,"accessory":"bandana","bg":7},"clues":[{"t":"alone"},{"t":"room","room":"c"}]}
+  ],
+  "solution": {"G":[0,3],"L":[1,1],"F":[2,2],"A":[3,4],"I":[4,7]}
+}

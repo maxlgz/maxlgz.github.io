@@ -1,0 +1,39 @@
+{
+  "id": "jour-2026-12-30",
+  "date": "2026-12-30",
+  "title": "La clinique véto",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "rooms",
+  "intro": "Margaux, vétérinaire du canton, n'a pas pris le rendez-vous de dix-huit heures. Cinq personnes, maîtres et soigneurs mêlés, étaient dans les murs.",
+  "rooms": [
+    {"key":"a","name":"Chenil","g":"m","floor":"concrete"},
+    {"key":"b","name":"Pharmacie","g":"f","floor":"marble"},
+    {"key":"c","name":"Salon","g":"m","floor":"checker"},
+    {"key":"d","name":"Accueil","g":"m","floor":"wood"},
+    {"key":"e","name":"Cafétéria","g":"f","floor":"carpet"},
+    {"key":"f","name":"Jardin","g":"m","floor":"grass"}
+  ],
+  "roomMap": ["aaffff","aaaaaf","cccaee","cccaee","cbddee","bbddee"],
+  "objects": [
+    {"type":"crate","r":0,"c":1},
+    {"type":"tree","r":0,"c":5},
+    {"type":"cushion","r":1,"c":4},
+    {"type":"bench","r":2,"c":0,"h":2},
+    {"type":"tv","r":2,"c":4},
+    {"type":"vending","r":3,"c":5},
+    {"type":"ladder","r":4,"c":1},
+    {"type":"desk","r":4,"c":2},
+    {"type":"seat","r":4,"c":3},
+    {"type":"sofa","r":4,"c":4,"h":2}
+  ],
+  "people": [
+    {"id":"G","name":"Gustave","gender":"m","look":{"skin":3,"hair":0,"hairColor":1,"accessory":"moustache","bg":6},"clues":[{"t":"beside","obj":"tree"}]},
+    {"id":"S","name":"Suzanne","gender":"f","look":{"skin":5,"hair":13,"hairColor":2,"accessory":"none","bg":2},"clues":[{"t":"sameRow","obj":"tree"}]},
+    {"id":"Z","name":"Zinedine","gender":"m","look":{"skin":0,"hair":11,"hairColor":4,"accessory":"cap","bg":1},"clues":[{"t":"beside","obj":"desk"}]},
+    {"id":"W","name":"Winnie","gender":"f","look":{"skin":2,"hair":3,"hairColor":6,"accessory":"scarf","bg":5},"clues":[{"t":"room","room":"d"}]},
+    {"id":"A","name":"Abel","gender":"m","look":{"skin":4,"hair":6,"hairColor":3,"accessory":"glasses","bg":4},"clues":[{"t":"on","obj":"bench"},{"t":"dir","dir":"N","of":{"who":"Z"},"exact":1}]},
+    {"id":"M","name":"Margaux","gender":"f","look":{"skin":1,"hair":12,"hairColor":0,"accessory":"earrings","bg":7},"clues":[],"victim":true}
+  ],
+  "solution": {"S":[0,4],"G":[1,5],"M":[2,1],"A":[3,0],"Z":[4,3],"W":[5,2]}
+}

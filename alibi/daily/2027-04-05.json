@@ -1,0 +1,33 @@
+{
+  "id": "jour-2027-04-05",
+  "date": "2027-04-05",
+  "title": "Le chantier naval",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "sea",
+  "intro": "Ivan, charpentier de marine depuis toujours, ne verra pas flotter sa plus belle coque. Quatre compagnons travaillaient encore à la lampe.",
+  "rooms": [
+    {"key":"a","name":"Jetée","g":"f","floor":"deck"},
+    {"key":"b","name":"Bassin","g":"m","floor":"water"},
+    {"key":"c","name":"Parc à bois","g":"m","floor":"gravel"}
+  ],
+  "roomMap": ["ccccc","caacc","aaabb","aabbb","aaabb"],
+  "objects": [
+    {"type":"ladder","r":0,"c":0},
+    {"type":"bench","r":1,"c":1,"h":2},
+    {"type":"tractor","r":1,"c":3,"w":2},
+    {"type":"lamp","r":2,"c":2},
+    {"type":"anchor","r":2,"c":4},
+    {"type":"cannon","r":3,"c":1},
+    {"type":"boat","r":3,"c":4},
+    {"type":"buoy","r":4,"c":4}
+  ],
+  "people": [
+    {"id":"I","name":"Ivan","gender":"m","look":{"skin":2,"hair":13,"hairColor":0,"accessory":"helmet","bg":7},"clues":[],"victim":true},
+    {"id":"G","name":"Graziella","gender":"f","look":{"skin":1,"hair":9,"hairColor":4,"accessory":"hat","bg":4},"clues":[{"t":"beside","obj":"anchor"}]},
+    {"id":"D","name":"David","gender":"m","look":{"skin":4,"hair":5,"hairColor":5,"accessory":"cap","bg":3},"clues":[{"t":"on","obj":"bench"}]},
+    {"id":"L","name":"Laure","gender":"f","look":{"skin":3,"hair":3,"hairColor":7,"accessory":"headphones","bg":6},"clues":[{"t":"alone"}]},
+    {"id":"A","name":"Alban","gender":"m","look":{"skin":0,"hair":11,"hairColor":2,"accessory":"none","bg":0},"clues":[{"t":"room","room":"b"},{"t":"sameRow","obj":"bench"}]}
+  ],
+  "solution": {"L":[0,2],"D":[1,1],"A":[2,3],"G":[3,4],"I":[4,0]}
+}

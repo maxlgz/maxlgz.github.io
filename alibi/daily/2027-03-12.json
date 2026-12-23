@@ -1,0 +1,41 @@
+{
+  "id": "jour-2027-03-12",
+  "date": "2027-03-12",
+  "title": "La gare de triage",
+  "difficulty": 2,
+  "rows": 6,
+  "cols": 8,
+  "ambience": "wind",
+  "intro": "Le convoi de minuit est resté à quai : Damien n'a pas donné le signal. Un seul des cinq suspects a croisé la victime sans témoin.",
+  "rooms": [
+    {"key":"a","name":"Atelier","g":"m","floor":"concrete"},
+    {"key":"b","name":"Quai","g":"m","floor":"stone"},
+    {"key":"c","name":"Hangar","g":"m","floor":"dirt"},
+    {"key":"d","name":"Foyer","g":"m","floor":"wood"},
+    {"key":"e","name":"Guichet","g":"m","floor":"tile"}
+  ],
+  "roomMap": ["dddaaaac","dddaaccc","eebbaccc","eeebbccc","eeebbccc","eeebbccc"],
+  "objects": [
+    {"type":"bunk","r":0,"c":0,"h":2},
+    {"type":"ladder","r":0,"c":3},
+    {"type":"stool","r":0,"c":6},
+    {"type":"tractor","r":1,"c":6,"w":2},
+    {"type":"counter","r":2,"c":1},
+    {"type":"desk","r":2,"c":4},
+    {"type":"suitcase","r":3,"c":4},
+    {"type":"crate","r":3,"c":5},
+    {"type":"armchair","r":4,"c":0},
+    {"type":"lamp","r":4,"c":4},
+    {"type":"barrel","r":4,"c":6},
+    {"type":"locker","r":5,"c":1}
+  ],
+  "people": [
+    {"id":"D","name":"Damien","gender":"m","look":{"skin":0,"hair":11,"hairColor":3,"accessory":"headphones","bg":5},"clues":[],"victim":true},
+    {"id":"E","name":"Éva","gender":"f","look":{"skin":2,"hair":9,"hairColor":2,"accessory":"helmet","bg":7},"clues":[{"t":"beside","obj":"locker"},{"t":"alone"}]},
+    {"id":"C","name":"Côme","gender":"m","look":{"skin":4,"hair":13,"hairColor":0,"accessory":"beret","bg":1},"clues":[{"t":"room","room":"d"}]},
+    {"id":"O","name":"Odette","gender":"f","look":{"skin":5,"hair":12,"hairColor":5,"accessory":"earrings","bg":3},"clues":[{"t":"beside","obj":"crate","not":true}]},
+    {"id":"I","name":"Ingrid","gender":"f","look":{"skin":1,"hair":0,"hairColor":1,"accessory":"bow","bg":4},"clues":[{"t":"dir","dir":"W","of":{"obj":"suitcase"}},{"t":"sameRow","obj":"locker"}]},
+    {"id":"L","name":"Léonard","gender":"m","look":{"skin":3,"hair":1,"hairColor":4,"accessory":"cap","bg":0},"clues":[{"t":"with","who":"O"},{"t":"on","obj":"tractor"}]}
+  ],
+  "solution": {"C":[0,0],"L":[1,6],"D":[2,2],"O":[3,7],"E":[4,1],"I":[5,3]}
+}

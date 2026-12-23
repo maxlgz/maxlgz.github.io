@@ -1,0 +1,38 @@
+{
+  "id": "jour-2027-01-14",
+  "date": "2027-01-14",
+  "title": "La scierie",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "birds",
+  "intro": "Étienne, patron de la scierie du Val-Sapin, avait refusé de vendre la veille. Entre les cinq suspects, on ne sait plus de quel bois ils se chauffent.",
+  "rooms": [
+    {"key":"a","name":"Cantine","g":"f","floor":"checker"},
+    {"key":"b","name":"Lisière","g":"f","floor":"grass"},
+    {"key":"c","name":"Séchoir","g":"m","floor":"wood"},
+    {"key":"d","name":"Hangar","g":"m","floor":"concrete"},
+    {"key":"e","name":"Menuiserie","g":"f","floor":"parquet"}
+  ],
+  "roomMap": ["eeeedd","eeeadd","eaaadd","aaabdc","bbbbdc","bbbbcc"],
+  "objects": [
+    {"type":"wardrobe","r":1,"c":0},
+    {"type":"table","r":1,"c":1},
+    {"type":"stool","r":1,"c":4},
+    {"type":"ladder","r":1,"c":5},
+    {"type":"stove","r":2,"c":3},
+    {"type":"bench","r":3,"c":1,"w":2},
+    {"type":"console","r":3,"c":4},
+    {"type":"chair","r":3,"c":5},
+    {"type":"hammock","r":4,"c":0},
+    {"type":"bush","r":4,"c":1}
+  ],
+  "people": [
+    {"id":"J","name":"Jade","gender":"f","look":{"skin":0,"hair":10,"hairColor":2,"accessory":"helmet","bg":3},"clues":[{"t":"sameCol","obj":"ladder"}]},
+    {"id":"O","name":"Otto","gender":"m","look":{"skin":2,"hair":7,"hairColor":6,"accessory":"moustache","bg":6},"clues":[{"t":"alone"}]},
+    {"id":"E","name":"Étienne","gender":"m","look":{"skin":5,"hair":5,"hairColor":4,"accessory":"beret","bg":0},"clues":[],"victim":true},
+    {"id":"H","name":"Hortense","gender":"f","look":{"skin":1,"hair":9,"hairColor":7,"accessory":"cap","bg":2},"clues":[{"t":"sameCol","obj":"bush"}]},
+    {"id":"F","name":"Ferdinand","gender":"m","look":{"skin":4,"hair":0,"hairColor":1,"accessory":"none","bg":1},"clues":[{"t":"with","who":"H"},{"t":"beside","obj":"bush"}]},
+    {"id":"M","name":"Madeleine","gender":"f","look":{"skin":3,"hair":13,"hairColor":0,"accessory":"earrings","bg":5},"clues":[{"t":"beside","obj":"wardrobe"}]}
+  ],
+  "solution": {"E":[0,3],"O":[1,4],"M":[2,0],"J":[3,5],"F":[4,2],"H":[5,1]}
+}

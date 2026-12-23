@@ -1,0 +1,42 @@
+{
+  "id": "jour-2027-01-30",
+  "date": "2027-01-30",
+  "title": "La clinique véto",
+  "difficulty": 3,
+  "size": 7,
+  "ambience": "rooms",
+  "intro": "Fin de garde à la clinique, et Madeleine n'a pas éteint les lumières. Les animaux n'ont rien dit ; les six humains, beaucoup trop.",
+  "rooms": [
+    {"key":"a","name":"Cabinet","g":"m","floor":"tile"},
+    {"key":"b","name":"Cafétéria","g":"f","floor":"carpet"},
+    {"key":"c","name":"Cour","g":"f","floor":"gravel"},
+    {"key":"d","name":"Salon","g":"m","floor":"checker"},
+    {"key":"e","name":"Pharmacie","g":"f","floor":"marble"},
+    {"key":"f","name":"Accueil","g":"m","floor":"wood"}
+  ],
+  "roomMap": ["eeedddd","eeedddd","eeefccc","efffccc","bffffcc","bbbaaac","bbbbaac"],
+  "objects": [
+    {"type":"fridge","r":0,"c":2},
+    {"type":"bench","r":0,"c":4,"h":2},
+    {"type":"stool","r":1,"c":0},
+    {"type":"shelf","r":1,"c":1},
+    {"type":"chair","r":1,"c":3},
+    {"type":"desk","r":4,"c":4},
+    {"type":"hay","r":4,"c":6},
+    {"type":"sofa","r":5,"c":0,"h":2},
+    {"type":"sink","r":5,"c":3},
+    {"type":"stretcher","r":5,"c":4},
+    {"type":"vending","r":6,"c":3},
+    {"type":"lamp","r":6,"c":6}
+  ],
+  "people": [
+    {"id":"D","name":"Denis","gender":"m","look":{"skin":4,"hair":0,"hairColor":7,"accessory":"scarf","bg":4},"clues":[{"t":"dir","dir":"N","of":{"obj":"vending"},"exact":2},{"t":"alone"}]},
+    {"id":"Y","name":"Yvonne","gender":"f","look":{"skin":3,"hair":5,"hairColor":0,"accessory":"none","bg":7},"clues":[{"t":"dir","dir":"W","of":{"obj":"hay"},"exact":3}]},
+    {"id":"S","name":"Sacha","gender":"m","look":{"skin":5,"hair":8,"hairColor":4,"accessory":"glasses","bg":1},"clues":[{"t":"beside","obj":"vending"}]},
+    {"id":"M","name":"Madeleine","gender":"f","look":{"skin":0,"hair":10,"hairColor":2,"accessory":"headphones","bg":3},"clues":[],"victim":true},
+    {"id":"I","name":"Ivan","gender":"m","look":{"skin":5,"hair":4,"hairColor":3,"accessory":"beard","bg":6},"clues":[{"t":"sameRow","obj":"fridge"}]},
+    {"id":"B","name":"Brune","gender":"f","look":{"skin":1,"hair":13,"hairColor":6,"accessory":"bandana","bg":0},"clues":[{"t":"room","room":"f"}]},
+    {"id":"F","name":"Fanny","gender":"f","look":{"skin":2,"hair":6,"hairColor":5,"accessory":"hat","bg":5},"clues":[{"t":"sees","obj":"bench"}]}
+  ],
+  "solution": {"I":[0,4],"F":[1,6],"Y":[2,3],"B":[3,1],"D":[4,5],"M":[5,0],"S":[6,2]}
+}

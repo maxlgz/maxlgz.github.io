@@ -1,0 +1,33 @@
+{
+  "id": "jour-2027-02-01",
+  "date": "2027-02-01",
+  "title": "La fête foraine",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "night",
+  "intro": "La voyante avait tout annoncé, sauf la fin de Clarisse. Barbe à papa ou pas, l'un des quatre suspects a les mains sales.",
+  "rooms": [
+    {"key":"a","name":"Roulotte","g":"f","floor":"carpet"},
+    {"key":"b","name":"Piste","g":"f","floor":"metal"},
+    {"key":"c","name":"Friterie","g":"f","floor":"tile"},
+    {"key":"d","name":"Parc auto","g":"m","floor":"gravel"}
+  ],
+  "roomMap": ["ccbbb","ccbbb","cabbb","aaddd","aaadd"],
+  "objects": [
+    {"type":"stool","r":1,"c":0},
+    {"type":"table","r":1,"c":1},
+    {"type":"car","r":1,"c":2,"w":2},
+    {"type":"console","r":1,"c":4,"h":2},
+    {"type":"cushion","r":2,"c":1},
+    {"type":"globe","r":3,"c":0},
+    {"type":"crate","r":4,"c":3}
+  ],
+  "people": [
+    {"id":"E","name":"Edmond","gender":"m","look":{"skin":3,"hair":5,"hairColor":1,"accessory":"moustache","bg":0},"clues":[{"t":"sameCol","obj":"console"}]},
+    {"id":"C","name":"Clarisse","gender":"f","look":{"skin":5,"hair":13,"hairColor":5,"accessory":"hat","bg":2},"clues":[],"victim":true},
+    {"id":"B","name":"Bérénice","gender":"f","look":{"skin":1,"hair":12,"hairColor":0,"accessory":"glasses","bg":1},"clues":[{"t":"beside","obj":"crate"}]},
+    {"id":"P","name":"Pauline","gender":"f","look":{"skin":2,"hair":3,"hairColor":2,"accessory":"beret","bg":6},"clues":[{"t":"beside","obj":"globe"}]},
+    {"id":"J","name":"Joseph","gender":"m","look":{"skin":0,"hair":0,"hairColor":3,"accessory":"cap","bg":5},"clues":[{"t":"on","obj":"cushion"}]}
+  ],
+  "solution": {"E":[0,4],"C":[1,2],"J":[2,1],"B":[3,3],"P":[4,0]}
+}

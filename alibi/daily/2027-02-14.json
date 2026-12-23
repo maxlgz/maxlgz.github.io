@@ -1,0 +1,42 @@
+{
+  "id": "jour-2027-02-14",
+  "date": "2027-02-14",
+  "title": "Les puces",
+  "difficulty": 3,
+  "size": 7,
+  "twist": {"weapon":true},
+  "ambience": "kitchen",
+  "intro": "Kévin vendait des montres arrêtées ; la sienne indique maintenant l'heure du crime. Parmi les six chineurs restants, un seul n'était pas venu pour les bonnes affaires.",
+  "rooms": [
+    {"key":"a","name":"Buvette","g":"f","floor":"checker"},
+    {"key":"b","name":"Brocante","g":"f","floor":"carpet"},
+    {"key":"c","name":"Galerie","g":"f","floor":"wood"},
+    {"key":"d","name":"Mercerie","g":"f","floor":"tile"},
+    {"key":"e","name":"Dépôt","g":"m","floor":"concrete"}
+  ],
+  "roomMap": ["deeeeee","deebbbb","ddbbbbb","ddbbbbb","aaccccc","aaccccc","aaccccc"],
+  "objects": [
+    {"type":"crate","r":0,"c":4},
+    {"type":"rug","r":1,"c":0},
+    {"type":"chair","r":1,"c":2},
+    {"type":"lamp","r":3,"c":0},
+    {"type":"statue","r":3,"c":2},
+    {"type":"globe","r":3,"c":4},
+    {"type":"counter","r":4,"c":1},
+    {"type":"table","r":4,"c":4},
+    {"type":"sofa","r":4,"c":6,"h":2},
+    {"type":"wardrobe","r":5,"c":3},
+    {"type":"armchair","r":5,"c":4},
+    {"type":"stool","r":6,"c":1}
+  ],
+  "people": [
+    {"id":"B","name":"Balthazar","gender":"m","look":{"skin":3,"hair":6,"hairColor":5,"accessory":"none","bg":7},"clues":[{"t":"dir","dir":"W","of":{"obj":"table"},"exact":2}]},
+    {"id":"Q","name":"Quitterie","gender":"f","look":{"skin":0,"hair":0,"hairColor":3,"accessory":"scarf","bg":1},"clues":[{"t":"sameCol","obj":"lamp"}]},
+    {"id":"R","name":"Raphaël","gender":"m","look":{"skin":4,"hair":1,"hairColor":0,"accessory":"hat","bg":4},"clues":[{"t":"alone"}]},
+    {"id":"P","name":"Prune","gender":"f","look":{"skin":2,"hair":12,"hairColor":2,"accessory":"headphones","bg":5},"clues":[{"t":"beside","obj":"lamp"}]},
+    {"id":"K","name":"Kévin","gender":"m","look":{"skin":1,"hair":13,"hairColor":6,"accessory":"bandana","bg":6},"clues":[],"victim":true},
+    {"id":"I","name":"Iris","gender":"f","look":{"skin":5,"hair":10,"hairColor":7,"accessory":"cap","bg":2},"clues":[{"t":"dir","dir":"E","of":{"who":"R"},"exact":3},{"t":"beside","obj":"sofa"}]},
+    {"id":"D","name":"Diane","gender":"f","look":{"skin":5,"hair":8,"hairColor":4,"accessory":"beret","bg":0},"clues":[{"t":"beside","obj":"crate"}]}
+  ],
+  "solution": {"D":[0,5],"B":[1,2],"R":[2,3],"P":[3,1],"Q":[4,0],"K":[5,4],"I":[6,6]}
+}

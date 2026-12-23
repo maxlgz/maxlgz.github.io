@@ -1,0 +1,37 @@
+{
+  "id": "jour-2027-02-24",
+  "date": "2027-02-24",
+  "title": "Le jardin japonais",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "birds",
+  "intro": "Les carpes du bassin ont eu leur repas du soir, mais ce n'est pas Rébecca qui l'a servi. Le calme des lieux est trompeur : l'un des cinq visiteurs cache un lourd secret.",
+  "rooms": [
+    {"key":"a","name":"Pavillon","g":"m","floor":"tatami"},
+    {"key":"b","name":"Galerie","g":"f","floor":"wood"},
+    {"key":"c","name":"Remise","g":"f","floor":"dirt"},
+    {"key":"d","name":"Mousses","g":"p","floor":"grass"}
+  ],
+  "roomMap": ["ddccca","dcccaa","dbccaa","bbbcca","bbbbaa","bbbbba"],
+  "objects": [
+    {"type":"bush","r":0,"c":0},
+    {"type":"table","r":0,"c":5},
+    {"type":"stool","r":1,"c":2},
+    {"type":"rug","r":1,"c":5,"h":2},
+    {"type":"shelf","r":2,"c":3},
+    {"type":"bench","r":3,"c":0,"w":2},
+    {"type":"crate","r":3,"c":3},
+    {"type":"stool","r":4,"c":1},
+    {"type":"rug","r":4,"c":2},
+    {"type":"plant","r":5,"c":0}
+  ],
+  "people": [
+    {"id":"R","name":"Rébecca","gender":"f","look":{"skin":4,"hair":2,"hairColor":7,"accessory":"headphones","bg":6},"clues":[],"victim":true},
+    {"id":"N","name":"Nathalie","gender":"f","look":{"skin":0,"hair":10,"hairColor":2,"accessory":"scarf","bg":7},"clues":[{"t":"on","obj":"rug"}]},
+    {"id":"G","name":"Gédéon","gender":"m","look":{"skin":3,"hair":11,"hairColor":6,"accessory":"none","bg":4},"clues":[{"t":"sameCol","obj":"crate"}]},
+    {"id":"A","name":"Agnès","gender":"f","look":{"skin":1,"hair":4,"hairColor":4,"accessory":"glasses","bg":2},"clues":[{"t":"on","obj":"bench"}]},
+    {"id":"E","name":"Ernesto","gender":"m","look":{"skin":5,"hair":7,"hairColor":3,"accessory":"cap","bg":1},"clues":[{"t":"beside","obj":"rug"},{"t":"with","who":"D"}]},
+    {"id":"D","name":"Djibril","gender":"m","look":{"skin":2,"hair":8,"hairColor":5,"accessory":"hat","bg":5},"clues":[{"t":"sameCol","obj":"stool"},{"t":"beside","obj":"rug","not":true}]}
+  ],
+  "solution": {"G":[0,3],"N":[1,5],"D":[2,1],"A":[3,0],"R":[4,4],"E":[5,2]}
+}

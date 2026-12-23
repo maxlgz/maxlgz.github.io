@@ -1,0 +1,42 @@
+{
+  "id": "jour-2026-12-26",
+  "date": "2026-12-26",
+  "title": "La laverie",
+  "difficulty": 3,
+  "size": 7,
+  "ambience": "rooms",
+  "intro": "Une chaussette célibataire, un tambour qui tourne à vide, et Wassim qui ne bouge plus. Six clients attendaient la fin de leur machine.",
+  "rooms": [
+    {"key":"a","name":"Courette","g":"f","floor":"brick"},
+    {"key":"b","name":"Réserve","g":"f","floor":"wood"},
+    {"key":"c","name":"Couloir","g":"m","floor":"concrete"},
+    {"key":"d","name":"Buanderie","g":"f","floor":"tile"},
+    {"key":"e","name":"Salon","g":"m","floor":"checker"}
+  ],
+  "roomMap": ["eeedddd","eeddddd","eeadddd","eeaddcc","bbacdcc","baacccc","baacccc"],
+  "objects": [
+    {"type":"chair","r":0,"c":1},
+    {"type":"vending","r":0,"c":5},
+    {"type":"sofa","r":1,"c":0,"w":2},
+    {"type":"trolley","r":1,"c":4},
+    {"type":"stool","r":1,"c":5},
+    {"type":"ladder","r":4,"c":1},
+    {"type":"deckchair","r":4,"c":2},
+    {"type":"trolley","r":4,"c":3},
+    {"type":"sink","r":4,"c":4},
+    {"type":"shelf","r":4,"c":6},
+    {"type":"bench","r":5,"c":5,"h":2},
+    {"type":"plant","r":6,"c":1},
+    {"type":"barrel","r":6,"c":2}
+  ],
+  "people": [
+    {"id":"M","name":"Mina","gender":"f","look":{"skin":1,"hair":6,"hairColor":3,"accessory":"bandana","bg":2},"clues":[{"t":"dir","dir":"N","of":{"obj":"ladder"},"exact":1},{"t":"room","room":"d"}]},
+    {"id":"A","name":"Adrien","gender":"m","look":{"skin":0,"hair":13,"hairColor":5,"accessory":"none","bg":5},"clues":[{"t":"alone"},{"t":"room","room":"e"}]},
+    {"id":"I","name":"Imane","gender":"f","look":{"skin":3,"hair":9,"hairColor":4,"accessory":"headphones","bg":7},"clues":[{"t":"beside","obj":"trolley"}]},
+    {"id":"F","name":"Fiona","gender":"f","look":{"skin":5,"hair":0,"hairColor":0,"accessory":"bow","bg":1},"clues":[{"t":"beside","obj":"vending"}]},
+    {"id":"G","name":"Gabin","gender":"m","look":{"skin":4,"hair":5,"hairColor":1,"accessory":"hat","bg":4},"clues":[{"t":"dir","dir":"W","of":{"obj":"barrel"}}]},
+    {"id":"W","name":"Wassim","gender":"m","look":{"skin":2,"hair":1,"hairColor":6,"accessory":"glasses","bg":0},"clues":[],"victim":true},
+    {"id":"R","name":"Rosalie","gender":"f","look":{"skin":5,"hair":8,"hairColor":7,"accessory":"earrings","bg":3},"clues":[{"t":"dir","dir":"W","of":{"who":"I"},"exact":2}]}
+  ],
+  "solution": {"F":[0,6],"I":[1,5],"A":[2,0],"M":[3,4],"W":[4,2],"G":[5,1],"R":[6,3]}
+}

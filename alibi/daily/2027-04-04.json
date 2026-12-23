@@ -1,0 +1,45 @@
+{
+  "id": "jour-2027-04-04",
+  "date": "2027-04-04",
+  "title": "La caserne",
+  "difficulty": 3,
+  "size": 7,
+  "twist": {"weapon":true},
+  "ambience": "hall",
+  "intro": "Léonie, doyenne de la caserne des Tilleuls, ne racontera plus ses vieilles interventions. Six collègues étaient de garde ce soir-là.",
+  "rooms": [
+    {"key":"a","name":"Remise","g":"f","floor":"concrete"},
+    {"key":"b","name":"Réfectoire","g":"m","floor":"checker"},
+    {"key":"c","name":"Standard","g":"m","floor":"carpet"},
+    {"key":"d","name":"Vestiaire","g":"m","floor":"tile"},
+    {"key":"e","name":"Dortoir","g":"m","floor":"wood"},
+    {"key":"f","name":"Infirmerie","g":"f","floor":"marble"}
+  ],
+  "roomMap": ["eccdddd","eecdddd","eeccbbb","eeccbba","eeaaaaa","ffffaaa","fffffaa"],
+  "objects": [
+    {"type":"locker","r":0,"c":5},
+    {"type":"sink","r":0,"c":6},
+    {"type":"wardrobe","r":1,"c":1},
+    {"type":"antenna","r":1,"c":2},
+    {"type":"seat","r":2,"c":3},
+    {"type":"stove","r":2,"c":5},
+    {"type":"bed","r":3,"c":0,"h":2},
+    {"type":"table","r":3,"c":4},
+    {"type":"ladder","r":4,"c":3},
+    {"type":"stool","r":4,"c":6},
+    {"type":"sink","r":5,"c":0},
+    {"type":"car","r":5,"c":5,"w":2},
+    {"type":"stool","r":6,"c":0},
+    {"type":"stretcher","r":6,"c":3,"w":2}
+  ],
+  "people": [
+    {"id":"C","name":"Chloé","gender":"f","look":{"skin":0,"hair":4,"hairColor":1,"accessory":"earrings","bg":6},"clues":[{"t":"sameCol","obj":"table"}]},
+    {"id":"J","name":"Jérôme","gender":"m","look":{"skin":4,"hair":7,"hairColor":2,"accessory":"cap","bg":7},"clues":[{"t":"dir","dir":"N","of":{"obj":"stool"},"exact":1}]},
+    {"id":"L","name":"Léonie","gender":"f","look":{"skin":2,"hair":3,"hairColor":6,"accessory":"helmet","bg":3},"clues":[],"victim":true},
+    {"id":"F","name":"Fatou","gender":"f","look":{"skin":0,"hair":0,"hairColor":4,"accessory":"scarf","bg":5},"clues":[{"t":"on","obj":"stretcher"}]},
+    {"id":"I","name":"Ismaël","gender":"m","look":{"skin":1,"hair":1,"hairColor":3,"accessory":"none","bg":4},"clues":[{"t":"with","who":"F"}]},
+    {"id":"E","name":"Ernesto","gender":"m","look":{"skin":5,"hair":8,"hairColor":5,"accessory":"bandana","bg":1},"clues":[{"t":"beside","obj":"antenna"}]},
+    {"id":"R","name":"Romain","gender":"m","look":{"skin":3,"hair":6,"hairColor":7,"accessory":"beard","bg":0},"clues":[{"t":"dir","dir":"W","of":{"obj":"stool"},"exact":1}]}
+  ],
+  "solution": {"C":[0,4],"L":[1,6],"E":[2,2],"J":[3,0],"R":[4,5],"I":[5,1],"F":[6,3]}
+}

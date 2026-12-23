@@ -1,0 +1,38 @@
+{
+  "id": "jour-2027-02-28",
+  "date": "2027-02-28",
+  "title": "La salle d'escalade",
+  "difficulty": 2,
+  "size": 6,
+  "twist": {"weapon":true},
+  "ambience": "hall",
+  "intro": "Joséphine avait ouvert une voie que personne n'avait encore réussie, et que personne n'expliquera plus. Un seul des cinq grimpeurs assurait la victime d'un peu trop près.",
+  "rooms": [
+    {"key":"a","name":"Studio","g":"m","floor":"parquet"},
+    {"key":"b","name":"Buvette","g":"f","floor":"checker"},
+    {"key":"c","name":"Réserve","g":"f","floor":"brick"},
+    {"key":"d","name":"Mezzanine","g":"f","floor":"metal"},
+    {"key":"e","name":"Arène","g":"f","floor":"tatami"}
+  ],
+  "roomMap": ["bbbbbb","aabeee","aaaeee","aaccce","ddcccc","dddccc"],
+  "objects": [
+    {"type":"counter","r":0,"c":5},
+    {"type":"stool","r":1,"c":2},
+    {"type":"plant","r":2,"c":0},
+    {"type":"rug","r":2,"c":3,"w":2},
+    {"type":"stool","r":3,"c":4},
+    {"type":"cushion","r":3,"c":5},
+    {"type":"table","r":4,"c":1},
+    {"type":"armchair","r":5,"c":2},
+    {"type":"locker","r":5,"c":3}
+  ],
+  "people": [
+    {"id":"L","name":"Lucas","gender":"m","look":{"skin":5,"hair":7,"hairColor":0,"accessory":"beret","bg":3},"clues":[{"t":"on","obj":"armchair"}]},
+    {"id":"I","name":"Igor","gender":"m","look":{"skin":4,"hair":13,"hairColor":7,"accessory":"bandana","bg":0},"clues":[{"t":"on","obj":"cushion"}]},
+    {"id":"H","name":"Hélène","gender":"f","look":{"skin":2,"hair":9,"hairColor":3,"accessory":"hat","bg":1},"clues":[{"t":"room","room":"b"}]},
+    {"id":"J","name":"Joséphine","gender":"f","look":{"skin":0,"hair":4,"hairColor":2,"accessory":"cap","bg":7},"clues":[],"victim":true},
+    {"id":"S","name":"Simone","gender":"f","look":{"skin":1,"hair":5,"hairColor":4,"accessory":"earrings","bg":6},"clues":[{"t":"sees","obj":"stool"}]},
+    {"id":"D","name":"Diego","gender":"m","look":{"skin":3,"hair":6,"hairColor":6,"accessory":"beard","bg":5},"clues":[{"t":"alone","not":true},{"t":"dir","dir":"N","of":{"obj":"plant"}}]}
+  ],
+  "solution": {"H":[0,3],"D":[1,0],"J":[2,1],"I":[3,5],"S":[4,4],"L":[5,2]}
+}

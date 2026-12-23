@@ -1,0 +1,39 @@
+{
+  "id": "jour-2027-02-10",
+  "date": "2027-02-10",
+  "title": "Le train de nuit",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "night",
+  "intro": "Le contrôleur a frappé trois fois à la porte d'Ursule, sans réponse. Aucun arrêt depuis minuit : les cinq suspects sont tous à bord.",
+  "rooms": [
+    {"key":"a","name":"Couloir","g":"m","floor":"wood"},
+    {"key":"b","name":"Compartiment","g":"m","floor":"carpet"},
+    {"key":"c","name":"Fourgon","g":"m","floor":"metal"},
+    {"key":"d","name":"Office","g":"m","floor":"tile"},
+    {"key":"e","name":"Motrice","g":"f","floor":"concrete"}
+  ],
+  "roomMap": ["ccccdd","eaacdd","eaaccc","eeaccc","eebbbb","eebbbb"],
+  "objects": [
+    {"type":"crate","r":0,"c":3},
+    {"type":"sink","r":0,"c":5},
+    {"type":"fridge","r":1,"c":5},
+    {"type":"console","r":2,"c":0,"h":2},
+    {"type":"stool","r":2,"c":1},
+    {"type":"suitcase","r":2,"c":2},
+    {"type":"bike","r":2,"c":3},
+    {"type":"chest","r":2,"c":4},
+    {"type":"bunk","r":4,"c":2,"w":2},
+    {"type":"seat","r":5,"c":0},
+    {"type":"lamp","r":5,"c":5}
+  ],
+  "people": [
+    {"id":"K","name":"Karine","gender":"f","look":{"skin":2,"hair":6,"hairColor":2,"accessory":"scarf","bg":7},"clues":[{"t":"alone"}]},
+    {"id":"D","name":"Diane","gender":"f","look":{"skin":0,"hair":9,"hairColor":3,"accessory":"cap","bg":1},"clues":[{"t":"dir","dir":"W","of":{"obj":"bunk"}},{"t":"alone"}]},
+    {"id":"U","name":"Ursule","gender":"f","look":{"skin":3,"hair":4,"hairColor":6,"accessory":"earrings","bg":0},"clues":[],"victim":true},
+    {"id":"E","name":"Edmond","gender":"m","look":{"skin":1,"hair":1,"hairColor":4,"accessory":"hat","bg":4},"clues":[{"t":"beside","obj":"crate"}]},
+    {"id":"I","name":"Ivan","gender":"m","look":{"skin":5,"hair":13,"hairColor":5,"accessory":"beret","bg":5},"clues":[{"t":"on","obj":"seat"}]},
+    {"id":"C","name":"Carlos","gender":"m","look":{"skin":4,"hair":0,"hairColor":0,"accessory":"none","bg":6},"clues":[{"t":"room","room":"b"},{"t":"on","obj":"bunk","not":true}]}
+  ],
+  "solution": {"E":[0,2],"K":[1,4],"D":[2,1],"U":[3,3],"C":[4,5],"I":[5,0]}
+}

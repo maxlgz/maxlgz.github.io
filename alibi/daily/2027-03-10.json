@@ -1,0 +1,40 @@
+{
+  "id": "jour-2027-03-10",
+  "date": "2027-03-10",
+  "title": "La fête foraine",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "night",
+  "intro": "Les lampions clignotent encore, mais Éliott ne criera plus « en voiture ! ». Barbe à papa ou pas, l'un des cinq suspects a les mains sales.",
+  "rooms": [
+    {"key":"a","name":"Roulotte","g":"f","floor":"carpet"},
+    {"key":"b","name":"Manège","g":"m","floor":"checker"},
+    {"key":"c","name":"Bal","g":"m","floor":"wood"},
+    {"key":"d","name":"Friterie","g":"f","floor":"tile"},
+    {"key":"e","name":"Piste","g":"f","floor":"metal"},
+    {"key":"f","name":"Allée","g":"f","floor":"cobble"}
+  ],
+  "roomMap": ["aaeeee","aaafff","aaafff","acabdf","ccbbdf","ccbbdd"],
+  "objects": [
+    {"type":"console","r":0,"c":4,"w":2},
+    {"type":"cushion","r":1,"c":2},
+    {"type":"counter","r":1,"c":3},
+    {"type":"chest","r":2,"c":2},
+    {"type":"barrel","r":2,"c":3},
+    {"type":"stool","r":2,"c":4},
+    {"type":"lamp","r":3,"c":1},
+    {"type":"armchair","r":3,"c":2},
+    {"type":"swing","r":4,"c":2},
+    {"type":"rug","r":5,"c":0},
+    {"type":"table","r":5,"c":5}
+  ],
+  "people": [
+    {"id":"M","name":"Margaux","gender":"f","look":{"skin":4,"hair":3,"hairColor":0,"accessory":"cap","bg":2},"clues":[{"t":"on","obj":"swing","not":true}]},
+    {"id":"E","name":"Éliott","gender":"m","look":{"skin":2,"hair":11,"hairColor":2,"accessory":"glasses","bg":6},"clues":[],"victim":true},
+    {"id":"S","name":"Salomé","gender":"f","look":{"skin":0,"hair":5,"hairColor":4,"accessory":"bandana","bg":5},"clues":[{"t":"beside","obj":"barrel"}]},
+    {"id":"H","name":"Honoré","gender":"m","look":{"skin":5,"hair":6,"hairColor":7,"accessory":"none","bg":0},"clues":[{"t":"room","room":"e"}]},
+    {"id":"C","name":"Cyprien","gender":"m","look":{"skin":1,"hair":8,"hairColor":6,"accessory":"bow","bg":1},"clues":[{"t":"on","obj":"swing"}]},
+    {"id":"G","name":"Gina","gender":"f","look":{"skin":3,"hair":2,"hairColor":5,"accessory":"beret","bg":7},"clues":[{"t":"dir","dir":"N","of":{"obj":"stool"}},{"t":"sameCol","obj":"rug"}]}
+  ],
+  "solution": {"H":[0,3],"G":[1,0],"S":[2,4],"E":[3,5],"C":[4,2],"M":[5,1]}
+}

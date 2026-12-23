@@ -1,0 +1,33 @@
+{
+  "id": "jour-2027-04-19",
+  "date": "2027-04-19",
+  "title": "Les puces",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "kitchen",
+  "intro": "Les étals se replient, les prix aussi, mais Margaux ne remballera pas sa marchandise. Quatre chineurs fouillaient encore les cartons.",
+  "rooms": [
+    {"key":"a","name":"Allée","g":"f","floor":"cobble"},
+    {"key":"b","name":"Buvette","g":"f","floor":"checker"},
+    {"key":"c","name":"Brocante","g":"f","floor":"carpet"}
+  ],
+  "roomMap": ["bbaaa","bbbaa","bbccc","bbccc","bbccc"],
+  "objects": [
+    {"type":"table","r":0,"c":1},
+    {"type":"bench","r":0,"c":3,"h":2},
+    {"type":"stool","r":1,"c":0},
+    {"type":"trolley","r":1,"c":4},
+    {"type":"counter","r":3,"c":1},
+    {"type":"throne","r":3,"c":3},
+    {"type":"chest","r":4,"c":2},
+    {"type":"globe","r":4,"c":3}
+  ],
+  "people": [
+    {"id":"M","name":"Margaux","gender":"f","look":{"skin":4,"hair":5,"hairColor":6,"accessory":"earrings","bg":4},"clues":[],"victim":true},
+    {"id":"S","name":"Sabine","gender":"f","look":{"skin":0,"hair":12,"hairColor":3,"accessory":"glasses","bg":3},"clues":[{"t":"beside","obj":"counter"}]},
+    {"id":"D","name":"Dina","gender":"f","look":{"skin":2,"hair":4,"hairColor":0,"accessory":"hat","bg":0},"clues":[{"t":"beside","obj":"globe"}]},
+    {"id":"V","name":"Valère","gender":"m","look":{"skin":3,"hair":0,"hairColor":4,"accessory":"beard","bg":1},"clues":[{"t":"on","obj":"throne"}]},
+    {"id":"X","name":"Xavier","gender":"m","look":{"skin":5,"hair":8,"hairColor":1,"accessory":"none","bg":5},"clues":[{"t":"alone"}]}
+  ],
+  "solution": {"X":[0,2],"M":[1,0],"S":[2,1],"V":[3,3],"D":[4,4]}
+}

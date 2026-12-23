@@ -1,0 +1,33 @@
+{
+  "id": "jour-2027-04-13",
+  "date": "2027-04-13",
+  "title": "Les thermes",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "pool",
+  "intro": "Dans la vapeur, personne n'a rien vu, surtout pas la fin d'Ali. Quatre curistes marinaient encore à la fermeture.",
+  "rooms": [
+    {"key":"a","name":"Salon","g":"m","floor":"parquet"},
+    {"key":"b","name":"Vestiaire","g":"m","floor":"tile"},
+    {"key":"c","name":"Tisanerie","g":"f","floor":"tatami"},
+    {"key":"d","name":"Solarium","g":"m","floor":"deck"}
+  ],
+  "roomMap": ["cccdd","cccdd","ccddd","aabbb","aaabb"],
+  "objects": [
+    {"type":"deckchair","r":0,"c":1},
+    {"type":"towel","r":0,"c":3,"w":2},
+    {"type":"rug","r":3,"c":0,"w":2},
+    {"type":"sink","r":3,"c":3},
+    {"type":"locker","r":3,"c":4},
+    {"type":"shelf","r":4,"c":1},
+    {"type":"stool","r":4,"c":3}
+  ],
+  "people": [
+    {"id":"O","name":"Octavio","gender":"m","look":{"skin":5,"hair":0,"hairColor":3,"accessory":"bandana","bg":6},"clues":[{"t":"sameRow","obj":"deckchair"}]},
+    {"id":"A","name":"Ali","gender":"m","look":{"skin":2,"hair":11,"hairColor":6,"accessory":"moustache","bg":4},"clues":[],"victim":true},
+    {"id":"I","name":"Iris","gender":"f","look":{"skin":0,"hair":12,"hairColor":2,"accessory":"none","bg":5},"clues":[{"t":"on","obj":"stool"}]},
+    {"id":"V","name":"Valentine","gender":"f","look":{"skin":1,"hair":8,"hairColor":1,"accessory":"headphones","bg":0},"clues":[{"t":"on","obj":"rug"}]},
+    {"id":"U","name":"Urbain","gender":"m","look":{"skin":3,"hair":7,"hairColor":0,"accessory":"scarf","bg":1},"clues":[{"t":"beside","obj":"deckchair"}]}
+  ],
+  "solution": {"O":[0,4],"U":[1,1],"A":[2,2],"V":[3,0],"I":[4,3]}
+}

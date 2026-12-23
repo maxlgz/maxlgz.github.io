@@ -1,0 +1,35 @@
+{
+  "id": "jour-2027-04-06",
+  "date": "2027-04-06",
+  "title": "Le haras",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "birds",
+  "intro": "Jour de concours au haras des Grands-Ormes, et Dorothée ne prendra pas le départ. Quatre cavaliers et soigneurs étaient présents sur le domaine.",
+  "rooms": [
+    {"key":"a","name":"Manège","g":"m","floor":"sand"},
+    {"key":"b","name":"Sellerie","g":"f","floor":"wood"},
+    {"key":"c","name":"Écurie","g":"f","floor":"brick"},
+    {"key":"d","name":"Cour","g":"f","floor":"cobble"},
+    {"key":"e","name":"Paddock","g":"m","floor":"grass"}
+  ],
+  "roomMap": ["eebbb","eebbb","dccbb","ddcaa","ddaaa"],
+  "objects": [
+    {"type":"tree","r":0,"c":0},
+    {"type":"well","r":1,"c":0},
+    {"type":"bench","r":1,"c":2,"w":2},
+    {"type":"wardrobe","r":2,"c":3},
+    {"type":"tractor","r":3,"c":0,"w":2},
+    {"type":"hay","r":3,"c":2},
+    {"type":"horse","r":4,"c":2},
+    {"type":"barrel","r":4,"c":4}
+  ],
+  "people": [
+    {"id":"E","name":"Émile","gender":"m","look":{"skin":4,"hair":5,"hairColor":0,"accessory":"none","bg":5},"clues":[{"t":"on","obj":"horse"}]},
+    {"id":"L","name":"Loïc","gender":"m","look":{"skin":1,"hair":13,"hairColor":4,"accessory":"moustache","bg":6},"clues":[{"t":"beside","obj":"bench"},{"t":"sameRow","obj":"tree"}]},
+    {"id":"B","name":"Babette","gender":"f","look":{"skin":2,"hair":0,"hairColor":7,"accessory":"beret","bg":3},"clues":[{"t":"room","room":"c"}]},
+    {"id":"D","name":"Dorothée","gender":"f","look":{"skin":3,"hair":9,"hairColor":6,"accessory":"cowboy","bg":0},"clues":[],"victim":true},
+    {"id":"H","name":"Hubert","gender":"m","look":{"skin":5,"hair":7,"hairColor":5,"accessory":"bow","bg":1},"clues":[{"t":"alone"}]}
+  ],
+  "solution": {"L":[0,3],"D":[1,4],"B":[2,1],"H":[3,0],"E":[4,2]}
+}

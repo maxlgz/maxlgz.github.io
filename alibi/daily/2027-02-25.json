@@ -1,0 +1,39 @@
+{
+  "id": "jour-2027-02-25",
+  "date": "2027-02-25",
+  "title": "L'atelier de poterie",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "rooms",
+  "intro": "Le vase tournait encore quand on a découvert Kamel, les mains pleines d'argile. Les cinq alibis sont déjà pleins de fêlures : à vous de trouver celui qui casse.",
+  "rooms": [
+    {"key":"a","name":"Boutique","g":"f","floor":"parquet"},
+    {"key":"b","name":"Atelier","g":"m","floor":"tile"},
+    {"key":"c","name":"Cour","g":"f","floor":"gravel"},
+    {"key":"d","name":"Chaufferie","g":"f","floor":"brick"},
+    {"key":"e","name":"Séchoir","g":"m","floor":"wood"}
+  ],
+  "roomMap": ["bbbbdd","bbbbdd","bbbbdd","aaaddd","aaccee","acccee"],
+  "objects": [
+    {"type":"table","r":0,"c":2},
+    {"type":"stool","r":0,"c":3},
+    {"type":"crate","r":0,"c":4},
+    {"type":"stove","r":1,"c":5},
+    {"type":"sink","r":2,"c":0},
+    {"type":"rug","r":3,"c":0},
+    {"type":"counter","r":3,"c":1},
+    {"type":"stool","r":3,"c":5},
+    {"type":"statue","r":4,"c":3},
+    {"type":"plant","r":5,"c":1},
+    {"type":"bench","r":5,"c":4,"w":2}
+  ],
+  "people": [
+    {"id":"F","name":"Félix","gender":"m","look":{"skin":5,"hair":6,"hairColor":1,"accessory":"glasses","bg":0},"clues":[{"t":"on","obj":"stool"}]},
+    {"id":"K","name":"Kamel","gender":"m","look":{"skin":4,"hair":7,"hairColor":0,"accessory":"beard","bg":3},"clues":[],"victim":true},
+    {"id":"G","name":"Gladys","gender":"f","look":{"skin":1,"hair":12,"hairColor":7,"accessory":"scarf","bg":2},"clues":[{"t":"beside","obj":"sink"}]},
+    {"id":"L","name":"Lilou","gender":"f","look":{"skin":3,"hair":0,"hairColor":2,"accessory":"bandana","bg":5},"clues":[{"t":"on","obj":"stool"},{"t":"sees","obj":"stove"}]},
+    {"id":"A","name":"Amine","gender":"m","look":{"skin":0,"hair":4,"hairColor":5,"accessory":"moustache","bg":7},"clues":[{"t":"with","who":"N","not":true}]},
+    {"id":"N","name":"Nina","gender":"f","look":{"skin":2,"hair":8,"hairColor":3,"accessory":"bow","bg":4},"clues":[{"t":"beside","obj":"rug"}]}
+  ],
+  "solution": {"F":[0,3],"K":[1,4],"G":[2,1],"L":[3,5],"N":[4,0],"A":[5,2]}
+}

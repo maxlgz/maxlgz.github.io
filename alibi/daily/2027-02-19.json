@@ -1,0 +1,39 @@
+{
+  "id": "jour-2027-02-19",
+  "date": "2027-02-19",
+  "title": "La scierie",
+  "difficulty": 2,
+  "rows": 5,
+  "cols": 8,
+  "ambience": "birds",
+  "intro": "La scie s'est tue avant l'heure, et Laure n'a pas pointé à la sortie. Entre les quatre suspects, on ne sait plus de quel bois ils se chauffent.",
+  "rooms": [
+    {"key":"a","name":"Séchoir","g":"m","floor":"wood"},
+    {"key":"b","name":"Lisière","g":"f","floor":"grass"},
+    {"key":"c","name":"Hangar","g":"m","floor":"concrete"},
+    {"key":"d","name":"Cantine","g":"f","floor":"checker"},
+    {"key":"e","name":"Parking","g":"m","floor":"gravel"},
+    {"key":"f","name":"Parc à bois","g":"m","floor":"dirt"}
+  ],
+  "roomMap": ["cccccfff","cdddffff","ddddbbbe","aaaabbee","aaaaaaee"],
+  "objects": [
+    {"type":"stool","r":0,"c":3},
+    {"type":"ladder","r":0,"c":4},
+    {"type":"tractor","r":0,"c":6},
+    {"type":"tree","r":0,"c":7},
+    {"type":"stove","r":2,"c":0},
+    {"type":"table","r":2,"c":2},
+    {"type":"bush","r":2,"c":4},
+    {"type":"shelf","r":3,"c":3},
+    {"type":"car","r":3,"c":6,"w":2},
+    {"type":"chair","r":4,"c":3}
+  ],
+  "people": [
+    {"id":"M","name":"Marius","gender":"m","look":{"skin":2,"hair":1,"hairColor":2,"accessory":"beard","bg":0},"clues":[{"t":"beside","obj":"ladder"}]},
+    {"id":"I","name":"Ilona","gender":"f","look":{"skin":4,"hair":4,"hairColor":7,"accessory":"beret","bg":4},"clues":[{"t":"on","obj":"car"},{"t":"with","who":"Y"}]},
+    {"id":"Z","name":"Zacharie","gender":"m","look":{"skin":3,"hair":8,"hairColor":4,"accessory":"bandana","bg":1},"clues":[{"t":"dir","dir":"W","of":{"obj":"tractor"},"exact":2}]},
+    {"id":"L","name":"Laure","gender":"f","look":{"skin":5,"hair":2,"hairColor":0,"accessory":"cap","bg":2},"clues":[],"victim":true},
+    {"id":"Y","name":"Yvette","gender":"f","look":{"skin":1,"hair":13,"hairColor":6,"accessory":"scarf","bg":3},"clues":[{"t":"alone","not":true}]}
+  ],
+  "solution": {"M":[0,3],"L":[1,0],"Y":[2,7],"I":[3,6],"Z":[4,4]}
+}

@@ -1,0 +1,34 @@
+{
+  "id": "jour-2027-03-01",
+  "date": "2027-03-01",
+  "title": "L'imprimerie",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "hall",
+  "intro": "La une était prête, il ne manquait que le bon à tirer de Dorothée. Tout est écrit noir sur blanc dans les dépositions des quatre suspects.",
+  "rooms": [
+    {"key":"a","name":"Reliure","g":"f","floor":"tile"},
+    {"key":"b","name":"Labo","g":"m","floor":"metal"},
+    {"key":"c","name":"Quai","g":"m","floor":"brick"},
+    {"key":"d","name":"Typographie","g":"f","floor":"wood"}
+  ],
+  "roomMap": ["ccbbb","dccbb","dccab","ddaaa","aaaaa"],
+  "objects": [
+    {"type":"bench","r":1,"c":1,"w":2},
+    {"type":"barrel","r":1,"c":3},
+    {"type":"crate","r":2,"c":2},
+    {"type":"stool","r":2,"c":4},
+    {"type":"desk","r":3,"c":1},
+    {"type":"chair","r":3,"c":2},
+    {"type":"chest","r":3,"c":4},
+    {"type":"table","r":4,"c":3}
+  ],
+  "people": [
+    {"id":"E","name":"Étienne","gender":"m","look":{"skin":5,"hair":4,"hairColor":7,"accessory":"none","bg":7},"clues":[{"t":"beside","obj":"barrel"}]},
+    {"id":"J","name":"Jade","gender":"f","look":{"skin":0,"hair":13,"hairColor":6,"accessory":"glasses","bg":4},"clues":[{"t":"on","obj":"stool"}]},
+    {"id":"O","name":"Oscar","gender":"m","look":{"skin":1,"hair":6,"hairColor":1,"accessory":"bow","bg":3},"clues":[{"t":"on","obj":"bench"}]},
+    {"id":"A","name":"Aurélien","gender":"m","look":{"skin":2,"hair":5,"hairColor":0,"accessory":"cap","bg":6},"clues":[{"t":"sameRow","obj":"table"}]},
+    {"id":"D","name":"Dorothée","gender":"f","look":{"skin":3,"hair":3,"hairColor":2,"accessory":"beret","bg":0},"clues":[],"victim":true}
+  ],
+  "solution": {"E":[0,3],"O":[1,1],"J":[2,4],"D":[3,2],"A":[4,0]}
+}

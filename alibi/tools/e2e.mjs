@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Joue chaque niveau de bout en bout sur un écran de téléphone tactile.
-// Usage : node alibi/tools/e2e.mjs [--base <url>] [--only <id[,id]>] [--dark] [--shots <dossier>]
+// Usage : node alibi/tools/e2e.mjs [--base <url>] [--only <id[,id]>] [--daily <AAAA-MM-JJ[,…]|N>] [--dark] [--shots <dossier>]
+// --daily : joue des enquêtes du jour (dates passées ou du jour) au lieu des niveaux ; un nombre N prend N jours répartis.
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { LEVELS } from '../js/levels.js';
@@ -14,8 +15,20 @@ const only = opt('--only') ? opt('--only').split(',') : null;
 const dark = args.includes('--dark');
 const shots = opt('--shots');
 
-const levels = LEVELS.filter((l) => !only || only.includes(l.id));
-if (!levels.length || (only && levels.length !== only.length)) { console.error('Niveau inconnu dans --only.'); process.exit(2); }
+const dailyOpt = opt('--daily');
+let levels;
+if (dailyOpt) {
+  const { readFileSync } = await import('node:fs');
+  const dir = new URL('../daily/', import.meta.url);
+  const all = JSON.parse(readFileSync(new URL('index.json', dir), 'utf8')).dates;
+  const dates = /^\d+$/.test(dailyOpt)
+    ? Array.from({ length: Math.min(+dailyOpt, all.length) }, (_, i) => all[Math.floor(i * all.length / Math.min(+dailyOpt, all.length))])
+    : dailyOpt.split(',');
+  levels = dates.map((d) => ({ ...JSON.parse(readFileSync(new URL(`${d}.json`, dir), 'utf8')), route: `#/jour/${d}`, date: d }));
+} else {
+  levels = LEVELS.filter((l) => !only || only.includes(l.id));
+  if (!levels.length || (only && levels.length !== only.length)) { console.error('Niveau inconnu dans --only.'); process.exit(2); }
+}
 if (shots) await mkdir(shots, { recursive: true });
 
 async function play(context, raw) {
@@ -33,7 +46,8 @@ async function play(context, raw) {
   };
   const shot = (name) => (shots ? page.screenshot({ path: join(shots, `${raw.id}-${name}${dark ? '-sombre' : ''}.png`) }) : null);
 
-  await page.goto(`${base}#/jouer/${encodeURIComponent(raw.id)}`);
+  if (raw.date) await page.clock.setFixedTime(new Date(`${raw.date}T22:00:00`)); // l'enquête du jour n'ouvre pas une date future
+  await page.goto(`${base}${raw.route || `#/jouer/${encodeURIComponent(raw.id)}`}`);
   await page.locator('.screen.game').waitFor({ timeout: 20000 });
   const intro = page.locator('dialog [data-go]');
   if (await intro.count()) { await intro.click(); await intro.waitFor({ state: 'detached' }); }
@@ -60,7 +74,9 @@ async function play(context, raw) {
   await page.locator('dialog [data-w="home"]').waitFor({ timeout: 5000 });
   await noScrollX('victoire');
   await shot('victoire');
-  const done = await page.evaluate((id) => JSON.parse(localStorage.getItem('alibi:progress') || '{}')[id]?.done, raw.id);
+  const done = raw.date
+    ? await page.evaluate((d) => !!JSON.parse(localStorage.getItem('alibi:daily') || '{}').done?.[d], raw.date)
+    : await page.evaluate((id) => JSON.parse(localStorage.getItem('alibi:progress') || '{}')[id]?.done, raw.id);
   if (!done) throw new Error('progression non enregistrée');
   if (errors.length) throw new Error(`erreurs console : ${errors.join(' | ')}`);
 }

@@ -1,0 +1,45 @@
+{
+  "id": "jour-2027-02-21",
+  "date": "2027-02-21",
+  "title": "Les marionnettes",
+  "difficulty": 3,
+  "size": 7,
+  "twist": {"weapon":true},
+  "ambience": "music",
+  "intro": "Les fils se sont emmêlés, et Adèle n'est plus là pour les dénouer. Qui tirait les ficelles ? L'un de ces six suspects, assurément.",
+  "rooms": [
+    {"key":"a","name":"Fosse","g":"f","floor":"brick"},
+    {"key":"b","name":"Salle","g":"f","floor":"carpet"},
+    {"key":"c","name":"Costumes","g":"p","floor":"parquet"},
+    {"key":"d","name":"Réserve","g":"f","floor":"concrete"},
+    {"key":"e","name":"Billetterie","g":"f","floor":"checker"},
+    {"key":"f","name":"Castelet","g":"m","floor":"wood"}
+  ],
+  "roomMap": ["eeeefff","eeeffff","eeedddf","bbedddd","bbbcaaa","bbbccaa","bbcccca"],
+  "objects": [
+    {"type":"counter","r":1,"c":2},
+    {"type":"ladder","r":1,"c":5},
+    {"type":"lamp","r":1,"c":6},
+    {"type":"chair","r":2,"c":1},
+    {"type":"crate","r":2,"c":3},
+    {"type":"stool","r":2,"c":5},
+    {"type":"plant","r":3,"c":2},
+    {"type":"shelf","r":3,"c":4},
+    {"type":"chest","r":4,"c":3},
+    {"type":"stool","r":4,"c":5},
+    {"type":"piano","r":4,"c":6},
+    {"type":"bench","r":5,"c":1,"h":2},
+    {"type":"chair","r":5,"c":6},
+    {"type":"wardrobe","r":6,"c":5}
+  ],
+  "people": [
+    {"id":"D","name":"Damien","gender":"m","look":{"skin":4,"hair":5,"hairColor":3,"accessory":"scarf","bg":1},"clues":[{"t":"on","obj":"bench"}]},
+    {"id":"O","name":"Oriane","gender":"f","look":{"skin":3,"hair":6,"hairColor":5,"accessory":"beret","bg":2},"clues":[{"t":"with","who":"D"}]},
+    {"id":"G","name":"Gustave","gender":"m","look":{"skin":2,"hair":8,"hairColor":2,"accessory":"hat","bg":6},"clues":[{"t":"dir","dir":"E","of":{"obj":"plant"},"exact":3}]},
+    {"id":"M","name":"Milo","gender":"m","look":{"skin":5,"hair":0,"hairColor":0,"accessory":"glasses","bg":0},"clues":[{"t":"dir","dir":"S","of":{"who":"O"},"exact":2},{"t":"sameRow","obj":"chair"}]},
+    {"id":"L","name":"Laure","gender":"f","look":{"skin":1,"hair":2,"hairColor":4,"accessory":"cap","bg":7},"clues":[{"t":"room","room":"b"}]},
+    {"id":"N","name":"Nabil","gender":"m","look":{"skin":0,"hair":1,"hairColor":7,"accessory":"beard","bg":5},"clues":[{"t":"beside","obj":"ladder"}]},
+    {"id":"A","name":"Adèle","gender":"f","look":{"skin":4,"hair":10,"hairColor":6,"accessory":"bow","bg":3},"clues":[],"victim":true}
+  ],
+  "solution": {"A":[0,6],"N":[1,4],"G":[2,5],"O":[3,0],"L":[4,2],"M":[5,3],"D":[6,1]}
+}

@@ -1,0 +1,41 @@
+{
+  "id": "jour-2027-03-13",
+  "date": "2027-03-13",
+  "title": "Le train de nuit",
+  "difficulty": 3,
+  "size": 7,
+  "ambience": "night",
+  "intro": "Le train de nuit est entré en gare à l'heure ; Ingrid n'en est pas descendue. Aucun arrêt depuis minuit : les six suspects sont tous à bord.",
+  "rooms": [
+    {"key":"a","name":"Restaurant","g":"m","floor":"parquet"},
+    {"key":"b","name":"Quai","g":"m","floor":"cobble"},
+    {"key":"c","name":"Compartiment","g":"m","floor":"carpet"},
+    {"key":"d","name":"Salon","g":"m","floor":"checker"},
+    {"key":"e","name":"Motrice","g":"f","floor":"concrete"}
+  ],
+  "roomMap": ["cccddbb","cccdabb","ccaaabb","ccaaabe","ccaaabe","aaaaeee","aaaaeee"],
+  "objects": [
+    {"type":"bunk","r":0,"c":0,"w":2},
+    {"type":"armchair","r":0,"c":3},
+    {"type":"suitcase","r":1,"c":2},
+    {"type":"piano","r":1,"c":3},
+    {"type":"chair","r":2,"c":2},
+    {"type":"suitcase","r":2,"c":5},
+    {"type":"counter","r":3,"c":3},
+    {"type":"table","r":3,"c":4},
+    {"type":"lamp","r":3,"c":5},
+    {"type":"ladder","r":5,"c":6},
+    {"type":"console","r":6,"c":4,"w":2},
+    {"type":"seat","r":6,"c":6}
+  ],
+  "people": [
+    {"id":"E","name":"Éliott","gender":"m","look":{"skin":0,"hair":7,"hairColor":1,"accessory":"none","bg":7},"clues":[{"t":"dir","dir":"W","of":{"obj":"chair"}}]},
+    {"id":"W","name":"Walter","gender":"m","look":{"skin":0,"hair":4,"hairColor":3,"accessory":"bandana","bg":5},"clues":[{"t":"on","obj":"seat"}]},
+    {"id":"H","name":"Hélène","gender":"f","look":{"skin":4,"hair":5,"hairColor":5,"accessory":"headphones","bg":3},"clues":[{"t":"room","room":"e"}]},
+    {"id":"O","name":"Oriane","gender":"f","look":{"skin":2,"hair":12,"hairColor":2,"accessory":"glasses","bg":4},"clues":[{"t":"sameCol","obj":"piano"}]},
+    {"id":"G","name":"Georges","gender":"m","look":{"skin":1,"hair":8,"hairColor":7,"accessory":"beard","bg":1},"clues":[{"t":"beside","obj":"lamp"}]},
+    {"id":"I","name":"Ingrid","gender":"f","look":{"skin":5,"hair":3,"hairColor":0,"accessory":"cap","bg":6},"clues":[],"victim":true},
+    {"id":"D","name":"Dimitri","gender":"m","look":{"skin":3,"hair":11,"hairColor":4,"accessory":"bow","bg":0},"clues":[{"t":"dir","dir":"W","of":{"who":"O"},"exact":2},{"t":"sameRow","obj":"piano"}]}
+  ],
+  "solution": {"E":[0,0],"D":[1,1],"O":[2,3],"I":[3,2],"G":[4,5],"H":[5,4],"W":[6,6]}
+}

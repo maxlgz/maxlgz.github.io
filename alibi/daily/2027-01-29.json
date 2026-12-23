@@ -1,0 +1,39 @@
+{
+  "id": "jour-2027-01-29",
+  "date": "2027-01-29",
+  "title": "L'imprimerie",
+  "difficulty": 2,
+  "rows": 5,
+  "cols": 8,
+  "ambience": "hall",
+  "intro": "Le journal du matin annoncera la mort de Philémon, si quelqu'un pense à l'imprimer. Tout est écrit noir sur blanc dans les dépositions des quatre suspects.",
+  "rooms": [
+    {"key":"a","name":"Typographie","g":"f","floor":"wood"},
+    {"key":"b","name":"Labo","g":"m","floor":"metal"},
+    {"key":"c","name":"Atelier","g":"m","floor":"concrete"},
+    {"key":"d","name":"Quai","g":"m","floor":"brick"},
+    {"key":"e","name":"Reliure","g":"f","floor":"tile"}
+  ],
+  "roomMap": ["bbbbdddd","bbbddddd","bbcdddde","bccddeee","aaaaeeee"],
+  "objects": [
+    {"type":"trolley","r":0,"c":4},
+    {"type":"sink","r":1,"c":1},
+    {"type":"barrel","r":1,"c":2},
+    {"type":"bench","r":1,"c":4,"h":2},
+    {"type":"stool","r":2,"c":0},
+    {"type":"console","r":3,"c":2},
+    {"type":"crate","r":3,"c":4},
+    {"type":"chest","r":3,"c":5},
+    {"type":"stool","r":4,"c":1},
+    {"type":"table","r":4,"c":5},
+    {"type":"chair","r":4,"c":6}
+  ],
+  "people": [
+    {"id":"L","name":"Léon","gender":"m","look":{"skin":0,"hair":5,"hairColor":4,"accessory":"glasses","bg":1},"clues":[{"t":"on","obj":"bench"}]},
+    {"id":"I","name":"Ismaël","gender":"m","look":{"skin":4,"hair":0,"hairColor":7,"accessory":"bandana","bg":2},"clues":[{"t":"room","room":"b"},{"t":"sees","obj":"stool"}]},
+    {"id":"P","name":"Philémon","gender":"m","look":{"skin":3,"hair":6,"hairColor":3,"accessory":"beret","bg":4},"clues":[],"victim":true},
+    {"id":"Z","name":"Zita","gender":"f","look":{"skin":5,"hair":3,"hairColor":5,"accessory":"bow","bg":3},"clues":[{"t":"room","room":"c"}]},
+    {"id":"C","name":"Clotilde","gender":"f","look":{"skin":1,"hair":12,"hairColor":6,"accessory":"earrings","bg":7},"clues":[{"t":"dir","dir":"N","of":{"obj":"chair"},"exact":2}]}
+  ],
+  "solution": {"I":[0,0],"L":[1,4],"C":[2,7],"Z":[3,1],"P":[4,6]}
+}

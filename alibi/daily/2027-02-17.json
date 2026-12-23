@@ -1,0 +1,36 @@
+{
+  "id": "jour-2027-02-17",
+  "date": "2027-02-17",
+  "title": "La cabane de pêche",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "sea",
+  "intro": "La marée est remontée, pas Djibril. La mer ne dira rien, mais les cinq témoins, eux, ont parlé.",
+  "rooms": [
+    {"key":"a","name":"Sentier","g":"m","floor":"grass"},
+    {"key":"b","name":"Cabane","g":"f","floor":"wood"},
+    {"key":"c","name":"Criée","g":"f","floor":"tile"},
+    {"key":"d","name":"Remise","g":"f","floor":"stone"}
+  ],
+  "roomMap": ["ccdaaa","ccdddd","cccbbb","cccbbb","cccbbb","cccbbb"],
+  "objects": [
+    {"type":"stool","r":0,"c":1},
+    {"type":"bush","r":0,"c":3},
+    {"type":"bike","r":0,"c":5},
+    {"type":"trolley","r":1,"c":0},
+    {"type":"anchor","r":1,"c":2},
+    {"type":"crate","r":1,"c":4},
+    {"type":"counter","r":3,"c":2},
+    {"type":"bunk","r":4,"c":4,"w":2},
+    {"type":"table","r":5,"c":4}
+  ],
+  "people": [
+    {"id":"G","name":"Garance","gender":"f","look":{"skin":3,"hair":8,"hairColor":2,"accessory":"hat","bg":2},"clues":[{"t":"dir","dir":"N","of":{"who":"J"},"exact":3}]},
+    {"id":"L","name":"Ludovic","gender":"m","look":{"skin":4,"hair":7,"hairColor":1,"accessory":"glasses","bg":1},"clues":[{"t":"beside","obj":"trolley"}]},
+    {"id":"J","name":"Julien","gender":"m","look":{"skin":0,"hair":11,"hairColor":5,"accessory":"beard","bg":7},"clues":[{"t":"sameCol","obj":"bike"}]},
+    {"id":"D","name":"Djibril","gender":"m","look":{"skin":2,"hair":13,"hairColor":4,"accessory":"moustache","bg":4},"clues":[],"victim":true},
+    {"id":"I","name":"Irène","gender":"f","look":{"skin":5,"hair":3,"hairColor":0,"accessory":"cap","bg":6},"clues":[{"t":"room","room":"c"}]},
+    {"id":"C","name":"Cécile","gender":"f","look":{"skin":1,"hair":0,"hairColor":7,"accessory":"headphones","bg":0},"clues":[{"t":"on","obj":"stool"}]}
+  ],
+  "solution": {"C":[0,1],"G":[1,3],"L":[2,0],"D":[3,4],"J":[4,5],"I":[5,2]}
+}

@@ -1,0 +1,38 @@
+{
+  "id": "jour-2027-04-15",
+  "date": "2027-04-15",
+  "title": "La fromagerie",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "kitchen",
+  "intro": "Une odeur de crime flotte sur la fromagerie, et ce n'est pas la tomme : Christophe est mort. Cinq visiteurs terminaient la dégustation.",
+  "rooms": [
+    {"key":"a","name":"Étable","g":"f","floor":"dirt"},
+    {"key":"b","name":"Cave","g":"f","floor":"stone"},
+    {"key":"c","name":"Fermette","g":"f","floor":"parquet"},
+    {"key":"d","name":"Boutique","g":"f","floor":"checker"}
+  ],
+  "roomMap": ["bbaddd","bbaadd","bbaadd","baaacc","bbaccc","bbbccc"],
+  "objects": [
+    {"type":"ladder","r":0,"c":1},
+    {"type":"bench","r":0,"c":2,"h":2},
+    {"type":"counter","r":0,"c":5},
+    {"type":"shelf","r":2,"c":1},
+    {"type":"fridge","r":2,"c":4},
+    {"type":"bed","r":3,"c":4,"h":2},
+    {"type":"armchair","r":3,"c":5},
+    {"type":"table","r":4,"c":5},
+    {"type":"barrel","r":5,"c":0},
+    {"type":"stool","r":5,"c":2},
+    {"type":"fireplace","r":5,"c":3}
+  ],
+  "people": [
+    {"id":"E","name":"Éva","gender":"f","look":{"skin":3,"hair":13,"hairColor":2,"accessory":"none","bg":4},"clues":[{"t":"on","obj":"bench"},{"t":"alone"}]},
+    {"id":"V","name":"Victor","gender":"m","look":{"skin":4,"hair":1,"hairColor":3,"accessory":"chef","bg":1},"clues":[{"t":"beside","obj":"counter"}]},
+    {"id":"D","name":"Diego","gender":"m","look":{"skin":2,"hair":5,"hairColor":6,"accessory":"moustache","bg":6},"clues":[{"t":"beside","obj":"stool"}]},
+    {"id":"C","name":"Christophe","gender":"m","look":{"skin":0,"hair":0,"hairColor":4,"accessory":"headphones","bg":2},"clues":[],"victim":true},
+    {"id":"Z","name":"Zita","gender":"f","look":{"skin":5,"hair":12,"hairColor":7,"accessory":"earrings","bg":3},"clues":[{"t":"on","obj":"armchair"}]},
+    {"id":"A","name":"Apolline","gender":"f","look":{"skin":1,"hair":4,"hairColor":1,"accessory":"cap","bg":5},"clues":[{"t":"dir","dir":"S","of":{"obj":"bench"},"exact":3}]}
+  ],
+  "solution": {"V":[0,4],"E":[1,2],"C":[2,0],"Z":[3,5],"A":[4,3],"D":[5,1]}
+}

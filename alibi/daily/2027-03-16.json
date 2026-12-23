@@ -1,0 +1,34 @@
+{
+  "id": "jour-2027-03-16",
+  "date": "2027-03-16",
+  "title": "La bibliothèque",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "rooms",
+  "intro": "Chut ! Joséphine ne dira plus un mot, et le règlement n'y est pour rien. L'épilogue dépend de vous : quatre suspects, une seule fin possible.",
+  "rooms": [
+    {"key":"a","name":"Coin enfants","g":"m","floor":"carpet"},
+    {"key":"b","name":"Archives","g":"p","floor":"concrete"},
+    {"key":"c","name":"Rotonde","g":"f","floor":"checker"},
+    {"key":"d","name":"Cartothèque","g":"f","floor":"tile"}
+  ],
+  "roomMap": ["cbbbb","ccbbb","ccbba","ccbaa","cdddd"],
+  "objects": [
+    {"type":"pillar","r":0,"c":0},
+    {"type":"stool","r":0,"c":4},
+    {"type":"sofa","r":1,"c":1,"h":2},
+    {"type":"shelf","r":1,"c":3},
+    {"type":"crate","r":1,"c":4},
+    {"type":"statue","r":2,"c":0},
+    {"type":"cushion","r":3,"c":4},
+    {"type":"chest","r":4,"c":4}
+  ],
+  "people": [
+    {"id":"J","name":"Joséphine","gender":"f","look":{"skin":0,"hair":12,"hairColor":1,"accessory":"earrings","bg":3},"clues":[],"victim":true},
+    {"id":"W","name":"Wassim","gender":"m","look":{"skin":2,"hair":0,"hairColor":3,"accessory":"cap","bg":0},"clues":[{"t":"beside","obj":"crate"}]},
+    {"id":"N","name":"Noé","gender":"m","look":{"skin":5,"hair":5,"hairColor":0,"accessory":"hat","bg":4},"clues":[{"t":"room","room":"a"}]},
+    {"id":"S","name":"Salomé","gender":"f","look":{"skin":1,"hair":4,"hairColor":7,"accessory":"bow","bg":7},"clues":[{"t":"with","who":"C"}]},
+    {"id":"C","name":"Clovis","gender":"m","look":{"skin":3,"hair":8,"hairColor":5,"accessory":"scarf","bg":1},"clues":[{"t":"beside","obj":"statue"}]}
+  ],
+  "solution": {"W":[0,4],"J":[1,2],"C":[2,1],"N":[3,3],"S":[4,0]}
+}

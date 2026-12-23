@@ -1,0 +1,36 @@
+{
+  "id": "jour-2027-01-13",
+  "date": "2027-01-13",
+  "title": "Le train de nuit",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "night",
+  "intro": "Solène avait composté son billet pour la mer : elle ne verra pas le terminus. Cinq voyageurs ne dormaient pas à cette heure-là.",
+  "rooms": [
+    {"key":"a","name":"Couloir","g":"m","floor":"wood"},
+    {"key":"b","name":"Compartiment","g":"m","floor":"carpet"},
+    {"key":"c","name":"Office","g":"m","floor":"tile"},
+    {"key":"d","name":"Fourgon","g":"m","floor":"metal"}
+  ],
+  "roomMap": ["adddaa","aaaaaa","bbbcca","bbbccc","bbbccc","bbbbbc"],
+  "objects": [
+    {"type":"trolley","r":0,"c":1},
+    {"type":"suitcase","r":1,"c":3},
+    {"type":"locker","r":1,"c":4},
+    {"type":"suitcase","r":2,"c":0},
+    {"type":"fridge","r":2,"c":4},
+    {"type":"stool","r":2,"c":5},
+    {"type":"stool","r":3,"c":5},
+    {"type":"bunk","r":5,"c":2,"w":2},
+    {"type":"sink","r":5,"c":5}
+  ],
+  "people": [
+    {"id":"V","name":"Vincent","gender":"m","look":{"skin":4,"hair":7,"hairColor":0,"accessory":"cap","bg":0},"clues":[{"t":"beside","obj":"locker","not":true}]},
+    {"id":"S","name":"Solène","gender":"f","look":{"skin":0,"hair":0,"hairColor":5,"accessory":"hat","bg":1},"clues":[],"victim":true},
+    {"id":"M","name":"Mina","gender":"f","look":{"skin":2,"hair":10,"hairColor":2,"accessory":"glasses","bg":7},"clues":[{"t":"on","obj":"stool"}]},
+    {"id":"J","name":"Jérôme","gender":"m","look":{"skin":3,"hair":5,"hairColor":4,"accessory":"beard","bg":5},"clues":[{"t":"with","who":"A"}]},
+    {"id":"A","name":"Anatole","gender":"m","look":{"skin":1,"hair":6,"hairColor":7,"accessory":"scarf","bg":2},"clues":[{"t":"on","obj":"bunk"}]},
+    {"id":"D","name":"Delphine","gender":"f","look":{"skin":5,"hair":13,"hairColor":1,"accessory":"beret","bg":4},"clues":[{"t":"with","who":"V"},{"t":"sameCol","obj":"trolley"}]}
+  ],
+  "solution": {"V":[0,0],"D":[1,1],"J":[2,2],"M":[3,5],"S":[4,4],"A":[5,3]}
+}

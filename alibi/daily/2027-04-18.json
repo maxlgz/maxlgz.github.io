@@ -1,0 +1,40 @@
+{
+  "id": "jour-2027-04-18",
+  "date": "2027-04-18",
+  "title": "Le train de nuit",
+  "difficulty": 2,
+  "size": 6,
+  "twist": {"weapon":true},
+  "ambience": "night",
+  "intro": "Entre deux tunnels, la lumière s'est éteinte sur le wagon de Coralie. Cinq voyageurs ne dormaient pas à cette heure-là.",
+  "rooms": [
+    {"key":"a","name":"Couloir","g":"m","floor":"wood"},
+    {"key":"b","name":"Compartiment","g":"m","floor":"carpet"},
+    {"key":"c","name":"Fourgon","g":"m","floor":"metal"},
+    {"key":"d","name":"Office","g":"m","floor":"tile"},
+    {"key":"e","name":"Salon","g":"m","floor":"checker"}
+  ],
+  "roomMap": ["dddeea","cdeeaa","ccceaa","ccceaa","cccbbb","cbbbbb"],
+  "objects": [
+    {"type":"sink","r":0,"c":0},
+    {"type":"sofa","r":0,"c":3,"h":2},
+    {"type":"crate","r":1,"c":0},
+    {"type":"suitcase","r":1,"c":5},
+    {"type":"chest","r":2,"c":2},
+    {"type":"locker","r":2,"c":5},
+    {"type":"bike","r":3,"c":0},
+    {"type":"stool","r":3,"c":4},
+    {"type":"trolley","r":4,"c":0},
+    {"type":"bunk","r":4,"c":4,"h":2},
+    {"type":"lamp","r":4,"c":5}
+  ],
+  "people": [
+    {"id":"D","name":"Daphné","gender":"f","look":{"skin":4,"hair":5,"hairColor":6,"accessory":"cap","bg":1},"clues":[{"t":"sameRow","obj":"suitcase"}]},
+    {"id":"C","name":"Coralie","gender":"f","look":{"skin":5,"hair":2,"hairColor":2,"accessory":"hat","bg":5},"clues":[],"victim":true},
+    {"id":"A","name":"Aurore","gender":"f","look":{"skin":1,"hair":8,"hairColor":1,"accessory":"earrings","bg":3},"clues":[{"t":"room","room":"b"}]},
+    {"id":"R","name":"Raoul","gender":"m","look":{"skin":3,"hair":7,"hairColor":5,"accessory":"bandana","bg":4},"clues":[{"t":"beside","obj":"stool"}]},
+    {"id":"E","name":"Edmond","gender":"m","look":{"skin":2,"hair":13,"hairColor":4,"accessory":"scarf","bg":7},"clues":[{"t":"alone","not":true},{"t":"on","obj":"bike"}]},
+    {"id":"Z","name":"Zinedine","gender":"m","look":{"skin":0,"hair":6,"hairColor":0,"accessory":"beard","bg":2},"clues":[{"t":"room","room":"d"},{"t":"sameCol","obj":"chest"}]}
+  ],
+  "solution": {"Z":[0,2],"D":[1,3],"R":[2,4],"E":[3,0],"C":[4,1],"A":[5,5]}
+}
