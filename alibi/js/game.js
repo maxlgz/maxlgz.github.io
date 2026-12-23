@@ -1593,8 +1593,10 @@ export function mountGame(root, opts = {}) {
           ${twistKeys.map(ruleBoxHTML).join('')}
           ${rect ? `<p class="intro-rule"><b>Plan allongé (${dimLabel})</b> : au plus une personne par ligne et par colonne.</p>` : ''}
           ${level.intro ? `<p>${esc(level.intro)}</p>` : ''}
-          <div class="modal-actions${ranking ? ' intro-actions' : ''}">${ranking ? rankButton('data-rank', 'btn--ghost') : ''}<button type="button" class="btn btn--primary" data-go autofocus>${resumed ? 'Reprendre l’enquête' : 'Commencer l’enquête'}</button></div>`;
+          <div class="modal-actions intro-actions${ranking ? '' : ' intro-actions--solo'}"><button type="button" class="btn btn--primary" data-go autofocus>${resumed ? 'Reprendre l’enquête' : 'Commencer l’enquête'}</button>${ranking ? rankButton('data-rank', 'btn--ghost') : ''}<button type="button" class="btn btn--ghost" data-back>${ICONS.back}<span class="lbl">${esc(exitLabel)}</span></button></div>`;
         body.querySelector('[data-go]').addEventListener('click', () => { close(); start(); });
+        // Sortie sans jouer : l'en-tête est derrière la fenêtre, il faut un retour ici aussi.
+        body.querySelector('[data-back]').addEventListener('click', () => { close(true); modal = null; save(); play('tap'); if (onExit) onExit(); });
         if (ranking) body.querySelector('[data-rank]').addEventListener('click', rank.open);
       }, { label: 'Introduction', onCancel: start });
     }
