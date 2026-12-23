@@ -28,6 +28,8 @@
 .daily-card[data-state='doing'] .daily-time { color: var(--ink-soft); }
 .stamp.daily-doing { background: var(--sky); }
 .daily-play { grid-column: 1 / -1; }
+.daily-actions { grid-column: 1 / -1; display: flex; gap: 10px; }
+.daily-actions .btn { flex: 1 1 0; min-width: 0; padding-left: 0.6em; padding-right: 0.6em; }
 .daily-body--msg { grid-template-columns: minmax(0, 1fr); }
 .daily-msg { margin: 4px 0; font-weight: 700; color: var(--ink); }
 
@@ -47,6 +49,8 @@
   .daily-body--msg { grid-template-columns: minmax(0, 1fr) auto; }
   .daily-text h2 { font-size: 1.9rem; }
   .daily-play { grid-column: auto; min-width: 9.5em; }
+  .daily-actions { grid-column: auto; flex-direction: column; }
+  .daily-actions .btn { flex: none; }
   .daily-fact b, .daily-wide { display: inline; }
   .daily-fact { font-size: 0.9rem; }
   .daily-past { font-size: 0.95rem; }

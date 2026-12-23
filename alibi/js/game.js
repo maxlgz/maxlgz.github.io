@@ -73,7 +73,9 @@ export const ICONS = {
   eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>',
   mask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5c3-1.6 6-1.6 9 0 3-1.6 6-1.6 9 0-.3 4.6-2.6 7.5-5.6 7.5-1.6 0-2.6-1.2-3.4-2.6-.8 1.4-1.8 2.6-3.4 2.6C5.6 16 3.3 13.1 3 8.5z"/><path d="M6.6 10.6c.8-.5 1.7-.5 2.5 0M14.9 10.6c.8-.5 1.7-.5 2.5 0"/></svg>',
   knife: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 9.5L20.5 3.5c.6 3.8-.9 7.4-4 9.6z"/><path d="M14.5 9.5l2 3.6L8 21.5 4.5 18z"/><path d="M6.2 16.3l1.5 1.5"/></svg>',
+  trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4h9v6a4.5 4.5 0 01-9 0z"/><path d="M7.5 5.5H4c0 3.4 1.3 5 3.7 5.2M16.5 5.5H20c0 3.4-1.3 5-3.7 5.2M12 14.5v3M8.5 20h7M10 17.5h4"/></svg>',
 };
+export const rankButton = (attrs, cls = '') => `<button type="button" class="btn ${cls}" ${attrs}>${ICONS.trophy}<span class="lbl">Classement</span></button>`;
 
 /** Variantes d'un niveau brut : { liar, weapon } (champ `twist`, absent = niveau classique). */
 export function twistOf(level) {
@@ -177,6 +179,8 @@ const fem = (p, m, f) => (p && p.gender === 'f' ? f : m);
 
 export function mountGame(root, opts = {}) {
   const { level: raw, onExit, onSolved, onNext, onHelp, persist = true, saveAs = null, exitLabel = 'Retour', guide = null } = opts;
+  // Classement en ligne (voir rankFor dans online-ui.js) ; null si le niveau n'est pas classable.
+  const rank = opts.rank || null;
   const level = prepare(raw);
   // Dimensions (plan carré : size ; plan rectangulaire : rows × cols).
   const R = level.rows ?? level.size;
@@ -205,6 +209,10 @@ export function mountGame(root, opts = {}) {
 
   let settings = loadSettings();
   let st = { placements: {}, notes: {}, crosses: {}, seconds: 0, hints: 0, errors: 0 };
+  // Ce que « Tout effacer » a remis à zéro : le chrono affiché repart, pas ce qui compte au classement.
+  let before = { seconds: 0, hints: 0, errors: 0 };
+  const total = () => ({ seconds: before.seconds + st.seconds, hints: before.hints + st.hints, errors: before.errors + st.errors });
+  let warned = false; // prévenu que cette partie ne sera pas classée
   let history = [];
   // Enquête guidée : personne n'est sélectionné d'avance, le guide le demande.
   let selected = people.length && !guide ? people[0].id : null;
@@ -252,6 +260,8 @@ export function mountGame(root, opts = {}) {
       hints: saved.hints || 0,
       errors: saved.errors || 0,
     };
+    for (const k of Object.keys(before)) before[k] = Number(saved.before?.[k]) || 0;
+    warned = saved.warned === true;
     // on écarte ce qui ne correspond plus au niveau
     for (const id of Object.keys(st.placements)) {
       const p = st.placements[id];
@@ -472,7 +482,7 @@ export function mountGame(root, opts = {}) {
     if (!persist || phase === 'won' || destroyed) return;
     writeJSON(saveKey, {
       sig, placements: st.placements, notes: st.notes, crosses: st.crosses,
-      seconds: st.seconds, hints: st.hints, errors: st.errors,
+      seconds: st.seconds, hints: st.hints, errors: st.errors, before, warned,
       selected, mode, wrong: [...wrong].map(([id, lines]) => [id, [...lines]]),
       hintSeen, hintCounted: [...hintCounted], stage: stageSnapshot(),
       history: history.slice(-80), at: Date.now(),
@@ -762,11 +772,13 @@ export function mountGame(root, opts = {}) {
     if (gate({ type: 'clearAll' }) !== true) return;
     const ok = await confirmDialog({
       kicker: 'Gomme', title: 'Tout effacer et remettre le chronomètre à zéro ?',
-      text: 'Les poses, les notes et les croix seront retirées du plan. Le chronomètre, les indices et les erreurs repartent de zéro : c’est une nouvelle tentative.',
+      text: 'Les poses, les notes et les croix seront retirées du plan. Le chronomètre, les indices et les erreurs repartent de zéro : c’est une nouvelle tentative.'
+        + (rank && rank.visible() && !rank.closed() ? ' Pour le classement, le temps déjà passé et les indices déjà utilisés comptent toujours.' : ''),
       ok: 'Tout effacer', danger: true,
     });
     if (!ok || destroyed) return;
     play('erase');
+    before = total();
     commit(() => { st.placements = {}; st.notes = {}; st.crosses = {}; st.seconds = 0; st.hints = 0; st.errors = 0; });
     resetHintSeen();
     mode = null;
@@ -1168,6 +1180,7 @@ export function mountGame(root, opts = {}) {
     renderTimer();
     const result = { seconds: st.seconds, hints: st.hints, errors: st.errors };
     if (weapon) result.bonus = !!weapon.ok;
+    if (rank) rank.finish(total()); // avant onSolved : le niveau n'est pas encore marqué résolu
     let extra = null;
     try { extra = onSolved ? onSolved(result) : null; } catch (err) { console.warn(err); }
     const m = byId[murdererId];
@@ -1194,6 +1207,7 @@ export function mountGame(root, opts = {}) {
           <div><dt>Erreurs</dt><dd>${st.errors}</dd></div>
         </dl>
         ${extra && extra.record ? '<p class="win-record">Nouveau record personnel !</p>' : ''}
+        ${rank ? '<section class="win-rank" aria-label="Classement"></section>' : ''}
         <div class="modal-actions win-actions">
           ${onNext ? '<button type="button" class="btn btn--accent" data-w="next" autofocus>Niveau suivant</button>' : ''}
           <button type="button" class="btn btn--ghost" data-w="plan">Voir le plan</button>
@@ -1208,6 +1222,7 @@ export function mountGame(root, opts = {}) {
         else if (b.dataset.w === 'next') onNext && onNext();
       });
     }, { label: 'Victoire', onCancel: () => { modal = null; }, silent: true });
+    if (rank) rank.mountWin(modal.body.querySelector('.win-rank'));
   }
 
   // ---------- événements du plateau ----------
@@ -1432,6 +1447,7 @@ export function mountGame(root, opts = {}) {
         <span>Ambiance<small>Fond sonore du lieu : vagues, vent, oiseaux…</small></span></label>
       <label class="switch"><input type="checkbox" role="switch" data-set="theme" ${dark ? 'checked' : ''}>
         <span>Mode sombre<small>Fond sombre, plus reposant le soir.</small></span></label>
+      ${rank && rank.visible() ? rankButton('data-pop="rank"', 'btn--small') : ''}
       ${onHelp ? `<button type="button" class="btn btn--small" data-pop="help">${ICONS.help} Comment jouer</button>` : ''}
       <button type="button" class="btn btn--small btn--ghost" data-pop="clear">${ICONS.erase} Tout effacer</button>`;
     topbar.appendChild(pop);
@@ -1472,6 +1488,7 @@ export function mountGame(root, opts = {}) {
       if (!b) return;
       closePop(true);
       if (b.dataset.pop === 'help') onHelp();
+      else if (b.dataset.pop === 'rank') rank.open();
       else if (b.dataset.pop === 'clear' && phase === 'play') clearAll();
     });
   }
@@ -1559,7 +1576,11 @@ export function mountGame(root, opts = {}) {
         : 'Choisissez un personnage. Toucher une case = note au crayon ; appui long = poser.', '', 'idle');
     }
     // Enquête spéciale : la règle de la variante s'affiche à chaque ouverture, même en reprise.
-    if (!resumeStage(savedStage) && ((!resumed && (level.intro || rect)) || twistKeys.length)) {
+    // Niveau déjà résolu : on prévient avant de jouer (une seule fois par partie) qu'elle ne sera pas classée.
+    const ranking = !!rank && rank.visible();
+    const replay = ranking && rank.closed();
+    if (!resumeStage(savedStage) && ((!resumed && (level.intro || rect)) || twistKeys.length || (replay && !warned))) {
+      if (replay) warned = true;
       phase = 'intro';
       render();
       renderTimer();
@@ -1568,11 +1589,13 @@ export function mountGame(root, opts = {}) {
       modal = openModal((body, close) => {
         body.innerHTML = `<div class="modal-kicker">${twistKeys.length ? 'Enquête spéciale' : 'Dossier ouvert'}</div>
           <h2>${esc(level.title || 'Enquête')}</h2>
+          ${replay ? `<p class="intro-replay"><b>Tu as déjà résolu cette enquête.</b> Cette partie ne sera pas ajoutée au classement.${rank.time() != null ? ` <span>Ton temps classé : ${formatTime(rank.time())}</span>` : ''}</p>` : ''}
           ${twistKeys.map(ruleBoxHTML).join('')}
           ${rect ? `<p class="intro-rule"><b>Plan allongé (${dimLabel})</b> : au plus une personne par ligne et par colonne.</p>` : ''}
           ${level.intro ? `<p>${esc(level.intro)}</p>` : ''}
-          <div class="modal-actions"><button type="button" class="btn btn--primary" data-go autofocus>${resumed ? 'Reprendre l’enquête' : 'Commencer l’enquête'}</button></div>`;
+          <div class="modal-actions${ranking ? ' intro-actions' : ''}">${ranking ? rankButton('data-rank', 'btn--ghost') : ''}<button type="button" class="btn btn--primary" data-go autofocus>${resumed ? 'Reprendre l’enquête' : 'Commencer l’enquête'}</button></div>`;
         body.querySelector('[data-go]').addEventListener('click', () => { close(); start(); });
+        if (ranking) body.querySelector('[data-rank]').addEventListener('click', rank.open);
       }, { label: 'Introduction', onCancel: start });
     }
   }
