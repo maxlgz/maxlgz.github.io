@@ -1,0 +1,44 @@
+{
+  "id": "jour-2027-04-02",
+  "date": "2027-04-02",
+  "title": "La brasserie",
+  "difficulty": 2,
+  "rows": 6,
+  "cols": 8,
+  "ambience": "kitchen",
+  "intro": "La bière de printemps attendra : Wendy s'est éteinte entre deux brassins. Cinq habitués étaient encore là quand la dernière chope a été reposée.",
+  "rooms": [
+    {"key":"a","name":"Salle","g":"f","floor":"wood"},
+    {"key":"b","name":"Terrasse","g":"f","floor":"cobble"},
+    {"key":"c","name":"Jardin","g":"m","floor":"grass"},
+    {"key":"d","name":"Labo","g":"m","floor":"marble"},
+    {"key":"e","name":"Entrepôt","g":"m","floor":"concrete"},
+    {"key":"f","name":"Malterie","g":"f","floor":"brick"}
+  ],
+  "roomMap": ["bbbbccaa","bddbccaa","ddddeaaa","deeeefff","deeeffff","deeeffff"],
+  "objects": [
+    {"type":"plant","r":0,"c":3},
+    {"type":"bench","r":0,"c":5,"h":2},
+    {"type":"parasol","r":1,"c":0},
+    {"type":"desk","r":1,"c":1},
+    {"type":"fridge","r":1,"c":2},
+    {"type":"sofa","r":1,"c":6,"h":2},
+    {"type":"table","r":1,"c":7},
+    {"type":"sink","r":2,"c":2},
+    {"type":"shelf","r":3,"c":3},
+    {"type":"crate","r":3,"c":4},
+    {"type":"stool","r":4,"c":2},
+    {"type":"ladder","r":4,"c":4},
+    {"type":"stool","r":5,"c":0},
+    {"type":"trolley","r":5,"c":3}
+  ],
+  "people": [
+    {"id":"D","name":"Denis","gender":"m","look":{"skin":3,"hair":0,"hairColor":5,"accessory":"cap","bg":5},"clues":[{"t":"with","who":"J"}]},
+    {"id":"C","name":"Côme","gender":"m","look":{"skin":5,"hair":1,"hairColor":6,"accessory":"beret","bg":1},"clues":[{"t":"dir","dir":"N","of":{"who":"K"},"exact":2},{"t":"beside","obj":"stool"}]},
+    {"id":"K","name":"Katia","gender":"f","look":{"skin":2,"hair":12,"hairColor":7,"accessory":"hat","bg":7},"clues":[{"t":"alone","not":true}]},
+    {"id":"W","name":"Wendy","gender":"f","look":{"skin":1,"hair":8,"hairColor":2,"accessory":"chef","bg":0},"clues":[],"victim":true},
+    {"id":"O","name":"Osman","gender":"m","look":{"skin":0,"hair":13,"hairColor":4,"accessory":"bandana","bg":4},"clues":[{"t":"on","obj":"parasol"}]},
+    {"id":"J","name":"Jeanne","gender":"f","look":{"skin":4,"hair":3,"hairColor":0,"accessory":"none","bg":3},"clues":[{"t":"on","obj":"sofa"}]}
+  ],
+  "solution": {"D":[0,7],"O":[1,0],"J":[2,6],"C":[3,2],"W":[4,5],"K":[5,4]}
+}

@@ -1,0 +1,36 @@
+{
+  "id": "jour-2027-02-08",
+  "date": "2027-02-08",
+  "title": "Le bivouac",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "fire",
+  "intro": "La nuit était belle, le ciel dégagé, et Fiona n'a pas vu l'aube. À des heures de marche du premier village, le coupable est forcément l'un des quatre campeurs.",
+  "rooms": [
+    {"key":"a","name":"Sommet","g":"m","floor":"stone"},
+    {"key":"b","name":"Éboulis","g":"p","floor":"gravel"},
+    {"key":"c","name":"Névé","g":"m","floor":"snow"},
+    {"key":"d","name":"Sous-bois","g":"m","floor":"dirt"},
+    {"key":"e","name":"Clairière","g":"f","floor":"grass"}
+  ],
+  "roomMap": ["bbaaa","bbaaa","ddcca","ddece","ddeee"],
+  "objects": [
+    {"type":"rock","r":0,"c":4},
+    {"type":"bush","r":1,"c":0},
+    {"type":"telescope","r":1,"c":3},
+    {"type":"hammock","r":2,"c":0},
+    {"type":"rock","r":2,"c":3},
+    {"type":"chair","r":2,"c":4},
+    {"type":"campfire","r":3,"c":2},
+    {"type":"bench","r":3,"c":4,"h":2},
+    {"type":"tree","r":4,"c":0}
+  ],
+  "people": [
+    {"id":"A","name":"Amine","gender":"m","look":{"skin":2,"hair":5,"hairColor":7,"accessory":"scarf","bg":5},"clues":[{"t":"alone"}]},
+    {"id":"L","name":"Lina","gender":"f","look":{"skin":5,"hair":9,"hairColor":1,"accessory":"bandana","bg":3},"clues":[{"t":"on","obj":"bench"}]},
+    {"id":"C","name":"Côme","gender":"m","look":{"skin":0,"hair":0,"hairColor":0,"accessory":"cap","bg":7},"clues":[{"t":"beside","obj":"telescope"},{"t":"sameRow","obj":"bush"}]},
+    {"id":"B","name":"Boubacar","gender":"m","look":{"skin":1,"hair":7,"hairColor":3,"accessory":"none","bg":6},"clues":[{"t":"on","obj":"hammock"}]},
+    {"id":"F","name":"Fiona","gender":"f","look":{"skin":3,"hair":12,"hairColor":5,"accessory":"bow","bg":0},"clues":[],"victim":true}
+  ],
+  "solution": {"A":[0,1],"C":[1,2],"B":[2,0],"L":[3,4],"F":[4,3]}
+}

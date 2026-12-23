@@ -1,0 +1,33 @@
+{
+  "id": "jour-2027-01-19",
+  "date": "2027-01-19",
+  "title": "La cabane de pêche",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "sea",
+  "intro": "Retour de pêche agité : on a trouvé Tancrède avant même de décharger les paniers. La mer ne dira rien, mais les quatre témoins, eux, ont parlé.",
+  "rooms": [
+    {"key":"a","name":"Ponton","g":"m","floor":"deck"},
+    {"key":"b","name":"Sentier","g":"m","floor":"grass"},
+    {"key":"c","name":"Remise","g":"f","floor":"stone"},
+    {"key":"d","name":"Fumoir","g":"m","floor":"brick"}
+  ],
+  "roomMap": ["ddddd","ddddb","adbbb","aabbb","cccbb"],
+  "objects": [
+    {"type":"barrel","r":0,"c":0},
+    {"type":"cauldron","r":1,"c":1},
+    {"type":"tree","r":2,"c":2},
+    {"type":"bush","r":2,"c":4},
+    {"type":"bench","r":3,"c":0,"w":2},
+    {"type":"chair","r":4,"c":0},
+    {"type":"bike","r":4,"c":3}
+  ],
+  "people": [
+    {"id":"J","name":"Jade","gender":"f","look":{"skin":5,"hair":4,"hairColor":6,"accessory":"headphones","bg":1},"clues":[{"t":"sameRow","obj":"bush"},{"t":"room","room":"a"}]},
+    {"id":"E","name":"Estelle","gender":"f","look":{"skin":0,"hair":12,"hairColor":2,"accessory":"earrings","bg":7},"clues":[{"t":"room","room":"b"}]},
+    {"id":"S","name":"Sylvain","gender":"m","look":{"skin":1,"hair":6,"hairColor":0,"accessory":"scarf","bg":5},"clues":[{"t":"on","obj":"bike"}]},
+    {"id":"T","name":"Tancrède","gender":"m","look":{"skin":3,"hair":11,"hairColor":1,"accessory":"bandana","bg":0},"clues":[],"victim":true},
+    {"id":"I","name":"Igor","gender":"m","look":{"skin":2,"hair":1,"hairColor":4,"accessory":"cap","bg":6},"clues":[{"t":"alone"}]}
+  ],
+  "solution": {"I":[0,2],"E":[1,4],"J":[2,0],"T":[3,1],"S":[4,3]}
+}

@@ -1,0 +1,33 @@
+{
+  "id": "jour-2027-01-25",
+  "date": "2027-01-25",
+  "title": "La brasserie",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "kitchen",
+  "intro": "On fêtait les dix ans de la brasserie ; Mireille n'a pas soufflé les bougies. Sur les quatre témoins, un seul s'est trouvé en tête-à-tête avec la victime.",
+  "rooms": [
+    {"key":"a","name":"Cuverie","g":"f","floor":"tile"},
+    {"key":"b","name":"Malterie","g":"f","floor":"brick"},
+    {"key":"c","name":"Labo","g":"m","floor":"marble"},
+    {"key":"d","name":"Terrasse","g":"f","floor":"cobble"}
+  ],
+  "roomMap": ["abbcc","abbcc","aabcd","acccd","adddd"],
+  "objects": [
+    {"type":"crate","r":0,"c":2},
+    {"type":"stool","r":1,"c":0},
+    {"type":"hay","r":2,"c":2},
+    {"type":"desk","r":2,"c":3},
+    {"type":"stool","r":3,"c":3},
+    {"type":"ladder","r":4,"c":0},
+    {"type":"bench","r":4,"c":2,"w":2}
+  ],
+  "people": [
+    {"id":"I","name":"Ilan","gender":"m","look":{"skin":3,"hair":1,"hairColor":2,"accessory":"hat","bg":7},"clues":[{"t":"on","obj":"stool"}]},
+    {"id":"P","name":"Pablo","gender":"m","look":{"skin":0,"hair":7,"hairColor":0,"accessory":"headphones","bg":6},"clues":[{"t":"on","obj":"bench"}]},
+    {"id":"R","name":"Ramona","gender":"f","look":{"skin":1,"hair":10,"hairColor":5,"accessory":"none","bg":3},"clues":[{"t":"beside","obj":"desk"}]},
+    {"id":"M","name":"Mireille","gender":"f","look":{"skin":4,"hair":0,"hairColor":4,"accessory":"bow","bg":0},"clues":[],"victim":true},
+    {"id":"U","name":"Urbain","gender":"m","look":{"skin":5,"hair":11,"hairColor":3,"accessory":"cap","bg":1},"clues":[{"t":"with","who":"R"}]}
+  ],
+  "solution": {"U":[0,4],"I":[1,0],"M":[2,1],"R":[3,3],"P":[4,2]}
+}

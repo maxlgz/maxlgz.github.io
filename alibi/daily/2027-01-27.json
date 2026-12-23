@@ -1,0 +1,39 @@
+{
+  "id": "jour-2027-01-27",
+  "date": "2027-01-27",
+  "title": "Le cinéma",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "hall",
+  "intro": "Séance de minuit, salle presque vide, et Hakim qui ne réclame plus son pop-corn. Le scénario est connu de l'un des cinq suspects, et d'un seul.",
+  "rooms": [
+    {"key":"a","name":"Confiserie","g":"f","floor":"checker"},
+    {"key":"b","name":"Ruelle","g":"f","floor":"cobble"},
+    {"key":"c","name":"Cabine","g":"f","floor":"metal"},
+    {"key":"d","name":"Petite salle","g":"f","floor":"tile"},
+    {"key":"e","name":"Grande salle","g":"f","floor":"carpet"},
+    {"key":"f","name":"Loge","g":"f","floor":"parquet"}
+  ],
+  "roomMap": ["ffeeee","fffeee","aaaabb","accbbb","cccbbb","ddddbb"],
+  "objects": [
+    {"type":"stage","r":0,"c":3,"w":2},
+    {"type":"lamp","r":1,"c":2},
+    {"type":"vending","r":2,"c":0},
+    {"type":"stool","r":2,"c":1},
+    {"type":"bike","r":2,"c":5},
+    {"type":"shelf","r":3,"c":1},
+    {"type":"crate","r":3,"c":4},
+    {"type":"console","r":4,"c":2},
+    {"type":"rug","r":5,"c":1,"w":2},
+    {"type":"lamp","r":5,"c":5}
+  ],
+  "people": [
+    {"id":"H","name":"Hakim","gender":"m","look":{"skin":3,"hair":13,"hairColor":2,"accessory":"bow","bg":1},"clues":[],"victim":true},
+    {"id":"R","name":"Raoul","gender":"m","look":{"skin":1,"hair":11,"hairColor":7,"accessory":"glasses","bg":6},"clues":[{"t":"on","obj":"bike"}]},
+    {"id":"T","name":"Tatiana","gender":"f","look":{"skin":4,"hair":5,"hairColor":1,"accessory":"none","bg":5},"clues":[{"t":"beside","obj":"console"}]},
+    {"id":"A","name":"Anaïs","gender":"f","look":{"skin":0,"hair":4,"hairColor":5,"accessory":"scarf","bg":3},"clues":[{"t":"alone"}]},
+    {"id":"V","name":"Virgile","gender":"m","look":{"skin":2,"hair":6,"hairColor":4,"accessory":"cap","bg":7},"clues":[{"t":"on","obj":"rug"},{"t":"dir","dir":"W","of":{"who":"N"},"exact":3}]},
+    {"id":"N","name":"Nathalie","gender":"f","look":{"skin":5,"hair":0,"hairColor":6,"accessory":"hat","bg":4},"clues":[{"t":"beside","obj":"stage"}]}
+  ],
+  "solution": {"A":[0,0],"N":[1,4],"R":[2,5],"T":[3,2],"H":[4,3],"V":[5,1]}
+}

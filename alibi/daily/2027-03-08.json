@@ -1,0 +1,34 @@
+{
+  "id": "jour-2027-03-08",
+  "date": "2027-03-08",
+  "title": "Le ferry",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "sea",
+  "intro": "Traversée de nuit, mer d'huile, et Ali qui n'arrivera jamais au port. Personne n'a quitté le bord : le coupable est l'un des quatre voyageurs.",
+  "rooms": [
+    {"key":"a","name":"Cafétéria","g":"f","floor":"checker"},
+    {"key":"b","name":"Machinerie","g":"f","floor":"concrete"},
+    {"key":"c","name":"Garage","g":"m","floor":"metal"}
+  ],
+  "roomMap": ["bbbcc","bbbcc","bbccc","aaaaa","aaaaa"],
+  "objects": [
+    {"type":"stool","r":0,"c":0},
+    {"type":"car","r":0,"c":3,"w":2},
+    {"type":"ladder","r":1,"c":1},
+    {"type":"bike","r":1,"c":4},
+    {"type":"barrel","r":2,"c":0},
+    {"type":"crate","r":2,"c":3},
+    {"type":"table","r":3,"c":2},
+    {"type":"counter","r":4,"c":1},
+    {"type":"vending","r":4,"c":3}
+  ],
+  "people": [
+    {"id":"B","name":"Basile","gender":"m","look":{"skin":0,"hair":8,"hairColor":2,"accessory":"bow","bg":3},"clues":[{"t":"beside","obj":"barrel"}]},
+    {"id":"M","name":"Madeleine","gender":"f","look":{"skin":3,"hair":12,"hairColor":6,"accessory":"beret","bg":4},"clues":[{"t":"room","room":"a"},{"t":"sameCol","obj":"car"}]},
+    {"id":"Z","name":"Zélie","gender":"f","look":{"skin":1,"hair":13,"hairColor":7,"accessory":"scarf","bg":0},"clues":[{"t":"on","obj":"bike"}]},
+    {"id":"L","name":"Lucie","gender":"f","look":{"skin":2,"hair":10,"hairColor":4,"accessory":"glasses","bg":7},"clues":[{"t":"beside","obj":"vending"}]},
+    {"id":"A","name":"Ali","gender":"m","look":{"skin":4,"hair":1,"hairColor":3,"accessory":"none","bg":5},"clues":[],"victim":true}
+  ],
+  "solution": {"A":[0,0],"Z":[1,4],"B":[2,1],"M":[3,3],"L":[4,2]}
+}

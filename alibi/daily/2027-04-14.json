@@ -1,0 +1,39 @@
+{
+  "id": "jour-2027-04-14",
+  "date": "2027-04-14",
+  "title": "La gare de triage",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "wind",
+  "intro": "Kévin connaissait chaque wagon par son numéro ; plus personne ne les comptera cette nuit. Cinq cheminots étaient de service entre les rails.",
+  "rooms": [
+    {"key":"a","name":"Atelier","g":"m","floor":"concrete"},
+    {"key":"b","name":"Poste","g":"m","floor":"metal"},
+    {"key":"c","name":"Guichet","g":"m","floor":"tile"},
+    {"key":"d","name":"Foyer","g":"m","floor":"wood"},
+    {"key":"e","name":"Rotonde","g":"f","floor":"brick"},
+    {"key":"f","name":"Hangar","g":"m","floor":"dirt"}
+  ],
+  "roomMap": ["aaeebb","aaeebb","fffebb","ddddbb","ccdddb","ccccdd"],
+  "objects": [
+    {"type":"shelf","r":0,"c":0},
+    {"type":"ladder","r":0,"c":2},
+    {"type":"console","r":0,"c":5,"h":2},
+    {"type":"stool","r":1,"c":3},
+    {"type":"seat","r":1,"c":4},
+    {"type":"tractor","r":2,"c":0,"w":2},
+    {"type":"barrel","r":2,"c":3},
+    {"type":"stove","r":3,"c":2},
+    {"type":"bunk","r":3,"c":3,"h":2},
+    {"type":"locker","r":5,"c":3}
+  ],
+  "people": [
+    {"id":"L","name":"Laure","gender":"f","look":{"skin":2,"hair":3,"hairColor":2,"accessory":"helmet","bg":5},"clues":[{"t":"dir","dir":"S","of":{"obj":"stool"},"exact":3}]},
+    {"id":"S","name":"Samira","gender":"f","look":{"skin":3,"hair":12,"hairColor":1,"accessory":"cap","bg":4},"clues":[{"t":"room","room":"a"}]},
+    {"id":"K","name":"Kévin","gender":"m","look":{"skin":5,"hair":4,"hairColor":7,"accessory":"none","bg":6},"clues":[],"victim":true},
+    {"id":"I","name":"Ivan","gender":"m","look":{"skin":1,"hair":5,"hairColor":6,"accessory":"bandana","bg":7},"clues":[{"t":"on","obj":"tractor"}]},
+    {"id":"W","name":"Wendy","gender":"f","look":{"skin":0,"hair":13,"hairColor":3,"accessory":"headphones","bg":0},"clues":[{"t":"with","who":"S","not":true}]},
+    {"id":"E","name":"Eugène","gender":"m","look":{"skin":4,"hair":7,"hairColor":0,"accessory":"moustache","bg":1},"clues":[{"t":"on","obj":"seat"}]}
+  ],
+  "solution": {"S":[0,1],"E":[1,4],"I":[2,0],"K":[3,5],"L":[4,3],"W":[5,2]}
+}

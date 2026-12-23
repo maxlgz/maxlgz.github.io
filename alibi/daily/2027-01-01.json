@@ -1,0 +1,43 @@
+{
+  "id": "jour-2027-01-01",
+  "date": "2027-01-01",
+  "title": "La fête foraine",
+  "difficulty": 2,
+  "rows": 6,
+  "cols": 8,
+  "ambience": "night",
+  "intro": "Dernier tour de manège pour Gina, et ce n'était pas prévu. Cinq forains et badauds s'attardaient sous les guirlandes.",
+  "rooms": [
+    {"key":"a","name":"Pré","g":"m","floor":"grass"},
+    {"key":"b","name":"Piste","g":"f","floor":"metal"},
+    {"key":"c","name":"Friterie","g":"f","floor":"tile"},
+    {"key":"d","name":"Bal","g":"m","floor":"wood"},
+    {"key":"e","name":"Allée","g":"f","floor":"cobble"},
+    {"key":"f","name":"Manège","g":"m","floor":"checker"}
+  ],
+  "roomMap": ["ccccbbdd","ccccbbdd","ccccbeed","ceeeeeed","feeeffaa","ffffffaa"],
+  "objects": [
+    {"type":"seat","r":0,"c":5},
+    {"type":"rug","r":0,"c":6,"w":2},
+    {"type":"table","r":1,"c":2},
+    {"type":"console","r":1,"c":4,"w":2},
+    {"type":"lamp","r":1,"c":7},
+    {"type":"stool","r":2,"c":1},
+    {"type":"barrel","r":3,"c":2},
+    {"type":"stool","r":3,"c":4},
+    {"type":"counter","r":3,"c":5},
+    {"type":"horse","r":5,"c":0},
+    {"type":"swing","r":5,"c":1},
+    {"type":"lamp","r":5,"c":2},
+    {"type":"bench","r":5,"c":6,"w":2}
+  ],
+  "people": [
+    {"id":"G","name":"Gina","gender":"f","look":{"skin":1,"hair":0,"hairColor":4,"accessory":"scarf","bg":6},"clues":[],"victim":true},
+    {"id":"R","name":"Ricardo","gender":"m","look":{"skin":2,"hair":4,"hairColor":3,"accessory":"hat","bg":1},"clues":[{"t":"room","room":"b"}]},
+    {"id":"A","name":"Abigaïl","gender":"f","look":{"skin":3,"hair":9,"hairColor":7,"accessory":"beret","bg":0},"clues":[{"t":"on","obj":"stool"},{"t":"room","room":"c"}]},
+    {"id":"N","name":"Nestor","gender":"m","look":{"skin":0,"hair":7,"hairColor":2,"accessory":"bow","bg":2},"clues":[{"t":"beside","obj":"lamp"},{"t":"alone","not":true}]},
+    {"id":"V","name":"Valère","gender":"m","look":{"skin":5,"hair":13,"hairColor":6,"accessory":"none","bg":4},"clues":[{"t":"sees","obj":"barrel"}]},
+    {"id":"L","name":"Ludivine","gender":"f","look":{"skin":4,"hair":5,"hairColor":5,"accessory":"cap","bg":5},"clues":[{"t":"sameCol","obj":"stool"}]}
+  ],
+  "solution": {"R":[0,5],"N":[1,6],"A":[2,1],"G":[3,7],"V":[4,2],"L":[5,4]}
+}

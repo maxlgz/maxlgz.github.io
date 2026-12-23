@@ -1,0 +1,38 @@
+{
+  "id": "jour-2027-01-03",
+  "date": "2027-01-03",
+  "title": "Le chantier naval",
+  "difficulty": 2,
+  "size": 6,
+  "twist": {"weapon":true},
+  "ambience": "sea",
+  "intro": "Grand jour au chantier naval, sauf pour Yvonne. Cinq compagnons travaillaient encore à la lampe.",
+  "rooms": [
+    {"key":"a","name":"Bassin","g":"m","floor":"water"},
+    {"key":"b","name":"Forge","g":"f","floor":"brick"},
+    {"key":"c","name":"Parc à bois","g":"m","floor":"gravel"},
+    {"key":"d","name":"Voilerie","g":"f","floor":"parquet"}
+  ],
+  "roomMap": ["bbbccc","bbbccc","abcccc","abbddd","aaaddd","aaaadd"],
+  "objects": [
+    {"type":"stool","r":0,"c":2},
+    {"type":"anchor","r":1,"c":0},
+    {"type":"tractor","r":1,"c":3,"h":2},
+    {"type":"ladder","r":1,"c":5},
+    {"type":"fireplace","r":3,"c":2},
+    {"type":"rug","r":3,"c":3},
+    {"type":"table","r":3,"c":5},
+    {"type":"chest","r":4,"c":5},
+    {"type":"buoy","r":5,"c":0},
+    {"type":"boat","r":5,"c":2,"w":2}
+  ],
+  "people": [
+    {"id":"F","name":"Félix","gender":"m","look":{"skin":2,"hair":1,"hairColor":0,"accessory":"beret","bg":3},"clues":[{"t":"sameRow","obj":"ladder"}]},
+    {"id":"B","name":"Blanche","gender":"f","look":{"skin":5,"hair":3,"hairColor":4,"accessory":"earrings","bg":0},"clues":[{"t":"on","obj":"boat"}]},
+    {"id":"O","name":"Otto","gender":"m","look":{"skin":4,"hair":6,"hairColor":3,"accessory":"moustache","bg":1},"clues":[{"t":"on","obj":"rug"}]},
+    {"id":"M","name":"Margaux","gender":"f","look":{"skin":1,"hair":0,"hairColor":7,"accessory":"bandana","bg":2},"clues":[{"t":"dir","dir":"N","of":{"obj":"rug"},"exact":1},{"t":"beside","obj":"ladder"}]},
+    {"id":"Y","name":"Yvonne","gender":"f","look":{"skin":0,"hair":12,"hairColor":6,"accessory":"cap","bg":4},"clues":[],"victim":true},
+    {"id":"G","name":"Gédéon","gender":"m","look":{"skin":3,"hair":13,"hairColor":2,"accessory":"none","bg":7},"clues":[{"t":"room","room":"a"}]}
+  ],
+  "solution": {"Y":[0,4],"F":[1,1],"M":[2,5],"O":[3,3],"G":[4,0],"B":[5,2]}
+}

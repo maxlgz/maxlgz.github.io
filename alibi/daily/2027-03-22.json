@@ -1,0 +1,33 @@
+{
+  "id": "jour-2027-03-22",
+  "date": "2027-03-22",
+  "title": "L'abbaye",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "wind",
+  "intro": "Blanche préparait la liqueur de l'abbaye, et n'en révélait la recette à personne. Quatre hôtes logeaient cette semaine-là entre les murs.",
+  "rooms": [
+    {"key":"a","name":"Cellier","g":"m","floor":"stone"},
+    {"key":"b","name":"Jardin clos","g":"m","floor":"dirt"},
+    {"key":"c","name":"Porche","g":"m","floor":"cobble"},
+    {"key":"d","name":"Dortoir","g":"m","floor":"wood"}
+  ],
+  "roomMap": ["bbbba","bbbaa","ccddd","cccdd","ccddd"],
+  "objects": [
+    {"type":"well","r":0,"c":1},
+    {"type":"cushion","r":1,"c":1},
+    {"type":"statue","r":2,"c":0},
+    {"type":"lamp","r":3,"c":3},
+    {"type":"bench","r":4,"c":0,"w":2},
+    {"type":"bed","r":4,"c":2},
+    {"type":"chest","r":4,"c":3}
+  ],
+  "people": [
+    {"id":"L","name":"Louis","gender":"m","look":{"skin":0,"hair":11,"hairColor":7,"accessory":"hat","bg":5},"clues":[{"t":"on","obj":"cushion"}]},
+    {"id":"S","name":"Simone","gender":"f","look":{"skin":5,"hair":8,"hairColor":5,"accessory":"earrings","bg":7},"clues":[{"t":"alone"}]},
+    {"id":"B","name":"Blanche","gender":"f","look":{"skin":3,"hair":4,"hairColor":2,"accessory":"headphones","bg":6},"clues":[],"victim":true},
+    {"id":"P","name":"Patrice","gender":"m","look":{"skin":4,"hair":6,"hairColor":1,"accessory":"glasses","bg":4},"clues":[{"t":"sameRow","obj":"lamp"}]},
+    {"id":"W","name":"Wendy","gender":"f","look":{"skin":2,"hair":12,"hairColor":4,"accessory":"none","bg":1},"clues":[{"t":"room","room":"a"}]}
+  ],
+  "solution": {"W":[0,4],"L":[1,1],"S":[2,3],"P":[3,2],"B":[4,0]}
+}

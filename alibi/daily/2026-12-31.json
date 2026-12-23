@@ -1,0 +1,38 @@
+{
+  "id": "jour-2026-12-31",
+  "date": "2026-12-31",
+  "title": "La caserne",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "hall",
+  "intro": "Exercice de nuit à la caserne : tout le monde répond présent, sauf Didier. Cinq collègues étaient de garde ce soir-là.",
+  "rooms": [
+    {"key":"a","name":"Vestiaire","g":"m","floor":"tile"},
+    {"key":"b","name":"Standard","g":"m","floor":"carpet"},
+    {"key":"c","name":"Infirmerie","g":"f","floor":"marble"},
+    {"key":"d","name":"Dortoir","g":"m","floor":"parquet"}
+  ],
+  "roomMap": ["ddcccc","dddccc","bbdddc","bbdddc","bbbddc","bbbaaa"],
+  "objects": [
+    {"type":"stool","r":0,"c":5},
+    {"type":"bunk","r":1,"c":1},
+    {"type":"stretcher","r":1,"c":4},
+    {"type":"seat","r":2,"c":0},
+    {"type":"bed","r":2,"c":2,"h":2},
+    {"type":"wardrobe","r":2,"c":4},
+    {"type":"lamp","r":3,"c":3},
+    {"type":"console","r":4,"c":0,"w":2},
+    {"type":"globe","r":5,"c":0},
+    {"type":"antenna","r":5,"c":1},
+    {"type":"sink","r":5,"c":4}
+  ],
+  "people": [
+    {"id":"L","name":"Lorenzo","gender":"m","look":{"skin":5,"hair":0,"hairColor":7,"accessory":"helmet","bg":7},"clues":[{"t":"dir","dir":"W","of":{"who":"A"},"exact":1}]},
+    {"id":"E","name":"Étienne","gender":"m","look":{"skin":3,"hair":13,"hairColor":5,"accessory":"beard","bg":1},"clues":[{"t":"on","obj":"seat"}]},
+    {"id":"D","name":"Didier","gender":"m","look":{"skin":4,"hair":11,"hairColor":6,"accessory":"none","bg":4},"clues":[],"victim":true},
+    {"id":"T","name":"Thérèse","gender":"f","look":{"skin":1,"hair":3,"hairColor":4,"accessory":"beret","bg":3},"clues":[{"t":"room","room":"a"}]},
+    {"id":"O","name":"Oriane","gender":"f","look":{"skin":0,"hair":8,"hairColor":3,"accessory":"cap","bg":5},"clues":[{"t":"alone"},{"t":"beside","obj":"lamp"}]},
+    {"id":"A","name":"Apolline","gender":"f","look":{"skin":2,"hair":4,"hairColor":2,"accessory":"bandana","bg":2},"clues":[{"t":"beside","obj":"bunk","not":true}]}
+  ],
+  "solution": {"A":[0,2],"D":[1,4],"E":[2,0],"L":[3,1],"O":[4,3],"T":[5,5]}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "jour-2027-02-26",
+  "date": "2027-02-26",
+  "title": "La laverie",
+  "difficulty": 2,
+  "rows": 6,
+  "cols": 8,
+  "ambience": "rooms",
+  "intro": "Le programme essorage touche à sa fin, et Lina aussi. L'affaire est loin d'être propre, et cinq personnes ont quelque chose à cacher.",
+  "rooms": [
+    {"key":"a","name":"Ruelle","g":"f","floor":"cobble"},
+    {"key":"b","name":"Couloir","g":"m","floor":"concrete"},
+    {"key":"c","name":"Réserve","g":"f","floor":"wood"},
+    {"key":"d","name":"Accueil","g":"m","floor":"marble"},
+    {"key":"e","name":"Courette","g":"f","floor":"brick"},
+    {"key":"f","name":"Buanderie","g":"f","floor":"tile"},
+    {"key":"g","name":"Salon","g":"m","floor":"checker"}
+  ],
+  "roomMap": ["cggggeee","cgggfeee","ccfgfeea","cffffaaa","ccbbbbdd","cbbbbbdd"],
+  "objects": [
+    {"type":"deckchair","r":0,"c":5},
+    {"type":"sofa","r":1,"c":1,"w":2},
+    {"type":"vending","r":1,"c":4},
+    {"type":"stool","r":2,"c":2},
+    {"type":"barrel","r":2,"c":6},
+    {"type":"bench","r":2,"c":7,"h":2},
+    {"type":"crate","r":4,"c":0},
+    {"type":"trolley","r":4,"c":2},
+    {"type":"armchair","r":4,"c":7},
+    {"type":"shelf","r":5,"c":4},
+    {"type":"plant","r":5,"c":7}
+  ],
+  "people": [
+    {"id":"L","name":"Lina","gender":"f","look":{"skin":5,"hair":10,"hairColor":7,"accessory":"bow","bg":5},"clues":[],"victim":true},
+    {"id":"A","name":"Aurore","gender":"f","look":{"skin":1,"hair":8,"hairColor":4,"accessory":"glasses","bg":3},"clues":[{"t":"sameCol","obj":"trolley"}]},
+    {"id":"Z","name":"Zinedine","gender":"m","look":{"skin":3,"hair":6,"hairColor":1,"accessory":"bandana","bg":4},"clues":[{"t":"with","who":"A"},{"t":"on","obj":"sofa"}]},
+    {"id":"P","name":"Paloma","gender":"f","look":{"skin":4,"hair":4,"hairColor":0,"accessory":"headphones","bg":7},"clues":[{"t":"on","obj":"bench"}]},
+    {"id":"N","name":"Nabil","gender":"m","look":{"skin":0,"hair":7,"hairColor":2,"accessory":"cap","bg":1},"clues":[{"t":"room","room":"f"}]},
+    {"id":"B","name":"Bastien","gender":"m","look":{"skin":2,"hair":13,"hairColor":3,"accessory":"none","bg":6},"clues":[{"t":"dir","dir":"W","of":{"obj":"deckchair"},"exact":1}]}
+  ],
+  "solution": {"A":[0,2],"Z":[1,1],"P":[2,7],"N":[3,3],"B":[4,4],"L":[5,5]}
+}

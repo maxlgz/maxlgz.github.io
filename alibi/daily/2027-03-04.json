@@ -1,0 +1,37 @@
+{
+  "id": "jour-2027-03-04",
+  "date": "2027-03-04",
+  "title": "Le vieux moulin",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "river",
+  "intro": "La roue du moulin tourne toujours, mais Tristan ne moudra plus de grain. Il faudra séparer le bon grain de l'ivraie parmi cinq suspects.",
+  "rooms": [
+    {"key":"a","name":"Verger","g":"m","floor":"grass"},
+    {"key":"b","name":"Chambre","g":"f","floor":"parquet"},
+    {"key":"c","name":"Meunerie","g":"f","floor":"stone"},
+    {"key":"d","name":"Grenier","g":"m","floor":"wood"}
+  ],
+  "roomMap": ["bcdddd","bccaaa","bbccaa","bbccaa","bcccaa","ccccaa"],
+  "objects": [
+    {"type":"rug","r":0,"c":4,"w":2},
+    {"type":"wardrobe","r":1,"c":0},
+    {"type":"well","r":1,"c":5},
+    {"type":"bed","r":2,"c":0,"h":2},
+    {"type":"swing","r":2,"c":5},
+    {"type":"armchair","r":3,"c":1},
+    {"type":"stool","r":4,"c":2},
+    {"type":"tree","r":4,"c":5},
+    {"type":"barrel","r":5,"c":0},
+    {"type":"ladder","r":5,"c":1}
+  ],
+  "people": [
+    {"id":"B","name":"Brigitte","gender":"f","look":{"skin":1,"hair":9,"hairColor":2,"accessory":"headphones","bg":7},"clues":[{"t":"with","who":"P"}]},
+    {"id":"T","name":"Tristan","gender":"m","look":{"skin":5,"hair":7,"hairColor":1,"accessory":"bandana","bg":1},"clues":[],"victim":true},
+    {"id":"Y","name":"Ysaline","gender":"f","look":{"skin":0,"hair":10,"hairColor":4,"accessory":"beret","bg":6},"clues":[{"t":"beside","obj":"ladder"}]},
+    {"id":"U","name":"Urbain","gender":"m","look":{"skin":4,"hair":0,"hairColor":7,"accessory":"hat","bg":0},"clues":[{"t":"alone"}]},
+    {"id":"P","name":"Patrice","gender":"m","look":{"skin":2,"hair":8,"hairColor":3,"accessory":"none","bg":5},"clues":[{"t":"on","obj":"swing"},{"t":"dir","dir":"E","of":{"who":"U"},"exact":3}]},
+    {"id":"N","name":"Nadia","gender":"f","look":{"skin":3,"hair":13,"hairColor":6,"accessory":"earrings","bg":3},"clues":[{"t":"dir","dir":"S","of":{"who":"B"}}]}
+  ],
+  "solution": {"U":[0,2],"B":[1,4],"P":[2,5],"N":[3,0],"Y":[4,1],"T":[5,3]}
+}

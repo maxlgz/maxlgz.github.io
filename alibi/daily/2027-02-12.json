@@ -1,0 +1,39 @@
+{
+  "id": "jour-2027-02-12",
+  "date": "2027-02-12",
+  "title": "La bibliothèque",
+  "difficulty": 2,
+  "rows": 5,
+  "cols": 8,
+  "ambience": "rooms",
+  "intro": "Gina réclamait un livre en retard depuis neuf ans : l'emprunteur était-il dans la salle ? L'épilogue dépend de vous : quatre suspects, une seule fin possible.",
+  "rooms": [
+    {"key":"a","name":"Rotonde","g":"f","floor":"checker"},
+    {"key":"b","name":"Cartothèque","g":"f","floor":"tile"},
+    {"key":"c","name":"Accueil","g":"m","floor":"marble"},
+    {"key":"d","name":"Archives","g":"p","floor":"concrete"},
+    {"key":"e","name":"Coin enfants","g":"m","floor":"carpet"}
+  ],
+  "roomMap": ["eeeeeeeb","eeebbbbb","dddbbcba","ddddccaa","dddddaaa"],
+  "objects": [
+    {"type":"globe","r":0,"c":0},
+    {"type":"rug","r":0,"c":1,"w":2,"h":2},
+    {"type":"chest","r":1,"c":4},
+    {"type":"globe","r":1,"c":5},
+    {"type":"stool","r":2,"c":1},
+    {"type":"chair","r":2,"c":4},
+    {"type":"trolley","r":3,"c":5},
+    {"type":"pillar","r":3,"c":6},
+    {"type":"shelf","r":4,"c":0},
+    {"type":"crate","r":4,"c":2},
+    {"type":"sofa","r":4,"c":6,"w":2}
+  ],
+  "people": [
+    {"id":"E","name":"Émile","gender":"m","look":{"skin":4,"hair":7,"hairColor":6,"accessory":"beret","bg":2},"clues":[{"t":"dir","dir":"W","of":{"who":"P"},"exact":1}]},
+    {"id":"B","name":"Bastien","gender":"m","look":{"skin":0,"hair":1,"hairColor":7,"accessory":"scarf","bg":6},"clues":[{"t":"beside","obj":"shelf"}]},
+    {"id":"P","name":"Prosper","gender":"m","look":{"skin":5,"hair":13,"hairColor":3,"accessory":"glasses","bg":7},"clues":[{"t":"beside","obj":"chest"}]},
+    {"id":"J","name":"Justine","gender":"f","look":{"skin":3,"hair":6,"hairColor":5,"accessory":"none","bg":5},"clues":[{"t":"alone","not":true},{"t":"on","obj":"sofa"}]},
+    {"id":"G","name":"Gina","gender":"f","look":{"skin":2,"hair":8,"hairColor":0,"accessory":"earrings","bg":1},"clues":[],"victim":true}
+  ],
+  "solution": {"E":[0,2],"P":[1,3],"G":[2,7],"B":[3,0],"J":[4,6]}
+}

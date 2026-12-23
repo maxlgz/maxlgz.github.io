@@ -1,0 +1,36 @@
+{
+  "id": "jour-2027-03-18",
+  "date": "2027-03-18",
+  "title": "Le bivouac",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "fire",
+  "intro": "Au petit matin, la tente de Milo est restée fermée. À des heures de marche du premier village, le coupable est forcément l'un des cinq campeurs.",
+  "rooms": [
+    {"key":"a","name":"Ruisseau","g":"m","floor":"water"},
+    {"key":"b","name":"Berge","g":"f","floor":"sand"},
+    {"key":"c","name":"Névé","g":"m","floor":"snow"},
+    {"key":"d","name":"Sommet","g":"m","floor":"stone"}
+  ],
+  "roomMap": ["dbbbbb","dbbbbb","dccbba","dccbba","ddccaa","ddccaa"],
+  "objects": [
+    {"type":"towel","r":0,"c":3,"h":2},
+    {"type":"telescope","r":1,"c":0},
+    {"type":"rock","r":1,"c":4},
+    {"type":"crate","r":2,"c":3},
+    {"type":"snowman","r":3,"c":1},
+    {"type":"buoy","r":3,"c":5},
+    {"type":"chair","r":4,"c":1},
+    {"type":"boat","r":4,"c":5},
+    {"type":"rock","r":5,"c":5}
+  ],
+  "people": [
+    {"id":"G","name":"Gilbert","gender":"m","look":{"skin":3,"hair":4,"hairColor":7,"accessory":"cap","bg":1},"clues":[{"t":"beside","obj":"crate"},{"t":"on","obj":"towel"}]},
+    {"id":"J","name":"Jérôme","gender":"m","look":{"skin":1,"hair":1,"hairColor":1,"accessory":"scarf","bg":5},"clues":[{"t":"alone"},{"t":"sameCol","obj":"chair"}]},
+    {"id":"M","name":"Milo","gender":"m","look":{"skin":0,"hair":7,"hairColor":3,"accessory":"beard","bg":3},"clues":[],"victim":true},
+    {"id":"V","name":"Viviane","gender":"f","look":{"skin":5,"hair":13,"hairColor":5,"accessory":"bow","bg":4},"clues":[{"t":"on","obj":"boat"}]},
+    {"id":"K","name":"Katia","gender":"f","look":{"skin":4,"hair":5,"hairColor":0,"accessory":"none","bg":6},"clues":[{"t":"beside","obj":"crate","not":true}]},
+    {"id":"A","name":"Adèle","gender":"f","look":{"skin":2,"hair":0,"hairColor":4,"accessory":"bandana","bg":0},"clues":[{"t":"beside","obj":"towel"}]}
+  ],
+  "solution": {"A":[0,2],"G":[1,3],"J":[2,1],"K":[3,0],"V":[4,5],"M":[5,4]}
+}

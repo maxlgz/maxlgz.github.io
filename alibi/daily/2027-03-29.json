@@ -1,0 +1,35 @@
+{
+  "id": "jour-2027-03-29",
+  "date": "2027-03-29",
+  "title": "La laverie",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "rooms",
+  "intro": "Jeanne, qui tenait la laverie du quartier, savait tout sur le linge sale de chacun. Quatre clients attendaient la fin de leur machine.",
+  "rooms": [
+    {"key":"a","name":"Salon","g":"m","floor":"checker"},
+    {"key":"b","name":"Ruelle","g":"f","floor":"cobble"},
+    {"key":"c","name":"Réserve","g":"f","floor":"wood"},
+    {"key":"d","name":"Accueil","g":"m","floor":"marble"}
+  ],
+  "roomMap": ["caaaa","ccaaa","ccdab","dcdbb","dddbb"],
+  "objects": [
+    {"type":"crate","r":0,"c":0},
+    {"type":"chair","r":0,"c":2},
+    {"type":"sofa","r":0,"c":3,"w":2},
+    {"type":"ladder","r":1,"c":1},
+    {"type":"tv","r":1,"c":4},
+    {"type":"armchair","r":2,"c":2},
+    {"type":"table","r":2,"c":3},
+    {"type":"bench","r":3,"c":3,"h":2},
+    {"type":"plant","r":4,"c":1}
+  ],
+  "people": [
+    {"id":"A","name":"André","gender":"m","look":{"skin":3,"hair":7,"hairColor":4,"accessory":"beret","bg":2},"clues":[{"t":"beside","obj":"plant"}]},
+    {"id":"O","name":"Ousmane","gender":"m","look":{"skin":1,"hair":6,"hairColor":1,"accessory":"cap","bg":3},"clues":[{"t":"alone"}]},
+    {"id":"S","name":"Suzanne","gender":"f","look":{"skin":0,"hair":13,"hairColor":6,"accessory":"earrings","bg":5},"clues":[{"t":"sameRow","obj":"table"}]},
+    {"id":"L","name":"Leïla","gender":"f","look":{"skin":4,"hair":12,"hairColor":3,"accessory":"bandana","bg":1},"clues":[{"t":"on","obj":"bench"}]},
+    {"id":"J","name":"Jeanne","gender":"f","look":{"skin":5,"hair":4,"hairColor":7,"accessory":"hat","bg":0},"clues":[],"victim":true}
+  ],
+  "solution": {"O":[0,4],"J":[1,0],"S":[2,1],"L":[3,3],"A":[4,2]}
+}

@@ -1,0 +1,41 @@
+{
+  "id": "jour-2027-01-24",
+  "date": "2027-01-24",
+  "title": "Le studio de radio",
+  "difficulty": 2,
+  "size": 6,
+  "twist": {"weapon":true},
+  "ambience": "music",
+  "intro": "Pendant la grande nuit du direct, Brune a été réduite au silence. Les cinq collègues présents jurent tous qu'ils écoutaient l'émission.",
+  "rooms": [
+    {"key":"a","name":"Rédaction","g":"f","floor":"parquet"},
+    {"key":"b","name":"Accueil","g":"m","floor":"marble"},
+    {"key":"c","name":"Régie","g":"f","floor":"concrete"},
+    {"key":"d","name":"Cafétéria","g":"f","floor":"checker"},
+    {"key":"e","name":"Archives","g":"p","floor":"wood"},
+    {"key":"f","name":"Cabine","g":"f","floor":"tatami"}
+  ],
+  "roomMap": ["aadbbb","aadbbb","ccdddd","cccdee","fccfee","ffffee"],
+  "objects": [
+    {"type":"desk","r":0,"c":0},
+    {"type":"counter","r":0,"c":3},
+    {"type":"armchair","r":0,"c":5},
+    {"type":"plant","r":1,"c":4},
+    {"type":"fridge","r":2,"c":3},
+    {"type":"table","r":2,"c":5},
+    {"type":"console","r":3,"c":1,"h":2},
+    {"type":"shelf","r":4,"c":2},
+    {"type":"stool","r":4,"c":5},
+    {"type":"cushion","r":5,"c":0},
+    {"type":"stool","r":5,"c":2}
+  ],
+  "people": [
+    {"id":"B","name":"Brune","gender":"f","look":{"skin":3,"hair":9,"hairColor":0,"accessory":"none","bg":1},"clues":[],"victim":true},
+    {"id":"S","name":"Sabine","gender":"f","look":{"skin":0,"hair":4,"hairColor":4,"accessory":"hat","bg":2},"clues":[{"t":"dir","dir":"S","of":{"who":"E"},"exact":1}]},
+    {"id":"E","name":"Éliott","gender":"m","look":{"skin":4,"hair":11,"hairColor":7,"accessory":"moustache","bg":6},"clues":[{"t":"sees","obj":"fridge"}]},
+    {"id":"C","name":"Côme","gender":"m","look":{"skin":5,"hair":8,"hairColor":6,"accessory":"headphones","bg":3},"clues":[{"t":"room","room":"a"}]},
+    {"id":"L","name":"Lucie","gender":"f","look":{"skin":1,"hair":12,"hairColor":5,"accessory":"beret","bg":0},"clues":[{"t":"on","obj":"armchair"}]},
+    {"id":"K","name":"Kenji","gender":"m","look":{"skin":2,"hair":7,"hairColor":2,"accessory":"cap","bg":7},"clues":[{"t":"on","obj":"cushion"},{"t":"alone"}]}
+  ],
+  "solution": {"L":[0,5],"C":[1,1],"B":[2,2],"E":[3,3],"S":[4,4],"K":[5,0]}
+}

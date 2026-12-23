@@ -1,0 +1,37 @@
+{
+  "id": "jour-2027-03-17",
+  "date": "2027-03-17",
+  "title": "Le plateau télé",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "hall",
+  "intro": "En direct dans trente secondes, et Virgile n'est toujours pas en place. Aucune caméra ne tournait, il faudra donc croire les cinq témoins sur parole.",
+  "rooms": [
+    {"key":"a","name":"Cabine","g":"f","floor":"tile"},
+    {"key":"b","name":"Gradins","g":"p","floor":"metal"},
+    {"key":"c","name":"Coulisses","g":"p","floor":"wood"},
+    {"key":"d","name":"Régie","g":"f","floor":"concrete"},
+    {"key":"e","name":"Loges","g":"p","floor":"carpet"}
+  ],
+  "roomMap": ["eeeeee","eeeeaa","cceeaa","ccbbaa","ccbbdd","cccbdd"],
+  "objects": [
+    {"type":"wardrobe","r":0,"c":3},
+    {"type":"rug","r":1,"c":1},
+    {"type":"sink","r":1,"c":4},
+    {"type":"chair","r":1,"c":5},
+    {"type":"crate","r":3,"c":0},
+    {"type":"wardrobe","r":3,"c":4},
+    {"type":"ladder","r":4,"c":3},
+    {"type":"console","r":4,"c":4},
+    {"type":"stage","r":5,"c":0,"w":3}
+  ],
+  "people": [
+    {"id":"I","name":"Iris","gender":"f","look":{"skin":3,"hair":2,"hairColor":3,"accessory":"scarf","bg":6},"clues":[{"t":"beside","obj":"wardrobe","not":true}]},
+    {"id":"J","name":"Julie","gender":"f","look":{"skin":1,"hair":12,"hairColor":0,"accessory":"earrings","bg":3},"clues":[{"t":"room","room":"d"}]},
+    {"id":"A","name":"Amine","gender":"m","look":{"skin":5,"hair":8,"hairColor":7,"accessory":"beret","bg":7},"clues":[{"t":"on","obj":"stage"}]},
+    {"id":"V","name":"Virgile","gender":"m","look":{"skin":0,"hair":11,"hairColor":2,"accessory":"cap","bg":2},"clues":[],"victim":true},
+    {"id":"K","name":"Kenza","gender":"f","look":{"skin":2,"hair":6,"hairColor":4,"accessory":"none","bg":1},"clues":[{"t":"dir","dir":"N","of":{"who":"O"},"exact":1}]},
+    {"id":"O","name":"Osman","gender":"m","look":{"skin":4,"hair":5,"hairColor":5,"accessory":"bow","bg":4},"clues":[{"t":"on","obj":"rug"}]}
+  ],
+  "solution": {"K":[0,4],"O":[1,1],"V":[2,0],"I":[3,3],"J":[4,5],"A":[5,2]}
+}

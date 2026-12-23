@@ -1,0 +1,44 @@
+{
+  "id": "jour-2027-02-05",
+  "date": "2027-02-05",
+  "title": "Le haras",
+  "difficulty": 2,
+  "rows": 6,
+  "cols": 8,
+  "ambience": "birds",
+  "intro": "Blanche, entraîneuse au haras, a fait une chute dont aucun cheval n'est responsable. Avec cinq suspects en lice, il va falloir garder les rênes bien courtes.",
+  "rooms": [
+    {"key":"a","name":"Tribune","g":"f","floor":"deck"},
+    {"key":"b","name":"Grange","g":"f","floor":"dirt"},
+    {"key":"c","name":"Cour","g":"f","floor":"cobble"},
+    {"key":"d","name":"Paddock","g":"m","floor":"grass"},
+    {"key":"e","name":"Sellerie","g":"f","floor":"wood"},
+    {"key":"f","name":"Manège","g":"m","floor":"sand"}
+  ],
+  "roomMap": ["aadddddd","aaaddffd","aaabdffe","aaabbeee","abbbbcce","abbbccce"],
+  "objects": [
+    {"type":"tree","r":0,"c":5},
+    {"type":"well","r":0,"c":6},
+    {"type":"lamp","r":1,"c":1},
+    {"type":"horse","r":1,"c":3},
+    {"type":"ladder","r":1,"c":5},
+    {"type":"tractor","r":2,"c":3,"h":2},
+    {"type":"horse","r":2,"c":5},
+    {"type":"chest","r":3,"c":5},
+    {"type":"ladder","r":4,"c":1},
+    {"type":"fountain","r":4,"c":6},
+    {"type":"seat","r":5,"c":0},
+    {"type":"crate","r":5,"c":2},
+    {"type":"tractor","r":5,"c":4},
+    {"type":"wardrobe","r":5,"c":7}
+  ],
+  "people": [
+    {"id":"V","name":"Virgile","gender":"m","look":{"skin":1,"hair":4,"hairColor":2,"accessory":"beard","bg":0},"clues":[{"t":"beside","obj":"crate"}]},
+    {"id":"C","name":"Côme","gender":"m","look":{"skin":0,"hair":11,"hairColor":3,"accessory":"none","bg":3},"clues":[{"t":"dir","dir":"E","of":{"obj":"horse"},"exact":2},{"t":"on","obj":"horse"}]},
+    {"id":"B","name":"Blanche","gender":"f","look":{"skin":2,"hair":12,"hairColor":0,"accessory":"cap","bg":6},"clues":[],"victim":true},
+    {"id":"R","name":"Rébecca","gender":"f","look":{"skin":5,"hair":5,"hairColor":5,"accessory":"earrings","bg":7},"clues":[{"t":"room","room":"a"},{"t":"sameRow","obj":"tree"}]},
+    {"id":"M","name":"Milo","gender":"m","look":{"skin":3,"hair":0,"hairColor":7,"accessory":"cowboy","bg":1},"clues":[{"t":"on","obj":"tractor"}]},
+    {"id":"O","name":"Olga","gender":"f","look":{"skin":4,"hair":13,"hairColor":6,"accessory":"glasses","bg":5},"clues":[{"t":"beside","obj":"chest"}]}
+  ],
+  "solution": {"R":[0,1],"B":[1,0],"C":[2,5],"O":[3,6],"V":[4,2],"M":[5,4]}
+}

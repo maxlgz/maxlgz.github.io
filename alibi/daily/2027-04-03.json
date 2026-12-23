@@ -1,0 +1,41 @@
+{
+  "id": "jour-2027-04-03",
+  "date": "2027-04-03",
+  "title": "L'imprimerie",
+  "difficulty": 3,
+  "size": 7,
+  "ambience": "hall",
+  "intro": "Hortense a relevé sa dernière coquille ce soir, à l'imprimerie Garamont-Frères. Six personnes avaient de l'encre sur les doigts.",
+  "rooms": [
+    {"key":"a","name":"Reliure","g":"f","floor":"tile"},
+    {"key":"b","name":"Typographie","g":"f","floor":"wood"},
+    {"key":"c","name":"Cour","g":"f","floor":"cobble"},
+    {"key":"d","name":"Labo","g":"m","floor":"metal"},
+    {"key":"e","name":"Cabinet","g":"m","floor":"carpet"}
+  ],
+  "roomMap": ["ddeeeee","ddeeeee","ddeeeee","dbbbecc","aabbccc","aaccccc","acccccc"],
+  "objects": [
+    {"type":"stool","r":0,"c":0},
+    {"type":"sink","r":0,"c":1},
+    {"type":"armchair","r":0,"c":4},
+    {"type":"barrel","r":1,"c":0},
+    {"type":"sofa","r":1,"c":3,"w":2},
+    {"type":"wardrobe","r":2,"c":2},
+    {"type":"globe","r":2,"c":6},
+    {"type":"chair","r":4,"c":0},
+    {"type":"car","r":4,"c":4,"w":2},
+    {"type":"table","r":5,"c":1},
+    {"type":"tree","r":5,"c":6},
+    {"type":"bike","r":6,"c":6}
+  ],
+  "people": [
+    {"id":"G","name":"Gabin","gender":"m","look":{"skin":0,"hair":1,"hairColor":0,"accessory":"cap","bg":6},"clues":[{"t":"alone"}]},
+    {"id":"O","name":"Olivia","gender":"f","look":{"skin":3,"hair":12,"hairColor":5,"accessory":"bandana","bg":0},"clues":[{"t":"sameRow","obj":"chair"},{"t":"with","who":"S"}]},
+    {"id":"M","name":"Madeleine","gender":"f","look":{"skin":1,"hair":9,"hairColor":1,"accessory":"glasses","bg":4},"clues":[{"t":"dir","dir":"S","of":{"obj":"sofa"},"exact":2}]},
+    {"id":"H","name":"Hortense","gender":"f","look":{"skin":4,"hair":8,"hairColor":7,"accessory":"earrings","bg":3},"clues":[],"victim":true},
+    {"id":"J","name":"Justine","gender":"f","look":{"skin":2,"hair":10,"hairColor":6,"accessory":"beret","bg":5},"clues":[{"t":"beside","obj":"armchair"}]},
+    {"id":"S","name":"Simon","gender":"m","look":{"skin":2,"hair":5,"hairColor":4,"accessory":"bow","bg":2},"clues":[{"t":"sameCol","obj":"tree"}]},
+    {"id":"A","name":"Arsène","gender":"m","look":{"skin":5,"hair":6,"hairColor":2,"accessory":"scarf","bg":7},"clues":[{"t":"beside","obj":"tree"}]}
+  ],
+  "solution": {"J":[0,3],"H":[1,2],"G":[2,0],"M":[3,1],"O":[4,4],"A":[5,5],"S":[6,6]}
+}

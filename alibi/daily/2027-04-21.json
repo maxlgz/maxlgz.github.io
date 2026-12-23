@@ -1,0 +1,39 @@
+{
+  "id": "jour-2027-04-21",
+  "date": "2027-04-21",
+  "title": "Les marionnettes",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "music",
+  "intro": "Rideau rouge, trois coups, et rien : Ivana manque le lever de rideau. Qui tirait les ficelles ? L'un de ces cinq suspects, assurément.",
+  "rooms": [
+    {"key":"a","name":"Atelier","g":"m","floor":"tile"},
+    {"key":"b","name":"Salle","g":"f","floor":"carpet"},
+    {"key":"c","name":"Cour","g":"f","floor":"cobble"},
+    {"key":"d","name":"Réserve","g":"f","floor":"concrete"},
+    {"key":"e","name":"Castelet","g":"m","floor":"wood"}
+  ],
+  "roomMap": ["ddddcc","dddccc","dddccc","deecbb","eeeaab","eaaaab"],
+  "objects": [
+    {"type":"crate","r":0,"c":2},
+    {"type":"tree","r":0,"c":4},
+    {"type":"bench","r":0,"c":5,"h":2},
+    {"type":"shelf","r":1,"c":1},
+    {"type":"stool","r":1,"c":2},
+    {"type":"stage","r":3,"c":2,"h":2},
+    {"type":"bike","r":3,"c":3},
+    {"type":"seat","r":3,"c":5},
+    {"type":"ladder","r":4,"c":1},
+    {"type":"stool","r":4,"c":4},
+    {"type":"table","r":5,"c":3}
+  ],
+  "people": [
+    {"id":"I","name":"Ivana","gender":"f","look":{"skin":3,"hair":8,"hairColor":5,"accessory":"hat","bg":5},"clues":[],"victim":true},
+    {"id":"F","name":"Faustine","gender":"f","look":{"skin":0,"hair":3,"hairColor":0,"accessory":"earrings","bg":7},"clues":[{"t":"sees","obj":"crate"},{"t":"alone"}]},
+    {"id":"C","name":"Carlos","gender":"m","look":{"skin":1,"hair":11,"hairColor":7,"accessory":"glasses","bg":6},"clues":[{"t":"on","obj":"stage"}]},
+    {"id":"V","name":"Violette","gender":"f","look":{"skin":2,"hair":9,"hairColor":4,"accessory":"headphones","bg":3},"clues":[{"t":"beside","obj":"table"}]},
+    {"id":"A","name":"Abel","gender":"m","look":{"skin":5,"hair":5,"hairColor":1,"accessory":"beret","bg":4},"clues":[{"t":"sameRow","obj":"stool"}]},
+    {"id":"N","name":"Nestor","gender":"m","look":{"skin":4,"hair":0,"hairColor":2,"accessory":"bow","bg":2},"clues":[{"t":"on","obj":"bench"}]}
+  ],
+  "solution": {"F":[0,1],"N":[1,5],"I":[2,3],"C":[3,2],"A":[4,0],"V":[5,4]}
+}

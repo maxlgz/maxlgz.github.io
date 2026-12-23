@@ -1,0 +1,33 @@
+{
+  "id": "jour-2027-04-12",
+  "date": "2027-04-12",
+  "title": "La bibliothèque",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "rooms",
+  "intro": "Jérôme, bibliothécaire en chef, a refermé son dernier livre. Quatre lecteurs n'avaient pas entendu l'annonce de fermeture.",
+  "rooms": [
+    {"key":"a","name":"Coin enfants","g":"m","floor":"carpet"},
+    {"key":"b","name":"Rotonde","g":"f","floor":"checker"},
+    {"key":"c","name":"Grande salle","g":"f","floor":"parquet"},
+    {"key":"d","name":"Cour","g":"f","floor":"cobble"}
+  ],
+  "roomMap": ["aaaaa","daaaa","dcccc","dbcbc","dbbbb"],
+  "objects": [
+    {"type":"shelf","r":0,"c":3},
+    {"type":"rug","r":0,"c":4},
+    {"type":"globe","r":1,"c":3},
+    {"type":"lamp","r":2,"c":1},
+    {"type":"bench","r":3,"c":0,"h":2},
+    {"type":"statue","r":3,"c":1},
+    {"type":"table","r":3,"c":4}
+  ],
+  "people": [
+    {"id":"S","name":"Salomé","gender":"f","look":{"skin":5,"hair":3,"hairColor":5,"accessory":"none","bg":5},"clues":[{"t":"room","room":"c"},{"t":"sameRow","obj":"table"}]},
+    {"id":"D","name":"David","gender":"m","look":{"skin":0,"hair":5,"hairColor":2,"accessory":"scarf","bg":0},"clues":[{"t":"room","room":"c"}]},
+    {"id":"J","name":"Jérôme","gender":"m","look":{"skin":3,"hair":8,"hairColor":3,"accessory":"moustache","bg":7},"clues":[],"victim":true},
+    {"id":"C","name":"Cécile","gender":"f","look":{"skin":1,"hair":13,"hairColor":7,"accessory":"bow","bg":1},"clues":[{"t":"on","obj":"rug"}]},
+    {"id":"E","name":"Edwige","gender":"f","look":{"skin":4,"hair":6,"hairColor":4,"accessory":"headphones","bg":4},"clues":[{"t":"room","room":"d"}]}
+  ],
+  "solution": {"C":[0,4],"J":[1,1],"D":[2,3],"S":[3,2],"E":[4,0]}
+}

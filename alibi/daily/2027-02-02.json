@@ -1,0 +1,33 @@
+{
+  "id": "jour-2027-02-02",
+  "date": "2027-02-02",
+  "title": "La caserne",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "hall",
+  "intro": "La veille du bal des pompiers, Mathilde a été retrouvée sans vie dans la caserne. Pour une fois, ce n'est pas un incendie qu'il faut éteindre, mais un mensonge à dénicher parmi quatre suspects.",
+  "rooms": [
+    {"key":"a","name":"Remise","g":"f","floor":"concrete"},
+    {"key":"b","name":"Vestiaire","g":"m","floor":"tile"},
+    {"key":"c","name":"Réfectoire","g":"m","floor":"checker"},
+    {"key":"d","name":"Standard","g":"m","floor":"carpet"}
+  ],
+  "roomMap": ["bbbdd","bbddd","aaddc","aaccc","aaccc"],
+  "objects": [
+    {"type":"console","r":0,"c":3,"w":2},
+    {"type":"bench","r":1,"c":0,"w":2},
+    {"type":"seat","r":1,"c":3},
+    {"type":"locker","r":2,"c":0},
+    {"type":"fridge","r":2,"c":4},
+    {"type":"table","r":4,"c":3},
+    {"type":"chair","r":4,"c":4}
+  ],
+  "people": [
+    {"id":"A","name":"Antoine","gender":"m","look":{"skin":1,"hair":7,"hairColor":7,"accessory":"cap","bg":6},"clues":[{"t":"on","obj":"chair"}]},
+    {"id":"P","name":"Prosper","gender":"m","look":{"skin":4,"hair":8,"hairColor":1,"accessory":"moustache","bg":3},"clues":[{"t":"sameCol","obj":"locker"}]},
+    {"id":"O","name":"Olga","gender":"f","look":{"skin":0,"hair":9,"hairColor":6,"accessory":"bow","bg":0},"clues":[{"t":"room","room":"b"}]},
+    {"id":"M","name":"Mathilde","gender":"f","look":{"skin":2,"hair":6,"hairColor":2,"accessory":"beret","bg":4},"clues":[],"victim":true},
+    {"id":"H","name":"Hugo","gender":"m","look":{"skin":3,"hair":13,"hairColor":3,"accessory":"beard","bg":7},"clues":[{"t":"on","obj":"seat"},{"t":"alone"}]}
+  ],
+  "solution": {"O":[0,2],"H":[1,3],"M":[2,1],"P":[3,0],"A":[4,4]}
+}

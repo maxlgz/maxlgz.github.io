@@ -1,0 +1,33 @@
+{
+  "id": "jour-2027-04-20",
+  "date": "2027-04-20",
+  "title": "La mairie",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "hall",
+  "intro": "Séance du conseil suspendue : Capucine ne prendra plus la parole. À l'unanimité moins une voix, les quatre suspects se disent innocents.",
+  "rooms": [
+    {"key":"a","name":"Grande salle","g":"f","floor":"parquet"},
+    {"key":"b","name":"Hall","g":"m","floor":"marble"},
+    {"key":"c","name":"Salon","g":"m","floor":"carpet"},
+    {"key":"d","name":"Accueil","g":"m","floor":"tile"}
+  ],
+  "roomMap": ["bcccc","bcaac","bcaaa","bbdaa","dddaa"],
+  "objects": [
+    {"type":"bench","r":0,"c":2,"w":2},
+    {"type":"statue","r":1,"c":0},
+    {"type":"plant","r":1,"c":4},
+    {"type":"pillar","r":2,"c":0},
+    {"type":"armchair","r":2,"c":1},
+    {"type":"table","r":2,"c":2},
+    {"type":"vending","r":3,"c":2}
+  ],
+  "people": [
+    {"id":"J","name":"Jade","gender":"f","look":{"skin":3,"hair":10,"hairColor":4,"accessory":"earrings","bg":1},"clues":[{"t":"on","obj":"bench"}]},
+    {"id":"H","name":"Hanaé","gender":"f","look":{"skin":2,"hair":6,"hairColor":5,"accessory":"scarf","bg":6},"clues":[{"t":"sameCol","obj":"table"}]},
+    {"id":"L","name":"Lorenzo","gender":"m","look":{"skin":1,"hair":11,"hairColor":7,"accessory":"none","bg":3},"clues":[{"t":"room","room":"d"}]},
+    {"id":"N","name":"Nestor","gender":"m","look":{"skin":5,"hair":13,"hairColor":0,"accessory":"beret","bg":2},"clues":[{"t":"room","room":"a"}]},
+    {"id":"C","name":"Capucine","gender":"f","look":{"skin":4,"hair":0,"hairColor":6,"accessory":"hat","bg":0},"clues":[],"victim":true}
+  ],
+  "solution": {"J":[0,3],"H":[1,2],"C":[2,1],"N":[3,4],"L":[4,0]}
+}

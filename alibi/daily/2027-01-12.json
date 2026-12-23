@@ -1,0 +1,33 @@
+{
+  "id": "jour-2027-01-12",
+  "date": "2027-01-12",
+  "title": "Les puces",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "kitchen",
+  "intro": "On trouve de tout aux puces ; ce soir, on y a trouvé Edmond, sans vie. Quatre chineurs fouillaient encore les cartons.",
+  "rooms": [
+    {"key":"a","name":"Allée","g":"f","floor":"cobble"},
+    {"key":"b","name":"Brocante","g":"f","floor":"carpet"},
+    {"key":"c","name":"Librairie","g":"f","floor":"parquet"},
+    {"key":"d","name":"Cour","g":"f","floor":"gravel"}
+  ],
+  "roomMap": ["bcccc","bbbcc","daacc","ddaac","ddaaa"],
+  "objects": [
+    {"type":"chest","r":0,"c":0},
+    {"type":"crate","r":0,"c":2},
+    {"type":"globe","r":1,"c":1},
+    {"type":"fountain","r":2,"c":0},
+    {"type":"bench","r":2,"c":2,"h":2},
+    {"type":"shelf","r":2,"c":4},
+    {"type":"car","r":4,"c":0,"w":2}
+  ],
+  "people": [
+    {"id":"R","name":"Rébecca","gender":"f","look":{"skin":4,"hair":12,"hairColor":2,"accessory":"glasses","bg":7},"clues":[{"t":"beside","obj":"shelf"}]},
+    {"id":"B","name":"Béatrice","gender":"f","look":{"skin":2,"hair":4,"hairColor":6,"accessory":"none","bg":3},"clues":[{"t":"room","room":"a"},{"t":"sameCol","obj":"car"}]},
+    {"id":"E","name":"Edmond","gender":"m","look":{"skin":1,"hair":11,"hairColor":1,"accessory":"moustache","bg":4},"clues":[],"victim":true},
+    {"id":"K","name":"Kilian","gender":"m","look":{"skin":0,"hair":0,"hairColor":5,"accessory":"beret","bg":2},"clues":[{"t":"alone"}]},
+    {"id":"A","name":"Aurélien","gender":"m","look":{"skin":5,"hair":7,"hairColor":0,"accessory":"headphones","bg":1},"clues":[{"t":"on","obj":"bench"}]}
+  ],
+  "solution": {"E":[0,3],"R":[1,4],"B":[2,1],"A":[3,2],"K":[4,0]}
+}

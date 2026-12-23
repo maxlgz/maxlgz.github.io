@@ -1,0 +1,39 @@
+{
+  "id": "jour-2027-03-11",
+  "date": "2027-03-11",
+  "title": "La fromagerie",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "kitchen",
+  "intro": "Romane retournait ses meules chaque soir à dix-huit heures : hier, aucune n'a bougé. Dans ces cinq témoignages, il y a forcément des trous.",
+  "rooms": [
+    {"key":"a","name":"Boutique","g":"f","floor":"checker"},
+    {"key":"b","name":"Fermette","g":"f","floor":"parquet"},
+    {"key":"c","name":"Cave","g":"f","floor":"stone"},
+    {"key":"d","name":"Alpage","g":"m","floor":"grass"},
+    {"key":"e","name":"Étable","g":"f","floor":"dirt"}
+  ],
+  "roomMap": ["ccaaaa","ccaaaa","cccaaa","eeeaab","dddabb","dddabb"],
+  "objects": [
+    {"type":"stool","r":0,"c":1},
+    {"type":"fridge","r":1,"c":5},
+    {"type":"ladder","r":2,"c":1},
+    {"type":"counter","r":2,"c":3},
+    {"type":"barrel","r":3,"c":1},
+    {"type":"tree","r":4,"c":0},
+    {"type":"chair","r":4,"c":3},
+    {"type":"bed","r":4,"c":4,"h":2},
+    {"type":"fireplace","r":4,"c":5},
+    {"type":"well","r":5,"c":0},
+    {"type":"bench","r":5,"c":1,"w":2}
+  ],
+  "people": [
+    {"id":"N","name":"Nadia","gender":"f","look":{"skin":5,"hair":4,"hairColor":2,"accessory":"chef","bg":0},"clues":[{"t":"with","who":"F"},{"t":"on","obj":"chair"}]},
+    {"id":"A","name":"André","gender":"m","look":{"skin":0,"hair":8,"hairColor":5,"accessory":"scarf","bg":7},"clues":[{"t":"beside","obj":"ladder"}]},
+    {"id":"R","name":"Romane","gender":"f","look":{"skin":2,"hair":5,"hairColor":6,"accessory":"bow","bg":2},"clues":[],"victim":true},
+    {"id":"J","name":"Jonas","gender":"m","look":{"skin":3,"hair":6,"hairColor":7,"accessory":"beard","bg":1},"clues":[{"t":"sameRow","obj":"counter"}]},
+    {"id":"F","name":"Faustine","gender":"f","look":{"skin":1,"hair":3,"hairColor":3,"accessory":"earrings","bg":3},"clues":[{"t":"dir","dir":"E","of":{"obj":"ladder"},"exact":1}]},
+    {"id":"H","name":"Honoré","gender":"m","look":{"skin":4,"hair":11,"hairColor":4,"accessory":"none","bg":6},"clues":[{"t":"sees","obj":"fireplace"}]}
+  ],
+  "solution": {"F":[0,2],"A":[1,1],"J":[2,0],"H":[3,5],"N":[4,3],"R":[5,4]}
+}

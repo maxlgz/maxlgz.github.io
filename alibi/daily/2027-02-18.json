@@ -1,0 +1,38 @@
+{
+  "id": "jour-2027-02-18",
+  "date": "2027-02-18",
+  "title": "La mairie",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "hall",
+  "intro": "Le ruban ne sera pas coupé : Didier manque à la cérémonie, et pour cause. À l'unanimité moins une voix, les cinq suspects se disent innocents.",
+  "rooms": [
+    {"key":"a","name":"Balcon","g":"m","floor":"stone"},
+    {"key":"b","name":"Accueil","g":"m","floor":"tile"},
+    {"key":"c","name":"Place","g":"f","floor":"cobble"},
+    {"key":"d","name":"Salon","g":"m","floor":"carpet"}
+  ],
+  "roomMap": ["cccccb","ccccbb","adddbb","adddbb","aaddbb","aaadbb"],
+  "objects": [
+    {"type":"tree","r":0,"c":3},
+    {"type":"bench","r":1,"c":0,"w":2},
+    {"type":"plant","r":2,"c":0},
+    {"type":"armchair","r":2,"c":1},
+    {"type":"plant","r":2,"c":2},
+    {"type":"statue","r":2,"c":3},
+    {"type":"seat","r":2,"c":5},
+    {"type":"telescope","r":3,"c":0},
+    {"type":"counter","r":3,"c":4},
+    {"type":"vending","r":4,"c":4},
+    {"type":"deckchair","r":5,"c":1}
+  ],
+  "people": [
+    {"id":"I","name":"Ingrid","gender":"f","look":{"skin":3,"hair":9,"hairColor":3,"accessory":"none","bg":3},"clues":[{"t":"on","obj":"deckchair"}]},
+    {"id":"M","name":"Marius","gender":"m","look":{"skin":4,"hair":1,"hairColor":1,"accessory":"bow","bg":0},"clues":[{"t":"beside","obj":"bench"},{"t":"dir","dir":"N","of":{"who":"H"},"exact":2}]},
+    {"id":"D","name":"Didier","gender":"m","look":{"skin":5,"hair":11,"hairColor":4,"accessory":"glasses","bg":4},"clues":[],"victim":true},
+    {"id":"H","name":"Henri","gender":"m","look":{"skin":0,"hair":8,"hairColor":6,"accessory":"beret","bg":1},"clues":[{"t":"sees","obj":"statue"}]},
+    {"id":"U","name":"Ursule","gender":"f","look":{"skin":1,"hair":4,"hairColor":5,"accessory":"scarf","bg":5},"clues":[{"t":"alone"}]},
+    {"id":"A","name":"Aïcha","gender":"f","look":{"skin":2,"hair":2,"hairColor":2,"accessory":"cap","bg":7},"clues":[{"t":"sameCol","obj":"plant"}]}
+  ],
+  "solution": {"D":[0,4],"M":[1,2],"U":[2,5],"H":[3,3],"A":[4,0],"I":[5,1]}
+}

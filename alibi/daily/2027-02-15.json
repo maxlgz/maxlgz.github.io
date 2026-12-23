@@ -1,0 +1,36 @@
+{
+  "id": "jour-2027-02-15",
+  "date": "2027-02-15",
+  "title": "Le casino",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "hall",
+  "intro": "Rien ne va plus : Kamel a tout misé et tout perdu. Un seul des quatre suspects bluffe : à vous de voir son jeu.",
+  "rooms": [
+    {"key":"a","name":"Salon privé","g":"m","floor":"parquet"},
+    {"key":"b","name":"Salle de jeu","g":"f","floor":"metal"},
+    {"key":"c","name":"Coffre-fort","g":"m","floor":"concrete"},
+    {"key":"d","name":"Hall","g":"m","floor":"marble"},
+    {"key":"e","name":"Bar","g":"m","floor":"checker"}
+  ],
+  "roomMap": ["eddbb","eddbb","eedbc","aaddc","aaccc"],
+  "objects": [
+    {"type":"sofa","r":0,"c":0,"h":2},
+    {"type":"plant","r":0,"c":2},
+    {"type":"vending","r":1,"c":4},
+    {"type":"stool","r":2,"c":3},
+    {"type":"chest","r":2,"c":4},
+    {"type":"pillar","r":3,"c":2},
+    {"type":"statue","r":3,"c":3},
+    {"type":"billiard","r":4,"c":0,"w":2},
+    {"type":"chair","r":4,"c":3}
+  ],
+  "people": [
+    {"id":"U","name":"Ulla","gender":"f","look":{"skin":4,"hair":5,"hairColor":5,"accessory":"headphones","bg":5},"clues":[{"t":"on","obj":"sofa"}]},
+    {"id":"K","name":"Kamel","gender":"m","look":{"skin":1,"hair":11,"hairColor":6,"accessory":"beard","bg":3},"clues":[],"victim":true},
+    {"id":"E","name":"Élodie","gender":"f","look":{"skin":0,"hair":9,"hairColor":7,"accessory":"beret","bg":0},"clues":[{"t":"sameCol","obj":"vending"}]},
+    {"id":"C","name":"César","gender":"m","look":{"skin":5,"hair":0,"hairColor":0,"accessory":"glasses","bg":1},"clues":[{"t":"alone"}]},
+    {"id":"R","name":"Rachel","gender":"f","look":{"skin":3,"hair":10,"hairColor":4,"accessory":"none","bg":6},"clues":[{"t":"room","room":"a"}]}
+  ],
+  "solution": {"E":[0,4],"U":[1,0],"K":[2,3],"R":[3,1],"C":[4,2]}
+}

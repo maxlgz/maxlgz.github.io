@@ -1,0 +1,40 @@
+{
+  "id": "jour-2027-02-04",
+  "date": "2027-02-04",
+  "title": "Le ferry",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "sea",
+  "intro": "On a compté les passagers deux fois à l'arrivée : il manquait Héloïse. Personne n'a quitté le bord : le coupable est l'un des cinq voyageurs.",
+  "rooms": [
+    {"key":"a","name":"Pont","g":"m","floor":"deck"},
+    {"key":"b","name":"Machinerie","g":"f","floor":"concrete"},
+    {"key":"c","name":"Cafétéria","g":"f","floor":"checker"},
+    {"key":"d","name":"Sanitaires","g":"p","floor":"tile"},
+    {"key":"e","name":"Cabine","g":"f","floor":"carpet"},
+    {"key":"f","name":"Garage","g":"m","floor":"metal"}
+  ],
+  "roomMap": ["aaaaee","aaaaee","ffffee","ddbbbb","dddbbb","ddcccc"],
+  "objects": [
+    {"type":"buoy","r":0,"c":0},
+    {"type":"suitcase","r":0,"c":5},
+    {"type":"deckchair","r":1,"c":0},
+    {"type":"armchair","r":1,"c":5},
+    {"type":"car","r":2,"c":1,"w":2},
+    {"type":"bunk","r":2,"c":4,"w":2},
+    {"type":"sink","r":3,"c":0},
+    {"type":"locker","r":4,"c":2},
+    {"type":"ladder","r":4,"c":5},
+    {"type":"stool","r":5,"c":0},
+    {"type":"table","r":5,"c":2}
+  ],
+  "people": [
+    {"id":"U","name":"Ugo","gender":"m","look":{"skin":2,"hair":4,"hairColor":5,"accessory":"cap","bg":0},"clues":[{"t":"alone"}]},
+    {"id":"H","name":"Héloïse","gender":"f","look":{"skin":1,"hair":9,"hairColor":0,"accessory":"hat","bg":4},"clues":[],"victim":true},
+    {"id":"J","name":"Jasmine","gender":"f","look":{"skin":3,"hair":5,"hairColor":7,"accessory":"bow","bg":2},"clues":[{"t":"on","obj":"bunk"},{"t":"beside","obj":"armchair","not":true}]},
+    {"id":"W","name":"Wassim","gender":"m","look":{"skin":4,"hair":11,"hairColor":1,"accessory":"pilot","bg":1},"clues":[{"t":"room","room":"a"},{"t":"alone"}]},
+    {"id":"D","name":"Dimitri","gender":"m","look":{"skin":0,"hair":8,"hairColor":4,"accessory":"bandana","bg":5},"clues":[{"t":"room","room":"c"}]},
+    {"id":"F","name":"France","gender":"f","look":{"skin":5,"hair":0,"hairColor":6,"accessory":"scarf","bg":3},"clues":[{"t":"dir","dir":"S","of":{"obj":"armchair"},"exact":3}]}
+  ],
+  "solution": {"W":[0,1],"H":[1,5],"J":[2,4],"U":[3,2],"F":[4,0],"D":[5,3]}
+}

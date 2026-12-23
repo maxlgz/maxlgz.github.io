@@ -1,0 +1,39 @@
+{
+  "id": "jour-2027-03-21",
+  "date": "2027-03-21",
+  "title": "Les marionnettes",
+  "difficulty": 2,
+  "size": 6,
+  "twist": {"weapon":true},
+  "ambience": "music",
+  "intro": "Garance donnait vie à cent marionnettes ; quelqu'un a coupé court. Cinq artistes et spectateurs étaient restés après la séance.",
+  "rooms": [
+    {"key":"a","name":"Salle","g":"f","floor":"carpet"},
+    {"key":"b","name":"Costumes","g":"p","floor":"parquet"},
+    {"key":"c","name":"Fosse","g":"f","floor":"brick"},
+    {"key":"d","name":"Atelier","g":"m","floor":"tile"},
+    {"key":"e","name":"Réserve","g":"f","floor":"concrete"}
+  ],
+  "roomMap": ["eaaabb","eabbbb","eaabbb","eebbbb","dddccc","dddccc"],
+  "objects": [
+    {"type":"bench","r":0,"c":2,"w":2},
+    {"type":"chest","r":0,"c":5},
+    {"type":"wardrobe","r":1,"c":3},
+    {"type":"armchair","r":1,"c":4},
+    {"type":"ladder","r":2,"c":0},
+    {"type":"shelf","r":3,"c":0},
+    {"type":"stool","r":3,"c":1},
+    {"type":"chair","r":4,"c":5},
+    {"type":"table","r":5,"c":1},
+    {"type":"stool","r":5,"c":5}
+  ],
+  "people": [
+    {"id":"Y","name":"Yves","gender":"m","look":{"skin":3,"hair":13,"hairColor":5,"accessory":"beret","bg":4},"clues":[{"t":"on","obj":"bench"}]},
+    {"id":"I","name":"Irène","gender":"f","look":{"skin":2,"hair":2,"hairColor":7,"accessory":"earrings","bg":7},"clues":[{"t":"dir","dir":"E","of":{"who":"V"},"exact":1}]},
+    {"id":"G","name":"Garance","gender":"f","look":{"skin":5,"hair":5,"hairColor":1,"accessory":"headphones","bg":2},"clues":[],"victim":true},
+    {"id":"C","name":"Clovis","gender":"m","look":{"skin":1,"hair":7,"hairColor":0,"accessory":"bow","bg":1},"clues":[{"t":"beside","obj":"chair"}]},
+    {"id":"D","name":"Déborah","gender":"f","look":{"skin":0,"hair":12,"hairColor":3,"accessory":"scarf","bg":3},"clues":[{"t":"sameCol","obj":"chair"},{"t":"room","room":"b"}]},
+    {"id":"V","name":"Vasco","gender":"m","look":{"skin":4,"hair":0,"hairColor":2,"accessory":"hat","bg":5},"clues":[{"t":"with","who":"I"}]}
+  ],
+  "solution": {"Y":[0,2],"V":[1,0],"D":[2,5],"I":[3,1],"C":[4,4],"G":[5,3]}
+}

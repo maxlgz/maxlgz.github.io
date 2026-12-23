@@ -1,0 +1,39 @@
+{
+  "id": "jour-2027-03-05",
+  "date": "2027-03-05",
+  "title": "Le haras",
+  "difficulty": 2,
+  "rows": 5,
+  "cols": 8,
+  "ambience": "birds",
+  "intro": "Pénélope soufflait à l'oreille des chevaux ; ils sont les seuls à avoir tout vu. Avec quatre suspects en lice, il va falloir garder les rênes bien courtes.",
+  "rooms": [
+    {"key":"a","name":"Cour","g":"f","floor":"cobble"},
+    {"key":"b","name":"Paddock","g":"m","floor":"grass"},
+    {"key":"c","name":"Écurie","g":"f","floor":"brick"},
+    {"key":"d","name":"Tribune","g":"f","floor":"deck"},
+    {"key":"e","name":"Grange","g":"f","floor":"dirt"},
+    {"key":"f","name":"Manège","g":"m","floor":"sand"}
+  ],
+  "roomMap": ["eaafffdd","eafffcdd","eaffccdd","eaafbbbb","eeafbbbb"],
+  "objects": [
+    {"type":"bench","r":0,"c":1,"h":2},
+    {"type":"seat","r":0,"c":6},
+    {"type":"ladder","r":1,"c":2},
+    {"type":"lamp","r":1,"c":6},
+    {"type":"stool","r":2,"c":4},
+    {"type":"tractor","r":3,"c":2,"h":2},
+    {"type":"horse","r":3,"c":4},
+    {"type":"tree","r":3,"c":6},
+    {"type":"tractor","r":4,"c":0},
+    {"type":"barrel","r":4,"c":3}
+  ],
+  "people": [
+    {"id":"O","name":"Otto","gender":"m","look":{"skin":5,"hair":6,"hairColor":0,"accessory":"none","bg":7},"clues":[{"t":"sees","obj":"stool"}]},
+    {"id":"A","name":"Alix","gender":"f","look":{"skin":1,"hair":10,"hairColor":5,"accessory":"cap","bg":5},"clues":[{"t":"sameRow","obj":"ladder"},{"t":"room","room":"e"}]},
+    {"id":"V","name":"Virgile","gender":"m","look":{"skin":3,"hair":1,"hairColor":6,"accessory":"beret","bg":4},"clues":[{"t":"on","obj":"bench"}]},
+    {"id":"M","name":"Marthe","gender":"f","look":{"skin":0,"hair":0,"hairColor":3,"accessory":"headphones","bg":0},"clues":[{"t":"on","obj":"horse"},{"t":"alone"}]},
+    {"id":"P","name":"Pénélope","gender":"f","look":{"skin":4,"hair":8,"hairColor":4,"accessory":"bandana","bg":2},"clues":[],"victim":true}
+  ],
+  "solution": {"V":[0,1],"A":[1,0],"O":[2,5],"M":[3,4],"P":[4,2]}
+}

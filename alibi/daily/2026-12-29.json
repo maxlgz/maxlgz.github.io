@@ -1,0 +1,33 @@
+{
+  "id": "jour-2026-12-29",
+  "date": "2026-12-29",
+  "title": "Le ferry",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "sea",
+  "intro": "Ariane, second du ferry Belle-Traverse, n'a pas pris son quart. Quatre passagers n'avaient pas trouvé le sommeil.",
+  "rooms": [
+    {"key":"a","name":"Timonerie","g":"f","floor":"parquet"},
+    {"key":"b","name":"Cafétéria","g":"f","floor":"checker"},
+    {"key":"c","name":"Sanitaires","g":"p","floor":"tile"},
+    {"key":"d","name":"Pont","g":"m","floor":"deck"}
+  ],
+  "roomMap": ["cccaa","cccaa","dccbb","dddbb","dddbb"],
+  "objects": [
+    {"type":"stool","r":0,"c":0},
+    {"type":"sink","r":0,"c":1},
+    {"type":"console","r":1,"c":4},
+    {"type":"buoy","r":3,"c":2},
+    {"type":"chair","r":3,"c":4},
+    {"type":"bench","r":4,"c":1,"w":2},
+    {"type":"counter","r":4,"c":4}
+  ],
+  "people": [
+    {"id":"L","name":"Laure","gender":"f","look":{"skin":1,"hair":6,"hairColor":2,"accessory":"headphones","bg":2},"clues":[{"t":"alone"}]},
+    {"id":"T","name":"Tancrède","gender":"m","look":{"skin":5,"hair":13,"hairColor":0,"accessory":"moustache","bg":6},"clues":[{"t":"room","room":"a"}]},
+    {"id":"A","name":"Ariane","gender":"f","look":{"skin":3,"hair":8,"hairColor":3,"accessory":"beret","bg":1},"clues":[],"victim":true},
+    {"id":"N","name":"Noé","gender":"m","look":{"skin":4,"hair":7,"hairColor":1,"accessory":"beard","bg":7},"clues":[{"t":"beside","obj":"buoy"},{"t":"sameRow","obj":"buoy"}]},
+    {"id":"C","name":"Chloé","gender":"f","look":{"skin":2,"hair":0,"hairColor":6,"accessory":"cap","bg":4},"clues":[{"t":"on","obj":"stool"}]}
+  ],
+  "solution": {"C":[0,0],"T":[1,3],"L":[2,4],"N":[3,1],"A":[4,2]}
+}

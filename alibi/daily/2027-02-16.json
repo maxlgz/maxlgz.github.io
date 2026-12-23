@@ -1,0 +1,33 @@
+{
+  "id": "jour-2027-02-16",
+  "date": "2027-02-16",
+  "title": "Le bowling",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "hall",
+  "intro": "Strike sur la piste sept, silence sur la piste huit : Ernesto ne relancera pas. Il reste quatre quilles debout, et une seule est coupable.",
+  "rooms": [
+    {"key":"a","name":"Parking","g":"m","floor":"gravel"},
+    {"key":"b","name":"Entrée","g":"f","floor":"marble"},
+    {"key":"c","name":"Snack","g":"m","floor":"checker"},
+    {"key":"d","name":"Vestiaire","g":"m","floor":"tile"}
+  ],
+  "roomMap": ["bddda","bbdaa","bbbaa","cccaa","cccaa"],
+  "objects": [
+    {"type":"plant","r":0,"c":0},
+    {"type":"bench","r":0,"c":2,"w":2},
+    {"type":"sofa","r":1,"c":1,"h":2},
+    {"type":"lamp","r":2,"c":3},
+    {"type":"fridge","r":3,"c":2},
+    {"type":"table","r":4,"c":2},
+    {"type":"bike","r":4,"c":4}
+  ],
+  "people": [
+    {"id":"S","name":"Samuel","gender":"m","look":{"skin":4,"hair":0,"hairColor":3,"accessory":"moustache","bg":2},"clues":[{"t":"on","obj":"sofa"}]},
+    {"id":"N","name":"Nour","gender":"f","look":{"skin":1,"hair":2,"hairColor":1,"accessory":"none","bg":1},"clues":[{"t":"sameCol","obj":"table"}]},
+    {"id":"E","name":"Ernesto","gender":"m","look":{"skin":5,"hair":6,"hairColor":6,"accessory":"beard","bg":4},"clues":[],"victim":true},
+    {"id":"C","name":"Côme","gender":"m","look":{"skin":3,"hair":1,"hairColor":5,"accessory":"scarf","bg":5},"clues":[{"t":"on","obj":"bike"},{"t":"alone"}]},
+    {"id":"I","name":"Iris","gender":"f","look":{"skin":0,"hair":8,"hairColor":4,"accessory":"bandana","bg":0},"clues":[{"t":"room","room":"c"}]}
+  ],
+  "solution": {"E":[0,3],"N":[1,2],"S":[2,1],"I":[3,0],"C":[4,4]}
+}

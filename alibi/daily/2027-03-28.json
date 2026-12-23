@@ -1,0 +1,38 @@
+{
+  "id": "jour-2027-03-28",
+  "date": "2027-03-28",
+  "title": "Le cinéma",
+  "difficulty": 2,
+  "size": 6,
+  "twist": {"weapon":true},
+  "ambience": "hall",
+  "intro": "La lumière s'est rallumée au mot « fin », et Gaël n'a pas applaudi. Cinq spectateurs et employés traînaient encore dans le noir.",
+  "rooms": [
+    {"key":"a","name":"Couloir","g":"m","floor":"wood"},
+    {"key":"b","name":"Hall","g":"m","floor":"marble"},
+    {"key":"c","name":"Petite salle","g":"f","floor":"tile"},
+    {"key":"d","name":"Grande salle","g":"f","floor":"carpet"},
+    {"key":"e","name":"Confiserie","g":"f","floor":"checker"}
+  ],
+  "roomMap": ["dcccbb","ddddbb","addeeb","aaeeeb","aaaeeb","aaaeeb"],
+  "objects": [
+    {"type":"seat","r":0,"c":1},
+    {"type":"tv","r":0,"c":3},
+    {"type":"bench","r":0,"c":5,"h":2},
+    {"type":"seat","r":1,"c":1},
+    {"type":"lamp","r":2,"c":0},
+    {"type":"stool","r":3,"c":3},
+    {"type":"plant","r":4,"c":5},
+    {"type":"vending","r":5,"c":4},
+    {"type":"counter","r":5,"c":5}
+  ],
+  "people": [
+    {"id":"W","name":"Wendy","gender":"f","look":{"skin":2,"hair":6,"hairColor":1,"accessory":"none","bg":3},"clues":[{"t":"alone"}]},
+    {"id":"P","name":"Prosper","gender":"m","look":{"skin":0,"hair":1,"hairColor":6,"accessory":"headphones","bg":5},"clues":[{"t":"sameCol","obj":"lamp"}]},
+    {"id":"C","name":"Christophe","gender":"m","look":{"skin":3,"hair":13,"hairColor":2,"accessory":"beard","bg":6},"clues":[{"t":"beside","obj":"stool"}]},
+    {"id":"G","name":"Gaël","gender":"m","look":{"skin":5,"hair":7,"hairColor":4,"accessory":"moustache","bg":0},"clues":[],"victim":true},
+    {"id":"J","name":"Juliette","gender":"f","look":{"skin":1,"hair":3,"hairColor":3,"accessory":"bow","bg":7},"clues":[{"t":"on","obj":"seat"}]},
+    {"id":"F","name":"Fatou","gender":"f","look":{"skin":4,"hair":5,"hairColor":0,"accessory":"cap","bg":4},"clues":[{"t":"on","obj":"bench"},{"t":"dir","dir":"N","of":{"who":"C"},"exact":3}]}
+  ],
+  "solution": {"J":[0,1],"F":[1,5],"W":[2,2],"G":[3,4],"C":[4,3],"P":[5,0]}
+}

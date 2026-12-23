@@ -1,0 +1,35 @@
+{
+  "id": "jour-2027-03-15",
+  "date": "2027-03-15",
+  "title": "Les puces",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "kitchen",
+  "intro": "Thaïs avait repéré une pièce rare, tout au fond des puces : elle n'aura pas le temps de la marchander. Parmi les quatre chineurs restants, un seul n'était pas venu pour les bonnes affaires.",
+  "rooms": [
+    {"key":"a","name":"Dépôt","g":"m","floor":"concrete"},
+    {"key":"b","name":"Allée","g":"f","floor":"cobble"},
+    {"key":"c","name":"Cour","g":"f","floor":"stone"},
+    {"key":"d","name":"Mercerie","g":"f","floor":"tile"}
+  ],
+  "roomMap": ["dddaa","ddcaa","cccaa","bbbbb","bbbbb"],
+  "objects": [
+    {"type":"lamp","r":0,"c":1},
+    {"type":"crate","r":0,"c":3},
+    {"type":"rug","r":1,"c":0,"w":2},
+    {"type":"chair","r":1,"c":3},
+    {"type":"fountain","r":2,"c":2},
+    {"type":"suitcase","r":2,"c":4},
+    {"type":"trolley","r":3,"c":4},
+    {"type":"bike","r":4,"c":2},
+    {"type":"lamp","r":4,"c":3}
+  ],
+  "people": [
+    {"id":"O","name":"Olivia","gender":"f","look":{"skin":1,"hair":8,"hairColor":3,"accessory":"none","bg":1},"clues":[{"t":"room","room":"a"}]},
+    {"id":"L","name":"Léon","gender":"m","look":{"skin":5,"hair":13,"hairColor":6,"accessory":"beard","bg":7},"clues":[{"t":"on","obj":"bike"}]},
+    {"id":"G","name":"Gustave","gender":"m","look":{"skin":0,"hair":6,"hairColor":2,"accessory":"headphones","bg":3},"clues":[{"t":"on","obj":"chair"}]},
+    {"id":"T","name":"Thaïs","gender":"f","look":{"skin":4,"hair":3,"hairColor":5,"accessory":"scarf","bg":4},"clues":[],"victim":true},
+    {"id":"F","name":"Félix","gender":"m","look":{"skin":3,"hair":4,"hairColor":7,"accessory":"beret","bg":5},"clues":[{"t":"beside","obj":"fountain","not":true}]}
+  ],
+  "solution": {"O":[0,4],"G":[1,3],"F":[2,0],"T":[3,1],"L":[4,2]}
+}

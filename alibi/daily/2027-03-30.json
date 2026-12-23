@@ -1,0 +1,34 @@
+{
+  "id": "jour-2027-03-30",
+  "date": "2027-03-30",
+  "title": "L'atelier de poterie",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "rooms",
+  "intro": "Pénélope, potière de talent, laisse une dernière œuvre inachevée. Quatre stagiaires et voisins avaient mis la main à la pâte.",
+  "rooms": [
+    {"key":"a","name":"Boutique","g":"f","floor":"parquet"},
+    {"key":"b","name":"Carrière","g":"f","floor":"dirt"},
+    {"key":"c","name":"Verger","g":"m","floor":"grass"},
+    {"key":"d","name":"Émaillage","g":"m","floor":"concrete"}
+  ],
+  "roomMap": ["cccbd","ccbbd","ccbdd","caadd","caadd"],
+  "objects": [
+    {"type":"swing","r":0,"c":2},
+    {"type":"chair","r":0,"c":4},
+    {"type":"tree","r":1,"c":0},
+    {"type":"cushion","r":1,"c":2},
+    {"type":"crate","r":1,"c":3},
+    {"type":"bush","r":2,"c":1},
+    {"type":"barrel","r":2,"c":4},
+    {"type":"rug","r":3,"c":1,"h":2}
+  ],
+  "people": [
+    {"id":"P","name":"Pénélope","gender":"f","look":{"skin":5,"hair":6,"hairColor":7,"accessory":"glasses","bg":2},"clues":[],"victim":true},
+    {"id":"K","name":"Konrad","gender":"m","look":{"skin":4,"hair":11,"hairColor":6,"accessory":"none","bg":7},"clues":[{"t":"on","obj":"rug"}]},
+    {"id":"D","name":"Delphine","gender":"f","look":{"skin":2,"hair":13,"hairColor":1,"accessory":"cap","bg":1},"clues":[{"t":"alone"},{"t":"beside","obj":"barrel"}]},
+    {"id":"A","name":"Abel","gender":"m","look":{"skin":1,"hair":5,"hairColor":3,"accessory":"scarf","bg":0},"clues":[{"t":"sameRow","obj":"crate"}]},
+    {"id":"J","name":"Justine","gender":"f","look":{"skin":0,"hair":4,"hairColor":4,"accessory":"bandana","bg":3},"clues":[{"t":"room","room":"c"}]}
+  ],
+  "solution": {"P":[0,3],"A":[1,2],"J":[2,0],"D":[3,4],"K":[4,1]}
+}

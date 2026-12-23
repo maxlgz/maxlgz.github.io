@@ -1,0 +1,42 @@
+{
+  "id": "jour-2027-01-23",
+  "date": "2027-01-23",
+  "title": "Le jardin japonais",
+  "difficulty": 3,
+  "size": 7,
+  "ambience": "birds",
+  "intro": "Sous les érables rouges, Stanislas ne ratissera plus jamais le gravier. Le calme des lieux est trompeur : l'un des six visiteurs cache un lourd secret.",
+  "rooms": [
+    {"key":"a","name":"Sentier","g":"m","floor":"cobble"},
+    {"key":"b","name":"Étang","g":"m","floor":"water"},
+    {"key":"c","name":"Pavillon","g":"m","floor":"tatami"},
+    {"key":"d","name":"Galerie","g":"f","floor":"wood"},
+    {"key":"e","name":"Remise","g":"f","floor":"dirt"}
+  ],
+  "roomMap": ["dddcccc","dddcccc","dddccee","aaaceee","aaaaeee","aaaabbb","aaabbbb"],
+  "objects": [
+    {"type":"bench","r":0,"c":0,"h":2},
+    {"type":"stool","r":0,"c":1},
+    {"type":"table","r":0,"c":4},
+    {"type":"cushion","r":0,"c":6},
+    {"type":"rug","r":1,"c":3},
+    {"type":"plant","r":2,"c":1},
+    {"type":"rug","r":2,"c":2},
+    {"type":"shelf","r":2,"c":6},
+    {"type":"stool","r":4,"c":5},
+    {"type":"tree","r":5,"c":0},
+    {"type":"fountain","r":5,"c":2},
+    {"type":"boat","r":5,"c":4,"h":2},
+    {"type":"rock","r":6,"c":3}
+  ],
+  "people": [
+    {"id":"S","name":"Stanislas","gender":"m","look":{"skin":5,"hair":7,"hairColor":0,"accessory":"beard","bg":1},"clues":[],"victim":true},
+    {"id":"F","name":"Fiona","gender":"f","look":{"skin":0,"hair":12,"hairColor":6,"accessory":"scarf","bg":3},"clues":[{"t":"on","obj":"cushion"}]},
+    {"id":"L","name":"Lucas","gender":"m","look":{"skin":3,"hair":11,"hairColor":7,"accessory":"beret","bg":2},"clues":[{"t":"dir","dir":"E","of":{"obj":"tree"},"exact":2},{"t":"with","who":"U"}]},
+    {"id":"O","name":"Odette","gender":"f","look":{"skin":1,"hair":4,"hairColor":3,"accessory":"none","bg":5},"clues":[{"t":"sameRow","obj":"fountain"}]},
+    {"id":"U","name":"Ulla","gender":"f","look":{"skin":2,"hair":13,"hairColor":5,"accessory":"bandana","bg":6},"clues":[{"t":"room","room":"d","not":true}]},
+    {"id":"G","name":"Grégoire","gender":"m","look":{"skin":0,"hair":1,"hairColor":4,"accessory":"bow","bg":7},"clues":[{"t":"on","obj":"boat"}]},
+    {"id":"A","name":"Apolline","gender":"f","look":{"skin":4,"hair":10,"hairColor":2,"accessory":"hat","bg":0},"clues":[{"t":"beside","obj":"stool"},{"t":"alone","not":true}]}
+  ],
+  "solution": {"F":[0,6],"A":[1,1],"S":[2,0],"L":[3,2],"U":[4,3],"O":[5,5],"G":[6,4]}
+}

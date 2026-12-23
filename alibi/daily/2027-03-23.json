@@ -1,0 +1,34 @@
+{
+  "id": "jour-2027-03-23",
+  "date": "2027-03-23",
+  "title": "La mairie",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "hall",
+  "intro": "Thérèse, élue de justesse, s'était fait quelques ennemis en une semaine. Quatre administrés faisaient encore la queue.",
+  "rooms": [
+    {"key":"a","name":"Secrétariat","g":"m","floor":"wood"},
+    {"key":"b","name":"Hall","g":"m","floor":"marble"},
+    {"key":"c","name":"Accueil","g":"m","floor":"tile"},
+    {"key":"d","name":"Archives","g":"p","floor":"concrete"},
+    {"key":"e","name":"Place","g":"f","floor":"cobble"}
+  ],
+  "roomMap": ["beeea","beeaa","bbdaa","cddaa","ccccc"],
+  "objects": [
+    {"type":"sofa","r":0,"c":0,"h":2},
+    {"type":"lamp","r":0,"c":1},
+    {"type":"fountain","r":1,"c":2},
+    {"type":"stool","r":2,"c":2},
+    {"type":"shelf","r":3,"c":2},
+    {"type":"desk","r":3,"c":4},
+    {"type":"vending","r":4,"c":3}
+  ],
+  "people": [
+    {"id":"J","name":"Julien","gender":"m","look":{"skin":3,"hair":1,"hairColor":4,"accessory":"cap","bg":7},"clues":[{"t":"on","obj":"sofa"}]},
+    {"id":"O","name":"Odette","gender":"f","look":{"skin":0,"hair":10,"hairColor":1,"accessory":"bow","bg":3},"clues":[{"t":"alone"}]},
+    {"id":"H","name":"Henriette","gender":"f","look":{"skin":2,"hair":2,"hairColor":3,"accessory":"headphones","bg":1},"clues":[{"t":"room","room":"e"}]},
+    {"id":"M","name":"Milo","gender":"m","look":{"skin":4,"hair":13,"hairColor":7,"accessory":"scarf","bg":6},"clues":[{"t":"sameCol","obj":"fountain"}]},
+    {"id":"T","name":"Thérèse","gender":"f","look":{"skin":1,"hair":8,"hairColor":2,"accessory":"beret","bg":2},"clues":[],"victim":true}
+  ],
+  "solution": {"H":[0,3],"J":[1,0],"M":[2,2],"T":[3,1],"O":[4,4]}
+}

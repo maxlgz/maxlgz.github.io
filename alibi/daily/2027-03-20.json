@@ -1,0 +1,44 @@
+{
+  "id": "jour-2027-03-20",
+  "date": "2027-03-20",
+  "title": "Le bowling",
+  "difficulty": 3,
+  "size": 7,
+  "ambience": "hall",
+  "intro": "Alphonse visait les trois cents points ; quelqu'un a mis fin à la partie avant. Six joueurs avaient encore aux pieds leurs chaussures de location.",
+  "rooms": [
+    {"key":"a","name":"Entrée","g":"f","floor":"marble"},
+    {"key":"b","name":"Piste","g":"f","floor":"parquet"},
+    {"key":"c","name":"Machinerie","g":"f","floor":"concrete"},
+    {"key":"d","name":"Parking","g":"m","floor":"gravel"},
+    {"key":"e","name":"Arcade","g":"f","floor":"metal"},
+    {"key":"f","name":"Vestiaire","g":"m","floor":"tile"},
+    {"key":"g","name":"Salle de jeu","g":"f","floor":"carpet"}
+  ],
+  "roomMap": ["gggggge","gfffgee","ffffbbe","ffffbbb","aaffbbb","caaaadd","cccaddd"],
+  "objects": [
+    {"type":"stool","r":0,"c":0},
+    {"type":"billiard","r":0,"c":2,"w":2},
+    {"type":"console","r":0,"c":6},
+    {"type":"tv","r":1,"c":5},
+    {"type":"seat","r":2,"c":5},
+    {"type":"locker","r":3,"c":0},
+    {"type":"console","r":3,"c":5},
+    {"type":"shelf","r":4,"c":2},
+    {"type":"plant","r":5,"c":3},
+    {"type":"desk","r":5,"c":4},
+    {"type":"bike","r":5,"c":6},
+    {"type":"stool","r":6,"c":1},
+    {"type":"crate","r":6,"c":2}
+  ],
+  "people": [
+    {"id":"U","name":"Urbain","gender":"m","look":{"skin":0,"hair":13,"hairColor":1,"accessory":"beret","bg":6},"clues":[{"t":"with","who":"H"}]},
+    {"id":"S","name":"Simone","gender":"f","look":{"skin":5,"hair":4,"hairColor":2,"accessory":"headphones","bg":3},"clues":[{"t":"dir","dir":"E","of":{"obj":"crate"},"exact":2}]},
+    {"id":"A","name":"Alphonse","gender":"m","look":{"skin":2,"hair":0,"hairColor":4,"accessory":"bow","bg":5},"clues":[],"victim":true},
+    {"id":"G","name":"Gustave","gender":"m","look":{"skin":1,"hair":6,"hairColor":7,"accessory":"none","bg":1},"clues":[{"t":"on","obj":"bike"},{"t":"dir","dir":"S","of":{"who":"U"},"exact":1}]},
+    {"id":"C","name":"Clarisse","gender":"f","look":{"skin":2,"hair":12,"hairColor":6,"accessory":"bandana","bg":7},"clues":[{"t":"alone"}]},
+    {"id":"H","name":"Hakim","gender":"m","look":{"skin":3,"hair":7,"hairColor":3,"accessory":"beard","bg":4},"clues":[{"t":"sameRow","obj":"seat"}]},
+    {"id":"B","name":"Blanche","gender":"f","look":{"skin":4,"hair":5,"hairColor":5,"accessory":"cap","bg":0},"clues":[{"t":"sameCol","obj":"locker"}]}
+  ],
+  "solution": {"A":[0,5],"B":[1,0],"H":[2,2],"S":[3,4],"U":[4,3],"G":[5,6],"C":[6,1]}
+}

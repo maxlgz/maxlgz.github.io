@@ -1,0 +1,42 @@
+{
+  "id": "jour-2027-01-16",
+  "date": "2027-01-16",
+  "title": "Les jardins partagés",
+  "difficulty": 3,
+  "size": 7,
+  "ambience": "birds",
+  "intro": "On a accusé les limaces, mais Léonard n'est pas une salade. Le mobile a sûrement germé chez l'un des six voisins de parcelle.",
+  "rooms": [
+    {"key":"a","name":"Tonnelle","g":"f","floor":"wood"},
+    {"key":"b","name":"Allée","g":"f","floor":"gravel"},
+    {"key":"c","name":"Appentis","g":"m","floor":"brick"},
+    {"key":"d","name":"Mare","g":"f","floor":"water"},
+    {"key":"e","name":"Pelouse","g":"f","floor":"grass"},
+    {"key":"f","name":"Potager","g":"m","floor":"dirt"},
+    {"key":"g","name":"Serre","g":"f","floor":"tile"}
+  ],
+  "roomMap": ["bbbddda","bbbddaa","cbbdaaa","cbggffa","cccgfga","cccggge","ccceeee"],
+  "objects": [
+    {"type":"bench","r":0,"c":1,"w":2},
+    {"type":"boat","r":0,"c":3},
+    {"type":"bike","r":1,"c":0},
+    {"type":"buoy","r":1,"c":4},
+    {"type":"chair","r":1,"c":5},
+    {"type":"stool","r":4,"c":2},
+    {"type":"hay","r":5,"c":2},
+    {"type":"sink","r":5,"c":4},
+    {"type":"barrel","r":6,"c":2},
+    {"type":"tree","r":6,"c":3},
+    {"type":"deckchair","r":6,"c":5}
+  ],
+  "people": [
+    {"id":"G","name":"Gina","gender":"f","look":{"skin":5,"hair":13,"hairColor":1,"accessory":"hat","bg":6},"clues":[{"t":"room","room":"g"}]},
+    {"id":"A","name":"Amélie","gender":"f","look":{"skin":4,"hair":9,"hairColor":2,"accessory":"glasses","bg":2},"clues":[{"t":"dir","dir":"W","of":{"obj":"boat"},"exact":2}]},
+    {"id":"M","name":"Maëlys","gender":"f","look":{"skin":0,"hair":4,"hairColor":7,"accessory":"cap","bg":1},"clues":[{"t":"dir","dir":"E","of":{"obj":"deckchair"}}]},
+    {"id":"W","name":"Wassim","gender":"m","look":{"skin":1,"hair":1,"hairColor":6,"accessory":"beard","bg":7},"clues":[{"t":"on","obj":"chair"}]},
+    {"id":"L","name":"Léonard","gender":"m","look":{"skin":4,"hair":5,"hairColor":0,"accessory":"moustache","bg":4},"clues":[],"victim":true},
+    {"id":"T","name":"Timothée","gender":"m","look":{"skin":2,"hair":0,"hairColor":4,"accessory":"beret","bg":0},"clues":[{"t":"dir","dir":"S","of":{"obj":"chair"},"exact":1},{"t":"alone"}]},
+    {"id":"E","name":"Emma","gender":"f","look":{"skin":3,"hair":12,"hairColor":3,"accessory":"scarf","bg":3},"clues":[{"t":"room","room":"c"}]}
+  ],
+  "solution": {"A":[0,1],"W":[1,5],"T":[2,3],"G":[3,2],"E":[4,0],"M":[5,6],"L":[6,4]}
+}

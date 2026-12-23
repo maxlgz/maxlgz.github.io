@@ -1,0 +1,39 @@
+{
+  "id": "jour-2027-01-08",
+  "date": "2027-01-08",
+  "title": "La fromagerie",
+  "difficulty": 2,
+  "rows": 5,
+  "cols": 8,
+  "ambience": "kitchen",
+  "intro": "La médaille d'or du concours agricole attendra Gilbert longtemps. Quatre visiteurs terminaient la dégustation.",
+  "rooms": [
+    {"key":"a","name":"Cave","g":"f","floor":"stone"},
+    {"key":"b","name":"Quai froid","g":"m","floor":"concrete"},
+    {"key":"c","name":"Alpage","g":"m","floor":"grass"},
+    {"key":"d","name":"Étable","g":"f","floor":"dirt"},
+    {"key":"e","name":"Boutique","g":"f","floor":"checker"},
+    {"key":"f","name":"Séchoir","g":"m","floor":"wood"}
+  ],
+  "roomMap": ["bbbeeeee","bbbaaecc","bbaaaccc","bddffccc","dddfffcc"],
+  "objects": [
+    {"type":"crate","r":0,"c":1},
+    {"type":"trolley","r":0,"c":2},
+    {"type":"barrel","r":1,"c":3},
+    {"type":"counter","r":1,"c":5},
+    {"type":"seat","r":2,"c":1},
+    {"type":"shelf","r":2,"c":2},
+    {"type":"stool","r":2,"c":3},
+    {"type":"bench","r":2,"c":7,"h":2},
+    {"type":"hay","r":4,"c":1},
+    {"type":"cushion","r":4,"c":4}
+  ],
+  "people": [
+    {"id":"A","name":"Amélie","gender":"f","look":{"skin":3,"hair":9,"hairColor":1,"accessory":"bow","bg":7},"clues":[{"t":"on","obj":"seat"}]},
+    {"id":"S","name":"Simon","gender":"m","look":{"skin":4,"hair":1,"hairColor":3,"accessory":"moustache","bg":0},"clues":[{"t":"room","room":"e"}]},
+    {"id":"I","name":"Ida","gender":"f","look":{"skin":2,"hair":4,"hairColor":7,"accessory":"cap","bg":2},"clues":[{"t":"beside","obj":"bench"},{"t":"alone","not":true}]},
+    {"id":"G","name":"Gilbert","gender":"m","look":{"skin":5,"hair":5,"hairColor":0,"accessory":"beard","bg":5},"clues":[],"victim":true},
+    {"id":"D","name":"Delphine","gender":"f","look":{"skin":1,"hair":6,"hairColor":2,"accessory":"none","bg":1},"clues":[{"t":"dir","dir":"W","of":{"who":"S"},"exact":2},{"t":"on","obj":"cushion"}]}
+  ],
+  "solution": {"S":[0,6],"I":[1,7],"A":[2,1],"G":[3,5],"D":[4,4]}
+}

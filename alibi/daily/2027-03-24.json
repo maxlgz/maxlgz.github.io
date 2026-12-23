@@ -1,0 +1,37 @@
+{
+  "id": "jour-2027-03-24",
+  "date": "2027-03-24",
+  "title": "La cabane de pêche",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "sea",
+  "intro": "Wendy promettait à tout le monde un poisson grand comme ça : personne n'en verra la couleur. Cinq amis étaient réunis autour de la cabane pour la soupe du soir.",
+  "rooms": [
+    {"key":"a","name":"Ponton","g":"m","floor":"deck"},
+    {"key":"b","name":"Sentier","g":"m","floor":"grass"},
+    {"key":"c","name":"Rivage","g":"m","floor":"sand"},
+    {"key":"d","name":"Crique","g":"f","floor":"water"},
+    {"key":"e","name":"Cabane","g":"f","floor":"wood"}
+  ],
+  "roomMap": ["baaadd","bbaadd","bbacce","baacce","baccce","baccee"],
+  "objects": [
+    {"type":"buoy","r":0,"c":3},
+    {"type":"boat","r":0,"c":4,"h":2},
+    {"type":"bike","r":2,"c":0},
+    {"type":"bench","r":2,"c":2,"h":2},
+    {"type":"stove","r":2,"c":5},
+    {"type":"towel","r":3,"c":4},
+    {"type":"tree","r":5,"c":0},
+    {"type":"anchor","r":5,"c":2},
+    {"type":"rock","r":5,"c":3}
+  ],
+  "people": [
+    {"id":"O","name":"Osman","gender":"m","look":{"skin":3,"hair":7,"hairColor":1,"accessory":"moustache","bg":1},"clues":[{"t":"room","room":"e"}]},
+    {"id":"S","name":"Salim","gender":"m","look":{"skin":1,"hair":11,"hairColor":4,"accessory":"beard","bg":0},"clues":[{"t":"on","obj":"bike"},{"t":"alone","not":true}]},
+    {"id":"W","name":"Wendy","gender":"f","look":{"skin":5,"hair":6,"hairColor":7,"accessory":"earrings","bg":2},"clues":[],"victim":true},
+    {"id":"H","name":"Henriette","gender":"f","look":{"skin":0,"hair":5,"hairColor":2,"accessory":"none","bg":6},"clues":[{"t":"dir","dir":"N","of":{"obj":"anchor"},"exact":1}]},
+    {"id":"E","name":"Élodie","gender":"f","look":{"skin":4,"hair":0,"hairColor":5,"accessory":"bow","bg":5},"clues":[{"t":"alone"}]},
+    {"id":"F","name":"Firmin","gender":"m","look":{"skin":2,"hair":4,"hairColor":0,"accessory":"hat","bg":4},"clues":[{"t":"beside","obj":"boat"}]}
+  ],
+  "solution": {"F":[0,5],"W":[1,1],"S":[2,0],"E":[3,2],"H":[4,3],"O":[5,4]}
+}
