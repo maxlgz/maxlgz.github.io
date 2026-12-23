@@ -1,0 +1,39 @@
+{
+  "id": "jour-2027-01-28",
+  "date": "2027-01-28",
+  "title": "La laverie",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "rooms",
+  "intro": "La laverie ferme à vingt-deux heures ; Wendy n'a pas baissé le rideau. L'affaire est loin d'être propre, et cinq personnes ont quelque chose à cacher.",
+  "rooms": [
+    {"key":"a","name":"Buanderie","g":"f","floor":"tile"},
+    {"key":"b","name":"Ruelle","g":"f","floor":"cobble"},
+    {"key":"c","name":"Accueil","g":"m","floor":"marble"},
+    {"key":"d","name":"Salon","g":"m","floor":"checker"},
+    {"key":"e","name":"Réserve","g":"f","floor":"wood"}
+  ],
+  "roomMap": ["aaaaaa","aaaaaa","bbddee","bbbdde","bdddee","bddccc"],
+  "objects": [
+    {"type":"trolley","r":0,"c":0},
+    {"type":"vending","r":1,"c":3},
+    {"type":"stool","r":1,"c":4},
+    {"type":"lamp","r":2,"c":0},
+    {"type":"table","r":2,"c":2},
+    {"type":"sofa","r":2,"c":3,"h":2},
+    {"type":"bench","r":3,"c":1,"w":2},
+    {"type":"ladder","r":3,"c":5},
+    {"type":"tv","r":4,"c":1},
+    {"type":"armchair","r":5,"c":3},
+    {"type":"plant","r":5,"c":5}
+  ],
+  "people": [
+    {"id":"E","name":"Enzo","gender":"m","look":{"skin":2,"hair":7,"hairColor":3,"accessory":"cap","bg":1},"clues":[{"t":"beside","obj":"trolley"}]},
+    {"id":"M","name":"Mathéo","gender":"m","look":{"skin":5,"hair":0,"hairColor":0,"accessory":"beard","bg":7},"clues":[{"t":"sameRow","obj":"tv"},{"t":"room","room":"d"}]},
+    {"id":"W","name":"Wendy","gender":"f","look":{"skin":1,"hair":4,"hairColor":1,"accessory":"beret","bg":5},"clues":[],"victim":true},
+    {"id":"J","name":"Joseph","gender":"m","look":{"skin":4,"hair":5,"hairColor":4,"accessory":"scarf","bg":4},"clues":[{"t":"alone"},{"t":"on","obj":"bench","not":true}]},
+    {"id":"O","name":"Olivia","gender":"f","look":{"skin":3,"hair":8,"hairColor":5,"accessory":"bow","bg":2},"clues":[{"t":"on","obj":"armchair"}]},
+    {"id":"L","name":"Lina","gender":"f","look":{"skin":0,"hair":12,"hairColor":6,"accessory":"bandana","bg":0},"clues":[{"t":"room","room":"e"},{"t":"sameCol","obj":"ladder"}]}
+  ],
+  "solution": {"E":[0,1],"W":[1,4],"L":[2,5],"J":[3,0],"M":[4,2],"O":[5,3]}
+}

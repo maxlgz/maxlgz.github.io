@@ -1,0 +1,38 @@
+{
+  "id": "jour-2027-01-31",
+  "date": "2027-01-31",
+  "title": "Le vieux moulin",
+  "difficulty": 2,
+  "size": 6,
+  "twist": {"weapon":true},
+  "ambience": "river",
+  "intro": "Adrien racontait que le moulin était hanté ; on ne le contredira plus. Il faudra séparer le bon grain de l'ivraie parmi cinq suspects.",
+  "rooms": [
+    {"key":"a","name":"Fournil","g":"m","floor":"brick"},
+    {"key":"b","name":"Meunerie","g":"f","floor":"stone"},
+    {"key":"c","name":"Rive","g":"f","floor":"sand"},
+    {"key":"d","name":"Chambre","g":"f","floor":"parquet"},
+    {"key":"e","name":"Verger","g":"m","floor":"grass"}
+  ],
+  "roomMap": ["ddddde","ddddee","aaeeee","aabccc","abbbcc","abbccc"],
+  "objects": [
+    {"type":"bed","r":0,"c":1,"h":2},
+    {"type":"wardrobe","r":1,"c":2},
+    {"type":"swing","r":1,"c":5},
+    {"type":"well","r":2,"c":4},
+    {"type":"stool","r":4,"c":0},
+    {"type":"ladder","r":4,"c":3},
+    {"type":"rock","r":4,"c":4},
+    {"type":"stove","r":5,"c":0},
+    {"type":"barrel","r":5,"c":2}
+  ],
+  "people": [
+    {"id":"E","name":"Élodie","gender":"f","look":{"skin":5,"hair":4,"hairColor":3,"accessory":"hat","bg":5},"clues":[{"t":"beside","obj":"rock"}]},
+    {"id":"Z","name":"Zoé","gender":"f","look":{"skin":4,"hair":0,"hairColor":7,"accessory":"earrings","bg":3},"clues":[{"t":"sameRow","obj":"well"}]},
+    {"id":"I","name":"Isaure","gender":"f","look":{"skin":1,"hair":6,"hairColor":1,"accessory":"bow","bg":7},"clues":[{"t":"on","obj":"stool"}]},
+    {"id":"V","name":"Victor","gender":"m","look":{"skin":0,"hair":7,"hairColor":5,"accessory":"cap","bg":2},"clues":[{"t":"alone"}]},
+    {"id":"A","name":"Adrien","gender":"m","look":{"skin":2,"hair":1,"hairColor":2,"accessory":"none","bg":4},"clues":[],"victim":true},
+    {"id":"O","name":"Otto","gender":"m","look":{"skin":3,"hair":8,"hairColor":6,"accessory":"moustache","bg":0},"clues":[{"t":"alone"},{"t":"dir","dir":"S","of":{"who":"V"},"exact":3}]}
+  ],
+  "solution": {"V":[0,1],"A":[1,5],"Z":[2,3],"O":[3,2],"I":[4,0],"E":[5,4]}
+}

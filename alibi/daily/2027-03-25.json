@@ -1,0 +1,38 @@
+{
+  "id": "jour-2027-03-25",
+  "date": "2027-03-25",
+  "title": "Le casino",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "hall",
+  "intro": "Mathilde, croupière aux doigts de fée, a distribué sa dernière carte. Cinq joueurs étaient encore à leur table à trois heures du matin.",
+  "rooms": [
+    {"key":"a","name":"Salon privé","g":"m","floor":"parquet"},
+    {"key":"b","name":"Grand salon","g":"m","floor":"carpet"},
+    {"key":"c","name":"Jardin","g":"m","floor":"grass"},
+    {"key":"d","name":"Coffre-fort","g":"m","floor":"concrete"}
+  ],
+  "roomMap": ["aaaddd","aaaddd","aabbbd","cccccd","cccddd","cccddd"],
+  "objects": [
+    {"type":"armchair","r":0,"c":1},
+    {"type":"billiard","r":0,"c":2,"h":2},
+    {"type":"chest","r":1,"c":3},
+    {"type":"fireplace","r":2,"c":1},
+    {"type":"chair","r":2,"c":3},
+    {"type":"table","r":2,"c":4},
+    {"type":"palm","r":3,"c":0},
+    {"type":"bench","r":3,"c":3,"w":2},
+    {"type":"fountain","r":4,"c":2},
+    {"type":"locker","r":4,"c":3},
+    {"type":"chair","r":5,"c":3}
+  ],
+  "people": [
+    {"id":"S","name":"Simone","gender":"f","look":{"skin":3,"hair":12,"hairColor":6,"accessory":"glasses","bg":0},"clues":[{"t":"on","obj":"armchair"}]},
+    {"id":"A","name":"Adèle","gender":"f","look":{"skin":5,"hair":8,"hairColor":2,"accessory":"headphones","bg":6},"clues":[{"t":"sameRow","obj":"fountain"}]},
+    {"id":"H","name":"Hakim","gender":"m","look":{"skin":0,"hair":13,"hairColor":1,"accessory":"bow","bg":4},"clues":[{"t":"beside","obj":"table"}]},
+    {"id":"F","name":"Félix","gender":"m","look":{"skin":2,"hair":7,"hairColor":7,"accessory":"bandana","bg":2},"clues":[{"t":"room","room":"c"}]},
+    {"id":"M","name":"Mathilde","gender":"f","look":{"skin":1,"hair":5,"hairColor":0,"accessory":"hat","bg":1},"clues":[],"victim":true},
+    {"id":"E","name":"Enzo","gender":"m","look":{"skin":4,"hair":1,"hairColor":4,"accessory":"none","bg":3},"clues":[{"t":"with","who":"A","not":true},{"t":"beside","obj":"chair"}]}
+  ],
+  "solution": {"S":[0,1],"M":[1,5],"H":[2,3],"F":[3,2],"A":[4,0],"E":[5,4]}
+}

@@ -1,0 +1,39 @@
+{
+  "id": "jour-2027-01-06",
+  "date": "2027-01-06",
+  "title": "Les thermes",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "pool",
+  "intro": "Peignoir impeccable, sandales alignées : Gaël ne les remettra pas. Cinq curistes marinaient encore à la fermeture.",
+  "rooms": [
+    {"key":"a","name":"Hammam","g":"m","floor":"wood"},
+    {"key":"b","name":"Vestiaire","g":"m","floor":"tile"},
+    {"key":"c","name":"Salon","g":"m","floor":"parquet"},
+    {"key":"d","name":"Bain chaud","g":"m","floor":"water"},
+    {"key":"e","name":"Bain froid","g":"m","floor":"ice"},
+    {"key":"f","name":"Atrium","g":"m","floor":"marble"}
+  ],
+  "roomMap": ["bbeeee","bbeedd","abbedd","aabccc","aabccc","ffffcc"],
+  "objects": [
+    {"type":"stool","r":0,"c":0},
+    {"type":"fountain","r":0,"c":2},
+    {"type":"locker","r":1,"c":0},
+    {"type":"bathtub","r":1,"c":4,"w":2},
+    {"type":"rock","r":2,"c":3},
+    {"type":"towel","r":3,"c":0,"w":2},
+    {"type":"rug","r":3,"c":4},
+    {"type":"stove","r":4,"c":0},
+    {"type":"bench","r":5,"c":1,"w":2},
+    {"type":"shelf","r":5,"c":4}
+  ],
+  "people": [
+    {"id":"P","name":"Pauline","gender":"f","look":{"skin":5,"hair":6,"hairColor":6,"accessory":"headphones","bg":3},"clues":[{"t":"sameRow","obj":"towel"}]},
+    {"id":"G","name":"Gaël","gender":"m","look":{"skin":1,"hair":11,"hairColor":1,"accessory":"moustache","bg":1},"clues":[],"victim":true},
+    {"id":"T","name":"Théo","gender":"m","look":{"skin":0,"hair":4,"hairColor":4,"accessory":"glasses","bg":0},"clues":[{"t":"beside","obj":"bathtub"}]},
+    {"id":"F","name":"Félix","gender":"m","look":{"skin":4,"hair":7,"hairColor":5,"accessory":"bandana","bg":6},"clues":[{"t":"beside","obj":"stove"}]},
+    {"id":"V","name":"Valentine","gender":"f","look":{"skin":2,"hair":0,"hairColor":2,"accessory":"bow","bg":7},"clues":[{"t":"room","room":"c","not":true}]},
+    {"id":"D","name":"Dorothée","gender":"f","look":{"skin":3,"hair":10,"hairColor":7,"accessory":"scarf","bg":2},"clues":[{"t":"on","obj":"bathtub"},{"t":"dir","dir":"E","of":{"who":"V"},"exact":1}]}
+  ],
+  "solution": {"G":[0,0],"D":[1,4],"T":[2,5],"P":[3,2],"F":[4,1],"V":[5,3]}
+}

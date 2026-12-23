@@ -1,0 +1,36 @@
+{
+  "id": "jour-2026-12-28",
+  "date": "2026-12-28",
+  "title": "L'imprimerie",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "hall",
+  "intro": "Les rotatives se sont arrêtées d'un coup, et Coralie avec elles. Quatre personnes avaient de l'encre sur les doigts.",
+  "rooms": [
+    {"key":"a","name":"Typographie","g":"f","floor":"wood"},
+    {"key":"b","name":"Cour","g":"f","floor":"cobble"},
+    {"key":"c","name":"Labo","g":"m","floor":"metal"},
+    {"key":"d","name":"Quai","g":"m","floor":"brick"},
+    {"key":"e","name":"Atelier","g":"m","floor":"concrete"}
+  ],
+  "roomMap": ["deeee","ddeee","dccbb","aacbb","aacbb"],
+  "objects": [
+    {"type":"console","r":0,"c":2,"w":2},
+    {"type":"stool","r":0,"c":4},
+    {"type":"barrel","r":1,"c":3},
+    {"type":"trolley","r":2,"c":0},
+    {"type":"barrel","r":2,"c":1},
+    {"type":"desk","r":3,"c":0},
+    {"type":"shelf","r":3,"c":1},
+    {"type":"bike","r":3,"c":3},
+    {"type":"bench","r":3,"c":4,"h":2}
+  ],
+  "people": [
+    {"id":"C","name":"Coralie","gender":"f","look":{"skin":3,"hair":8,"hairColor":2,"accessory":"hat","bg":1},"clues":[],"victim":true},
+    {"id":"E","name":"Eugène","gender":"m","look":{"skin":2,"hair":0,"hairColor":3,"accessory":"cap","bg":2},"clues":[{"t":"room","room":"b"}]},
+    {"id":"A","name":"Apolline","gender":"f","look":{"skin":4,"hair":9,"hairColor":5,"accessory":"beret","bg":4},"clues":[{"t":"alone"},{"t":"beside","obj":"barrel"}]},
+    {"id":"D","name":"Dimitri","gender":"m","look":{"skin":5,"hair":13,"hairColor":4,"accessory":"moustache","bg":7},"clues":[{"t":"on","obj":"bike"}]},
+    {"id":"K","name":"Kévin","gender":"m","look":{"skin":1,"hair":5,"hairColor":7,"accessory":"headphones","bg":6},"clues":[{"t":"sameCol","obj":"trolley"}]}
+  ],
+  "solution": {"K":[0,0],"C":[1,1],"A":[2,2],"D":[3,3],"E":[4,4]}
+}

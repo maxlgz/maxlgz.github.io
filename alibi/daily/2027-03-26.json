@@ -1,0 +1,39 @@
+{
+  "id": "jour-2027-03-26",
+  "date": "2027-03-26",
+  "title": "Les jardins partagés",
+  "difficulty": 2,
+  "rows": 5,
+  "cols": 8,
+  "ambience": "birds",
+  "intro": "Anaïs surveillait sa courge géante jour et nuit ; quelqu'un surveillait Anaïs. Quatre jardiniers avaient encore les bottes aux pieds.",
+  "rooms": [
+    {"key":"a","name":"Serre","g":"f","floor":"tile"},
+    {"key":"b","name":"Pelouse","g":"f","floor":"grass"},
+    {"key":"c","name":"Potager","g":"m","floor":"dirt"},
+    {"key":"d","name":"Allée","g":"f","floor":"gravel"},
+    {"key":"e","name":"Appentis","g":"m","floor":"brick"}
+  ],
+  "roomMap": ["eeeaaadd","eeaaaadd","ebbbaacc","bbbaaccc","bbbacccc"],
+  "objects": [
+    {"type":"stool","r":0,"c":3},
+    {"type":"bench","r":0,"c":6,"w":2},
+    {"type":"stool","r":1,"c":0},
+    {"type":"palm","r":1,"c":2},
+    {"type":"plant","r":1,"c":3},
+    {"type":"swing","r":2,"c":1},
+    {"type":"deckchair","r":3,"c":1},
+    {"type":"bush","r":3,"c":2},
+    {"type":"sink","r":3,"c":4},
+    {"type":"barrel","r":3,"c":7},
+    {"type":"plant","r":4,"c":7}
+  ],
+  "people": [
+    {"id":"H","name":"Hélène","gender":"f","look":{"skin":3,"hair":8,"hairColor":0,"accessory":"earrings","bg":1},"clues":[{"t":"on","obj":"stool"}]},
+    {"id":"T","name":"Timothée","gender":"m","look":{"skin":0,"hair":13,"hairColor":3,"accessory":"beard","bg":6},"clues":[{"t":"beside","obj":"plant"}]},
+    {"id":"M","name":"Milo","gender":"m","look":{"skin":2,"hair":6,"hairColor":6,"accessory":"bandana","bg":5},"clues":[{"t":"dir","dir":"W","of":{"who":"E"},"exact":2}]},
+    {"id":"A","name":"Anaïs","gender":"f","look":{"skin":5,"hair":0,"hairColor":7,"accessory":"cap","bg":0},"clues":[],"victim":true},
+    {"id":"E","name":"Eulalie","gender":"f","look":{"skin":4,"hair":4,"hairColor":2,"accessory":"bow","bg":3},"clues":[{"t":"alone"},{"t":"sees","obj":"bush"}]}
+  ],
+  "solution": {"H":[0,3],"M":[1,0],"E":[2,2],"A":[3,5],"T":[4,6]}
+}

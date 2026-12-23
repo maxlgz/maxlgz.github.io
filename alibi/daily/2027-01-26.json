@@ -1,0 +1,36 @@
+{
+  "id": "jour-2027-01-26",
+  "date": "2027-01-26",
+  "title": "La salle d'escalade",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "hall",
+  "intro": "Firmin, moniteur au caractère bien accroché, a fini par lâcher. Un seul des quatre grimpeurs assurait la victime d'un peu trop près.",
+  "rooms": [
+    {"key":"a","name":"Nef","g":"f","floor":"concrete"},
+    {"key":"b","name":"Studio","g":"m","floor":"parquet"},
+    {"key":"c","name":"Réserve","g":"f","floor":"brick"},
+    {"key":"d","name":"Arène","g":"f","floor":"tatami"},
+    {"key":"e","name":"Buvette","g":"f","floor":"checker"}
+  ],
+  "roomMap": ["accee","abcee","abbbb","ddbbb","ddddb"],
+  "objects": [
+    {"type":"crate","r":0,"c":1},
+    {"type":"stool","r":0,"c":3},
+    {"type":"vending","r":0,"c":4},
+    {"type":"rug","r":1,"c":0,"h":2},
+    {"type":"locker","r":1,"c":2},
+    {"type":"cushion","r":3,"c":0},
+    {"type":"rock","r":3,"c":1},
+    {"type":"swing","r":3,"c":2},
+    {"type":"plant","r":3,"c":3}
+  ],
+  "people": [
+    {"id":"K","name":"Kenji","gender":"m","look":{"skin":0,"hair":11,"hairColor":7,"accessory":"cap","bg":7},"clues":[{"t":"beside","obj":"swing"}]},
+    {"id":"C","name":"Chloé","gender":"f","look":{"skin":2,"hair":6,"hairColor":0,"accessory":"bandana","bg":0},"clues":[{"t":"beside","obj":"vending"}]},
+    {"id":"J","name":"Jade","gender":"f","look":{"skin":3,"hair":5,"hairColor":6,"accessory":"glasses","bg":1},"clues":[{"t":"on","obj":"rug"}]},
+    {"id":"F","name":"Firmin","gender":"m","look":{"skin":4,"hair":1,"hairColor":3,"accessory":"beret","bg":3},"clues":[],"victim":true},
+    {"id":"R","name":"Roxane","gender":"f","look":{"skin":1,"hair":8,"hairColor":1,"accessory":"none","bg":5},"clues":[{"t":"alone"}]}
+  ],
+  "solution": {"C":[0,3],"J":[1,0],"K":[2,2],"F":[3,4],"R":[4,1]}
+}

@@ -1,0 +1,39 @@
+{
+  "id": "jour-2027-01-10",
+  "date": "2027-01-10",
+  "title": "Le bivouac",
+  "difficulty": 2,
+  "size": 6,
+  "twist": {"weapon":true},
+  "ambience": "fire",
+  "intro": "Les braises rougeoient encore, mais Carmen ne remettra plus de bois. Cinq randonneurs partageaient le campement.",
+  "rooms": [
+    {"key":"a","name":"Cabanon","g":"m","floor":"wood"},
+    {"key":"b","name":"Sous-bois","g":"m","floor":"dirt"},
+    {"key":"c","name":"Berge","g":"f","floor":"sand"},
+    {"key":"d","name":"Éboulis","g":"p","floor":"gravel"}
+  ],
+  "roomMap": ["ccaaaa","ccaaaa","ccabbb","ccbbbb","ddbbbb","ddbbbb"],
+  "objects": [
+    {"type":"stool","r":0,"c":3},
+    {"type":"stove","r":0,"c":4},
+    {"type":"rock","r":1,"c":0},
+    {"type":"bunk","r":1,"c":2,"h":2},
+    {"type":"towel","r":2,"c":0,"h":2},
+    {"type":"crate","r":2,"c":1},
+    {"type":"tree","r":3,"c":5},
+    {"type":"rock","r":4,"c":1},
+    {"type":"bush","r":4,"c":3},
+    {"type":"bush","r":5,"c":0},
+    {"type":"hammock","r":5,"c":5}
+  ],
+  "people": [
+    {"id":"M","name":"Marthe","gender":"f","look":{"skin":5,"hair":8,"hairColor":1,"accessory":"glasses","bg":4},"clues":[{"t":"with","who":"A"}]},
+    {"id":"A","name":"Aurélien","gender":"m","look":{"skin":3,"hair":7,"hairColor":0,"accessory":"cap","bg":3},"clues":[{"t":"sameRow","obj":"rock"},{"t":"dir","dir":"S","of":{"who":"R"},"exact":2}]},
+    {"id":"D","name":"Diego","gender":"m","look":{"skin":0,"hair":4,"hairColor":6,"accessory":"bandana","bg":0},"clues":[{"t":"on","obj":"bunk"}]},
+    {"id":"C","name":"Carmen","gender":"f","look":{"skin":2,"hair":0,"hairColor":5,"accessory":"earrings","bg":1},"clues":[],"victim":true},
+    {"id":"R","name":"Ramona","gender":"f","look":{"skin":4,"hair":13,"hairColor":2,"accessory":"scarf","bg":5},"clues":[{"t":"room","room":"b"}]},
+    {"id":"Z","name":"Zinedine","gender":"m","look":{"skin":1,"hair":5,"hairColor":7,"accessory":"hat","bg":2},"clues":[{"t":"room","room":"a"},{"t":"sameCol","obj":"bush"}]}
+  ],
+  "solution": {"Z":[0,3],"D":[1,2],"R":[2,5],"C":[3,4],"A":[4,0],"M":[5,1]}
+}

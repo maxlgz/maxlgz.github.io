@@ -1,0 +1,43 @@
+{
+  "id": "jour-2027-02-06",
+  "date": "2027-02-06",
+  "title": "Le chantier naval",
+  "difficulty": 3,
+  "size": 7,
+  "ambience": "sea",
+  "intro": "Le bateau a pris l'eau, l'enquête aussi : Alice a été retrouvée à marée basse. Un des six suspects vous mène en bateau, mais aucun de leurs récits n'est faux : lisez bien.",
+  "rooms": [
+    {"key":"a","name":"Traçage","g":"m","floor":"tile"},
+    {"key":"b","name":"Cale sèche","g":"f","floor":"concrete"},
+    {"key":"c","name":"Jetée","g":"f","floor":"deck"},
+    {"key":"d","name":"Corderie","g":"f","floor":"wood"},
+    {"key":"e","name":"Bassin","g":"m","floor":"water"},
+    {"key":"f","name":"Forge","g":"f","floor":"brick"},
+    {"key":"g","name":"Voilerie","g":"f","floor":"parquet"}
+  ],
+  "roomMap": ["ddddfff","bbbbbff","bbbbbcc","ggbbccc","ggggeec","ggggeea","gggeeaa"],
+  "objects": [
+    {"type":"bench","r":0,"c":0,"w":2},
+    {"type":"fireplace","r":0,"c":4},
+    {"type":"boat","r":1,"c":2},
+    {"type":"rug","r":3,"c":1,"h":2},
+    {"type":"ladder","r":3,"c":3},
+    {"type":"cannon","r":3,"c":4},
+    {"type":"lamp","r":3,"c":5},
+    {"type":"buoy","r":4,"c":5},
+    {"type":"chest","r":5,"c":0},
+    {"type":"boat","r":5,"c":4},
+    {"type":"table","r":6,"c":1},
+    {"type":"desk","r":6,"c":5}
+  ],
+  "people": [
+    {"id":"L","name":"Lorenzo","gender":"m","look":{"skin":4,"hair":7,"hairColor":1,"accessory":"hat","bg":3},"clues":[{"t":"with","who":"T"}]},
+    {"id":"A","name":"Alice","gender":"f","look":{"skin":2,"hair":10,"hairColor":6,"accessory":"bow","bg":5},"clues":[],"victim":true},
+    {"id":"J","name":"Justine","gender":"f","look":{"skin":0,"hair":2,"hairColor":3,"accessory":"scarf","bg":4},"clues":[{"t":"dir","dir":"S","of":{"obj":"boat"},"exact":1}]},
+    {"id":"S","name":"Salomé","gender":"f","look":{"skin":5,"hair":4,"hairColor":2,"accessory":"earrings","bg":0},"clues":[{"t":"sameCol","obj":"cannon"}]},
+    {"id":"B","name":"Benoît","gender":"m","look":{"skin":0,"hair":13,"hairColor":7,"accessory":"cap","bg":7},"clues":[{"t":"on","obj":"bench"},{"t":"dir","dir":"W","of":{"who":"J"},"exact":1}]},
+    {"id":"T","name":"Thérèse","gender":"f","look":{"skin":3,"hair":9,"hairColor":5,"accessory":"bandana","bg":6},"clues":[{"t":"sameRow","obj":"cannon"}]},
+    {"id":"P","name":"Pierre","gender":"m","look":{"skin":1,"hair":6,"hairColor":4,"accessory":"moustache","bg":2},"clues":[{"t":"sees","obj":"ladder"}]}
+  ],
+  "solution": {"B":[0,1],"P":[1,3],"L":[2,5],"T":[3,6],"A":[4,0],"S":[5,4],"J":[6,2]}
+}

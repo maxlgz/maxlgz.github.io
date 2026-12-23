@@ -1,0 +1,42 @@
+{
+  "id": "jour-2027-02-07",
+  "date": "2027-02-07",
+  "title": "La gare de triage",
+  "difficulty": 3,
+  "size": 7,
+  "twist": {"weapon":true},
+  "ambience": "wind",
+  "intro": "Il manquait un wagon au tableau, puis il a manqué Lorenzo. Un seul des six suspects a croisé la victime sans témoin.",
+  "rooms": [
+    {"key":"a","name":"Hangar","g":"m","floor":"dirt"},
+    {"key":"b","name":"Atelier","g":"m","floor":"concrete"},
+    {"key":"c","name":"Rotonde","g":"f","floor":"brick"},
+    {"key":"d","name":"Foyer","g":"m","floor":"wood"},
+    {"key":"e","name":"Guichet","g":"m","floor":"tile"}
+  ],
+  "roomMap": ["bbbbbbb","bbbbbdd","abbbbdd","aaedddd","aeedddd","aeeeddc","aeecccc"],
+  "objects": [
+    {"type":"desk","r":0,"c":2},
+    {"type":"shelf","r":1,"c":3},
+    {"type":"stool","r":1,"c":4},
+    {"type":"stove","r":1,"c":6},
+    {"type":"chair","r":2,"c":6},
+    {"type":"tractor","r":3,"c":0,"w":2},
+    {"type":"bunk","r":3,"c":5,"h":2},
+    {"type":"locker","r":4,"c":1},
+    {"type":"table","r":4,"c":4},
+    {"type":"barrel","r":5,"c":6},
+    {"type":"counter","r":6,"c":2},
+    {"type":"crate","r":6,"c":6}
+  ],
+  "people": [
+    {"id":"W","name":"Wassim","gender":"m","look":{"skin":2,"hair":0,"hairColor":6,"accessory":"helmet","bg":0},"clues":[{"t":"sameRow","obj":"stove"}]},
+    {"id":"B","name":"Boubacar","gender":"m","look":{"skin":0,"hair":4,"hairColor":1,"accessory":"none","bg":6},"clues":[{"t":"beside","obj":"tractor"}]},
+    {"id":"L","name":"Lorenzo","gender":"m","look":{"skin":4,"hair":6,"hairColor":7,"accessory":"glasses","bg":3},"clues":[],"victim":true},
+    {"id":"C","name":"Clarisse","gender":"f","look":{"skin":1,"hair":10,"hairColor":3,"accessory":"hat","bg":1},"clues":[{"t":"dir","dir":"S","of":{"who":"B"},"exact":1}]},
+    {"id":"N","name":"Noémie","gender":"f","look":{"skin":5,"hair":9,"hairColor":2,"accessory":"earrings","bg":5},"clues":[{"t":"room","room":"a"}]},
+    {"id":"I","name":"Ismaël","gender":"m","look":{"skin":3,"hair":11,"hairColor":4,"accessory":"moustache","bg":2},"clues":[{"t":"dir","dir":"S","of":{"who":"C"},"exact":1}]},
+    {"id":"M","name":"Marthe","gender":"f","look":{"skin":3,"hair":5,"hairColor":5,"accessory":"cap","bg":7},"clues":[{"t":"beside","obj":"desk"},{"t":"alone"}]}
+  ],
+  "solution": {"M":[0,3],"W":[1,5],"L":[2,6],"N":[3,1],"B":[4,0],"C":[5,2],"I":[6,4]}
+}

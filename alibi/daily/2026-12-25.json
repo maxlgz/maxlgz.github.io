@@ -1,0 +1,39 @@
+{
+  "id": "jour-2026-12-25",
+  "date": "2026-12-25",
+  "title": "Le studio de radio",
+  "difficulty": 2,
+  "rows": 5,
+  "cols": 8,
+  "ambience": "music",
+  "intro": "Le générique tourne en boucle depuis dix minutes, et Tristan ne prendra plus le micro. Quatre personnes se trouvaient dans le studio quand le voyant rouge s'est allumé.",
+  "rooms": [
+    {"key":"a","name":"Toit","g":"m","floor":"gravel"},
+    {"key":"b","name":"Rédaction","g":"f","floor":"parquet"},
+    {"key":"c","name":"Plateau","g":"m","floor":"carpet"},
+    {"key":"d","name":"Régie","g":"f","floor":"metal"},
+    {"key":"e","name":"Accueil","g":"m","floor":"marble"},
+    {"key":"f","name":"Cabine","g":"f","floor":"tatami"},
+    {"key":"g","name":"Archives","g":"p","floor":"concrete"}
+  ],
+  "roomMap": ["aaadddff","aaabddff","bbbbddff","bgggdcee","bggcccee"],
+  "objects": [
+    {"type":"chair","r":0,"c":2},
+    {"type":"console","r":0,"c":3,"w":2},
+    {"type":"seat","r":1,"c":5},
+    {"type":"shelf","r":2,"c":1},
+    {"type":"cushion","r":2,"c":6},
+    {"type":"piano","r":2,"c":7},
+    {"type":"crate","r":3,"c":2},
+    {"type":"sofa","r":3,"c":7,"h":2},
+    {"type":"stage","r":4,"c":3,"w":2}
+  ],
+  "people": [
+    {"id":"W","name":"Wendy","gender":"f","look":{"skin":3,"hair":13,"hairColor":5,"accessory":"beret","bg":5},"clues":[{"t":"on","obj":"seat"}]},
+    {"id":"A","name":"Aline","gender":"f","look":{"skin":4,"hair":6,"hairColor":7,"accessory":"bandana","bg":6},"clues":[{"t":"on","obj":"sofa"}]},
+    {"id":"I","name":"Ivan","gender":"m","look":{"skin":1,"hair":8,"hairColor":3,"accessory":"headphones","bg":2},"clues":[{"t":"on","obj":"stage"},{"t":"dir","dir":"E","of":{"who":"M"},"exact":2}]},
+    {"id":"M","name":"Mina","gender":"f","look":{"skin":5,"hair":3,"hairColor":1,"accessory":"scarf","bg":4},"clues":[{"t":"dir","dir":"W","of":{"obj":"crate"}}]},
+    {"id":"T","name":"Tristan","gender":"m","look":{"skin":2,"hair":4,"hairColor":0,"accessory":"none","bg":7},"clues":[],"victim":true}
+  ],
+  "solution": {"M":[0,1],"W":[1,5],"T":[2,4],"A":[3,7],"I":[4,3]}
+}

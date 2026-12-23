@@ -1,0 +1,38 @@
+{
+  "id": "jour-2027-03-07",
+  "date": "2027-03-07",
+  "title": "La caserne",
+  "difficulty": 2,
+  "size": 6,
+  "twist": {"weapon":true},
+  "ambience": "hall",
+  "intro": "L'alarme a sonné, mais Daphné n'a pas glissé le long de la perche. Pour une fois, ce n'est pas un incendie qu'il faut éteindre, mais un mensonge à dénicher parmi cinq suspects.",
+  "rooms": [
+    {"key":"a","name":"Infirmerie","g":"f","floor":"marble"},
+    {"key":"b","name":"Réfectoire","g":"m","floor":"checker"},
+    {"key":"c","name":"Tour","g":"f","floor":"brick"},
+    {"key":"d","name":"Vestiaire","g":"m","floor":"tile"}
+  ],
+  "roomMap": ["ccdddd","bcaaad","bbaadd","bbaadd","bbaadd","bbbbbd"],
+  "objects": [
+    {"type":"stool","r":0,"c":0},
+    {"type":"lamp","r":0,"c":1},
+    {"type":"sink","r":0,"c":3},
+    {"type":"stove","r":1,"c":0},
+    {"type":"stool","r":1,"c":3},
+    {"type":"locker","r":2,"c":5},
+    {"type":"stretcher","r":3,"c":3,"h":2},
+    {"type":"fridge","r":4,"c":0},
+    {"type":"table","r":4,"c":1},
+    {"type":"chair","r":5,"c":0}
+  ],
+  "people": [
+    {"id":"L","name":"Ludovic","gender":"m","look":{"skin":2,"hair":6,"hairColor":5,"accessory":"glasses","bg":5},"clues":[{"t":"on","obj":"stool"}]},
+    {"id":"C","name":"Coralie","gender":"f","look":{"skin":5,"hair":10,"hairColor":6,"accessory":"earrings","bg":2},"clues":[{"t":"beside","obj":"locker"}]},
+    {"id":"E","name":"Éliott","gender":"m","look":{"skin":1,"hair":7,"hairColor":1,"accessory":"bandana","bg":1},"clues":[{"t":"sameRow","obj":"sink"}]},
+    {"id":"M","name":"Moussa","gender":"m","look":{"skin":3,"hair":11,"hairColor":7,"accessory":"cap","bg":0},"clues":[{"t":"with","who":"E"}]},
+    {"id":"D","name":"Daphné","gender":"f","look":{"skin":0,"hair":9,"hairColor":4,"accessory":"helmet","bg":3},"clues":[],"victim":true},
+    {"id":"A","name":"Aline","gender":"f","look":{"skin":4,"hair":12,"hairColor":3,"accessory":"none","bg":6},"clues":[{"t":"sees","obj":"table"},{"t":"sameRow","obj":"stretcher"}]}
+  ],
+  "solution": {"E":[0,2],"L":[1,3],"C":[2,4],"A":[3,1],"M":[4,5],"D":[5,0]}
+}

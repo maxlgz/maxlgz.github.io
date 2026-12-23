@@ -1,0 +1,36 @@
+{
+  "id": "jour-2027-03-03",
+  "date": "2027-03-03",
+  "title": "La clinique véto",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "rooms",
+  "intro": "Raphaël soignait les chats, les chiens et une tortue centenaire : tous attendent en vain. Les animaux n'ont rien dit ; les cinq humains, beaucoup trop.",
+  "rooms": [
+    {"key":"a","name":"Jardin","g":"m","floor":"grass"},
+    {"key":"b","name":"Salon","g":"m","floor":"checker"},
+    {"key":"c","name":"Cour","g":"f","floor":"gravel"},
+    {"key":"d","name":"Accueil","g":"m","floor":"wood"}
+  ],
+  "roomMap": ["abbbbb","aabbcc","aaaacc","aaaccc","ddaadc","dddddc"],
+  "objects": [
+    {"type":"tree","r":0,"c":0},
+    {"type":"chair","r":0,"c":2},
+    {"type":"plant","r":0,"c":3},
+    {"type":"barrel","r":1,"c":5},
+    {"type":"bush","r":2,"c":3},
+    {"type":"car","r":3,"c":4,"w":2},
+    {"type":"desk","r":5,"c":0},
+    {"type":"seat","r":5,"c":1},
+    {"type":"plant","r":5,"c":3}
+  ],
+  "people": [
+    {"id":"R","name":"Raphaël","gender":"m","look":{"skin":2,"hair":6,"hairColor":0,"accessory":"beret","bg":5},"clues":[],"victim":true},
+    {"id":"G","name":"Gabin","gender":"m","look":{"skin":0,"hair":4,"hairColor":6,"accessory":"moustache","bg":7},"clues":[{"t":"alone"}]},
+    {"id":"E","name":"Étienne","gender":"m","look":{"skin":3,"hair":8,"hairColor":1,"accessory":"headphones","bg":0},"clues":[{"t":"with","who":"W"},{"t":"dir","dir":"S","of":{"who":"Z"},"exact":1}]},
+    {"id":"W","name":"Wendy","gender":"f","look":{"skin":4,"hair":12,"hairColor":7,"accessory":"earrings","bg":4},"clues":[{"t":"beside","obj":"tree"}]},
+    {"id":"V","name":"Vanessa","gender":"f","look":{"skin":5,"hair":5,"hairColor":4,"accessory":"cap","bg":1},"clues":[{"t":"on","obj":"chair"}]},
+    {"id":"Z","name":"Zita","gender":"f","look":{"skin":1,"hair":3,"hairColor":2,"accessory":"scarf","bg":3},"clues":[{"t":"sees","obj":"barrel"}]}
+  ],
+  "solution": {"V":[0,2],"W":[1,0],"R":[2,4],"Z":[3,5],"E":[4,3],"G":[5,1]}
+}

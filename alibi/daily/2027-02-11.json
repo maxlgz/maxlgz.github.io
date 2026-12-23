@@ -1,0 +1,37 @@
+{
+  "id": "jour-2027-02-11",
+  "date": "2027-02-11",
+  "title": "Le plateau télé",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "hall",
+  "intro": "Coupure publicité, puis coupure tout court : Léon ne reviendra pas à l'écran. Aucune caméra ne tournait, il faudra donc croire les cinq témoins sur parole.",
+  "rooms": [
+    {"key":"a","name":"Coulisses","g":"p","floor":"wood"},
+    {"key":"b","name":"Cuisine","g":"f","floor":"checker"},
+    {"key":"c","name":"Gradins","g":"p","floor":"metal"},
+    {"key":"d","name":"Cabine","g":"f","floor":"tile"}
+  ],
+  "roomMap": ["bbbbbb","bbbbaa","cbbaaa","ccdaaa","cddaaa","cddaaa"],
+  "objects": [
+    {"type":"fridge","r":1,"c":0},
+    {"type":"stool","r":1,"c":1},
+    {"type":"stove","r":1,"c":2},
+    {"type":"stage","r":2,"c":4,"h":3},
+    {"type":"bench","r":3,"c":0,"h":2},
+    {"type":"seat","r":3,"c":1},
+    {"type":"chair","r":4,"c":1},
+    {"type":"crate","r":4,"c":3},
+    {"type":"wardrobe","r":5,"c":1},
+    {"type":"sink","r":5,"c":2}
+  ],
+  "people": [
+    {"id":"J","name":"Jasmine","gender":"f","look":{"skin":4,"hair":4,"hairColor":2,"accessory":"bandana","bg":6},"clues":[{"t":"sameCol","obj":"wardrobe"}]},
+    {"id":"N","name":"Noémie","gender":"f","look":{"skin":5,"hair":5,"hairColor":4,"accessory":"headphones","bg":2},"clues":[{"t":"dir","dir":"N","of":{"who":"J"},"exact":2}]},
+    {"id":"A","name":"Arsène","gender":"m","look":{"skin":2,"hair":7,"hairColor":0,"accessory":"moustache","bg":4},"clues":[{"t":"beside","obj":"crate"}]},
+    {"id":"C","name":"Chloé","gender":"f","look":{"skin":3,"hair":9,"hairColor":7,"accessory":"glasses","bg":5},"clues":[{"t":"with","who":"A"}]},
+    {"id":"L","name":"Léon","gender":"m","look":{"skin":0,"hair":8,"hairColor":5,"accessory":"cap","bg":1},"clues":[],"victim":true},
+    {"id":"R","name":"Ricardo","gender":"m","look":{"skin":1,"hair":1,"hairColor":6,"accessory":"bow","bg":7},"clues":[{"t":"on","obj":"stage"}]}
+  ],
+  "solution": {"L":[0,0],"C":[1,5],"N":[2,2],"R":[3,4],"J":[4,1],"A":[5,3]}
+}

@@ -1,0 +1,33 @@
+{
+  "id": "jour-2027-02-23",
+  "date": "2027-02-23",
+  "title": "Le cinéma",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "hall",
+  "intro": "Le film était annoncé comme un policier : Farid n'en demandait pas tant. Le scénario est connu de l'un des quatre suspects, et d'un seul.",
+  "rooms": [
+    {"key":"a","name":"Couloir","g":"m","floor":"wood"},
+    {"key":"b","name":"Petite salle","g":"f","floor":"tile"},
+    {"key":"c","name":"Cabine","g":"f","floor":"metal"}
+  ],
+  "roomMap": ["cccca","cccaa","bbaaa","bbbaa","bbbba"],
+  "objects": [
+    {"type":"console","r":0,"c":1,"w":2},
+    {"type":"stool","r":1,"c":2},
+    {"type":"bench","r":1,"c":4,"h":2},
+    {"type":"tv","r":2,"c":1},
+    {"type":"seat","r":3,"c":2},
+    {"type":"plant","r":3,"c":3},
+    {"type":"lamp","r":3,"c":4},
+    {"type":"rug","r":4,"c":3}
+  ],
+  "people": [
+    {"id":"O","name":"Odile","gender":"f","look":{"skin":0,"hair":6,"hairColor":2,"accessory":"cap","bg":5},"clues":[{"t":"on","obj":"rug"}]},
+    {"id":"M","name":"Maëlys","gender":"f","look":{"skin":1,"hair":10,"hairColor":1,"accessory":"beret","bg":0},"clues":[{"t":"on","obj":"seat"}]},
+    {"id":"F","name":"Farid","gender":"m","look":{"skin":5,"hair":5,"hairColor":7,"accessory":"moustache","bg":3},"clues":[],"victim":true},
+    {"id":"N","name":"Nicolas","gender":"m","look":{"skin":3,"hair":7,"hairColor":0,"accessory":"beard","bg":4},"clues":[{"t":"beside","obj":"lamp"}]},
+    {"id":"R","name":"Roxane","gender":"f","look":{"skin":2,"hair":0,"hairColor":3,"accessory":"hat","bg":2},"clues":[{"t":"beside","obj":"stool"}]}
+  ],
+  "solution": {"F":[0,0],"R":[1,1],"N":[2,4],"M":[3,2],"O":[4,3]}
+}

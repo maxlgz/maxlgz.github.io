@@ -1,0 +1,42 @@
+{
+  "id": "jour-2027-02-27",
+  "date": "2027-02-27",
+  "title": "La brasserie",
+  "difficulty": 3,
+  "size": 7,
+  "ambience": "kitchen",
+  "intro": "Fatou, maîtresse brasseuse de la maison Mousse-Dorée, n'a pas goûté la cuvée du jour. Sur les six témoins, un seul s'est trouvé en tête-à-tête avec la victime.",
+  "rooms": [
+    {"key":"a","name":"Jardin","g":"m","floor":"grass"},
+    {"key":"b","name":"Malterie","g":"f","floor":"brick"},
+    {"key":"c","name":"Labo","g":"m","floor":"marble"},
+    {"key":"d","name":"Entrepôt","g":"m","floor":"concrete"},
+    {"key":"e","name":"Cuverie","g":"f","floor":"tile"}
+  ],
+  "roomMap": ["eccbbbb","ecccbaa","eeeaaaa","eeeaada","eeeddda","eeedddd","eeeeddd"],
+  "objects": [
+    {"type":"desk","r":0,"c":1},
+    {"type":"ladder","r":0,"c":5},
+    {"type":"stool","r":1,"c":0},
+    {"type":"stool","r":1,"c":1},
+    {"type":"sink","r":1,"c":3},
+    {"type":"crate","r":1,"c":4},
+    {"type":"cauldron","r":2,"c":2},
+    {"type":"bench","r":2,"c":5,"w":2},
+    {"type":"ladder","r":3,"c":1},
+    {"type":"chair","r":3,"c":6},
+    {"type":"barrel","r":4,"c":1},
+    {"type":"shelf","r":4,"c":3},
+    {"type":"trolley","r":5,"c":5}
+  ],
+  "people": [
+    {"id":"E","name":"Élodie","gender":"f","look":{"skin":5,"hair":13,"hairColor":6,"accessory":"scarf","bg":5},"clues":[{"t":"sees","obj":"desk"}]},
+    {"id":"I","name":"Irène","gender":"f","look":{"skin":1,"hair":4,"hairColor":7,"accessory":"glasses","bg":2},"clues":[{"t":"sameCol","obj":"ladder"}]},
+    {"id":"A","name":"Adrien","gender":"m","look":{"skin":2,"hair":5,"hairColor":1,"accessory":"chef","bg":7},"clues":[{"t":"on","obj":"bench"}]},
+    {"id":"F","name":"Fatou","gender":"f","look":{"skin":3,"hair":8,"hairColor":2,"accessory":"cap","bg":6},"clues":[],"victim":true},
+    {"id":"L","name":"Ludovic","gender":"m","look":{"skin":4,"hair":7,"hairColor":4,"accessory":"beret","bg":4},"clues":[{"t":"with","who":"A"}]},
+    {"id":"M","name":"Mathéo","gender":"m","look":{"skin":0,"hair":6,"hairColor":3,"accessory":"none","bg":3},"clues":[{"t":"room","room":"b"},{"t":"dir","dir":"E","of":{"obj":"cauldron"},"exact":1}]},
+    {"id":"H","name":"Henri","gender":"m","look":{"skin":0,"hair":0,"hairColor":0,"accessory":"moustache","bg":1},"clues":[{"t":"dir","dir":"S","of":{"who":"L"},"exact":3},{"t":"sameCol","obj":"stool"}]}
+  ],
+  "solution": {"M":[0,3],"E":[1,1],"A":[2,6],"L":[3,4],"I":[4,5],"F":[5,2],"H":[6,0]}
+}

@@ -1,0 +1,34 @@
+{
+  "id": "jour-2027-01-05",
+  "date": "2027-01-05",
+  "title": "La colonie",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "night",
+  "intro": "Grand jeu de piste au programme, et Kenji au bout du dernier indice. Quatre moniteurs s'étaient relevés dans la nuit.",
+  "rooms": [
+    {"key":"a","name":"Clairière","g":"f","floor":"dirt"},
+    {"key":"b","name":"Cantine","g":"f","floor":"tile"},
+    {"key":"c","name":"Plage","g":"f","floor":"sand"},
+    {"key":"d","name":"Dortoir","g":"m","floor":"wood"}
+  ],
+  "roomMap": ["dddaa","ddaaa","ccaab","ccaab","ccbbb"],
+  "objects": [
+    {"type":"locker","r":0,"c":1},
+    {"type":"campfire","r":2,"c":2},
+    {"type":"bench","r":2,"c":4,"h":2},
+    {"type":"parasol","r":3,"c":0},
+    {"type":"buoy","r":3,"c":1},
+    {"type":"cushion","r":3,"c":3},
+    {"type":"towel","r":4,"c":0},
+    {"type":"fridge","r":4,"c":3}
+  ],
+  "people": [
+    {"id":"G","name":"Gédéon","gender":"m","look":{"skin":5,"hair":13,"hairColor":5,"accessory":"beard","bg":2},"clues":[{"t":"sameCol","obj":"parasol"}]},
+    {"id":"A","name":"Amandine","gender":"f","look":{"skin":3,"hair":8,"hairColor":0,"accessory":"glasses","bg":7},"clues":[{"t":"beside","obj":"towel"}]},
+    {"id":"K","name":"Kenji","gender":"m","look":{"skin":1,"hair":1,"hairColor":7,"accessory":"none","bg":3},"clues":[],"victim":true},
+    {"id":"D","name":"Daphné","gender":"f","look":{"skin":0,"hair":6,"hairColor":1,"accessory":"bandana","bg":6},"clues":[{"t":"room","room":"b"}]},
+    {"id":"S","name":"Samuel","gender":"m","look":{"skin":2,"hair":11,"hairColor":4,"accessory":"headphones","bg":4},"clues":[{"t":"on","obj":"cushion"},{"t":"alone"}]}
+  ],
+  "solution": {"K":[0,2],"G":[1,0],"D":[2,4],"S":[3,3],"A":[4,1]}
+}

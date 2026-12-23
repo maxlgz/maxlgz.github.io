@@ -1,0 +1,39 @@
+{
+  "id": "jour-2027-04-11",
+  "date": "2027-04-11",
+  "title": "La fête foraine",
+  "difficulty": 2,
+  "size": 6,
+  "twist": {"weapon":true},
+  "ambience": "night",
+  "intro": "César avait décroché la plus grosse peluche de la fête : on l'a retrouvée sans lui. Cinq forains et badauds s'attardaient sous les guirlandes.",
+  "rooms": [
+    {"key":"a","name":"Manège","g":"m","floor":"checker"},
+    {"key":"b","name":"Roulotte","g":"f","floor":"carpet"},
+    {"key":"c","name":"Bal","g":"m","floor":"wood"},
+    {"key":"d","name":"Parc auto","g":"m","floor":"gravel"},
+    {"key":"e","name":"Piste","g":"f","floor":"metal"},
+    {"key":"f","name":"Friterie","g":"f","floor":"tile"}
+  ],
+  "roomMap": ["eeeddd","eeffdb","efffbb","efffbb","cccaab","ccaaaa"],
+  "objects": [
+    {"type":"car","r":0,"c":3,"w":2},
+    {"type":"console","r":1,"c":0,"w":2},
+    {"type":"armchair","r":1,"c":5},
+    {"type":"fridge","r":2,"c":2},
+    {"type":"cushion","r":2,"c":4},
+    {"type":"globe","r":2,"c":5},
+    {"type":"cauldron","r":3,"c":2},
+    {"type":"bench","r":4,"c":0,"w":2},
+    {"type":"swing","r":5,"c":5}
+  ],
+  "people": [
+    {"id":"O","name":"Olga","gender":"f","look":{"skin":4,"hair":9,"hairColor":3,"accessory":"hat","bg":5},"clues":[{"t":"on","obj":"car"}]},
+    {"id":"D","name":"Delphine","gender":"f","look":{"skin":0,"hair":6,"hairColor":6,"accessory":"cap","bg":6},"clues":[{"t":"on","obj":"cushion"}]},
+    {"id":"R","name":"Rémi","gender":"m","look":{"skin":5,"hair":1,"hairColor":4,"accessory":"moustache","bg":2},"clues":[{"t":"sameCol","obj":"swing"}]},
+    {"id":"L","name":"Louis","gender":"m","look":{"skin":1,"hair":5,"hairColor":0,"accessory":"beard","bg":0},"clues":[{"t":"beside","obj":"bench"},{"t":"sameRow","obj":"bench"}]},
+    {"id":"H","name":"Hortense","gender":"f","look":{"skin":2,"hair":4,"hairColor":5,"accessory":"bandana","bg":7},"clues":[{"t":"beside","obj":"cauldron"}]},
+    {"id":"C","name":"César","gender":"m","look":{"skin":3,"hair":8,"hairColor":1,"accessory":"glasses","bg":4},"clues":[],"victim":true}
+  ],
+  "solution": {"O":[0,3],"R":[1,5],"D":[2,4],"H":[3,1],"L":[4,2],"C":[5,0]}
+}

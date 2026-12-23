@@ -1,0 +1,38 @@
+{
+  "id": "jour-2027-03-14",
+  "date": "2027-03-14",
+  "title": "Les thermes",
+  "difficulty": 2,
+  "size": 6,
+  "twist": {"weapon":true},
+  "ambience": "pool",
+  "intro": "Pablo était venu aux thermes pour se détendre : c'est plus que réussi. Sous les peignoirs, cinq suspects, et un seul qui transpire vraiment.",
+  "rooms": [
+    {"key":"a","name":"Vestiaire","g":"m","floor":"tile"},
+    {"key":"b","name":"Solarium","g":"m","floor":"deck"},
+    {"key":"c","name":"Tisanerie","g":"f","floor":"tatami"},
+    {"key":"d","name":"Bain chaud","g":"m","floor":"water"},
+    {"key":"e","name":"Bain froid","g":"m","floor":"ice"}
+  ],
+  "roomMap": ["bbbeee","bbbeee","bbeeee","cccaaa","ccdaaa","dddaaa"],
+  "objects": [
+    {"type":"towel","r":0,"c":1,"h":2},
+    {"type":"bathtub","r":0,"c":3,"h":2},
+    {"type":"palm","r":2,"c":0},
+    {"type":"fountain","r":2,"c":3},
+    {"type":"rock","r":2,"c":4},
+    {"type":"deckchair","r":3,"c":0},
+    {"type":"cushion","r":4,"c":0},
+    {"type":"sink","r":4,"c":4},
+    {"type":"locker","r":5,"c":3}
+  ],
+  "people": [
+    {"id":"C","name":"Côme","gender":"m","look":{"skin":1,"hair":7,"hairColor":3,"accessory":"bandana","bg":3},"clues":[{"t":"beside","obj":"towel"}]},
+    {"id":"T","name":"Tatiana","gender":"f","look":{"skin":4,"hair":0,"hairColor":2,"accessory":"bow","bg":0},"clues":[{"t":"on","obj":"towel","not":true}]},
+    {"id":"P","name":"Pablo","gender":"m","look":{"skin":5,"hair":11,"hairColor":0,"accessory":"moustache","bg":2},"clues":[],"victim":true},
+    {"id":"S","name":"Salomé","gender":"f","look":{"skin":0,"hair":5,"hairColor":6,"accessory":"none","bg":5},"clues":[{"t":"on","obj":"cushion"},{"t":"dir","dir":"S","of":{"who":"C"},"exact":3}]},
+    {"id":"A","name":"Adèle","gender":"f","look":{"skin":3,"hair":3,"hairColor":1,"accessory":"scarf","bg":7},"clues":[{"t":"room","room":"e"}]},
+    {"id":"Q","name":"Quentin","gender":"m","look":{"skin":2,"hair":1,"hairColor":5,"accessory":"glasses","bg":4},"clues":[{"t":"on","obj":"bathtub"}]}
+  ],
+  "solution": {"Q":[0,3],"C":[1,2],"A":[2,5],"P":[3,1],"S":[4,0],"T":[5,4]}
+}

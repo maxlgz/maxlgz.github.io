@@ -1,0 +1,103 @@
+/* Alibi — enquête du jour : carte de l'accueil et liste des enquêtes passées. */
+.home-section.daily { --tone: var(--sky); margin-bottom: 28px; }
+
+/* ---------- Carte ---------- */
+.daily-card {
+  padding: 14px 14px 10px;
+  background: var(--paper-3); border: var(--stroke) solid var(--ink); border-radius: 26px;
+  box-shadow: inset 0 7px 0 var(--sky);
+}
+.daily-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 6px 0 12px; font-weight: 800; font-size: 0.9rem; color: var(--ink-soft); }
+.daily-tab {
+  padding: 0.4em 0.8em 0.35em; line-height: 1;
+  font-family: var(--display); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink); background: var(--sky); border: 2.5px solid var(--ink); border-radius: 999px;
+}
+.daily-body { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 12px 14px; }
+.daily-body .thumb {
+  display: block; width: 100%; aspect-ratio: 1 / 1; overflow: hidden;
+  border: var(--stroke) solid var(--ink); border-radius: 16px; background: var(--paper-2);
+}
+.daily-body .thumb svg { display: block; width: 100%; height: 100%; }
+.daily-body .thumb.thumb--rect { display: grid; place-items: center; border-color: transparent; background: transparent; }
+.daily-text h2 { margin: 0 0 6px; font-size: 1.55rem; overflow-wrap: anywhere; }
+.daily-sub, .daily-state { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0; font-size: 0.88rem; font-weight: 700; color: var(--ink-soft); }
+.daily-sub .twist-badges { margin: 0; }
+.daily-state { margin-top: 8px; }
+.daily-time { font-family: var(--display); font-weight: 600; font-size: 0.95rem; color: var(--ok-ink); white-space: nowrap; }
+.daily-card[data-state='doing'] .daily-time { color: var(--ink-soft); }
+.stamp.daily-doing { background: var(--sky); }
+.daily-play { grid-column: 1 / -1; }
+.daily-body--msg { grid-template-columns: minmax(0, 1fr); }
+.daily-msg { margin: 4px 0; font-weight: 700; color: var(--ink); }
+
+/* pied : série, compte à rebours, enquêtes passées — une seule ligne, même à 360 px */
+.daily-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 4px 10px;
+  margin-top: 12px; padding-top: 4px; border-top: 2.5px dashed var(--line);
+}
+.daily-fact { font-size: 0.78rem; font-weight: 700; line-height: 1.2; color: var(--ink-soft); }
+.daily-fact b { display: block; font-family: var(--display); font-weight: 600; font-size: 0.98rem; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.daily-wide { display: none; }
+.daily-past { display: inline-flex; align-items: center; min-height: 48px; padding: 0 2px 0 6px; font-weight: 800; font-size: 0.86rem; line-height: 1.15; text-align: right; }
+
+@media (min-width: 600px) {
+  .daily-card { padding: 18px 20px 10px; }
+  .daily-body { grid-template-columns: 132px minmax(0, 1fr) auto; gap: 14px 20px; }
+  .daily-body--msg { grid-template-columns: minmax(0, 1fr) auto; }
+  .daily-text h2 { font-size: 1.9rem; }
+  .daily-play { grid-column: auto; min-width: 9.5em; }
+  .daily-fact b, .daily-wide { display: inline; }
+  .daily-fact { font-size: 0.9rem; }
+  .daily-past { font-size: 0.95rem; }
+}
+
+/* ---------- Affichage compact ---------- */
+[data-home-view='compact'] .daily { margin-bottom: 18px; }
+[data-home-view='compact'] .daily-card { padding: 10px 12px 2px; border-radius: 20px; box-shadow: inset 0 5px 0 var(--sky); }
+[data-home-view='compact'] .daily-kicker { margin: 3px 0 7px; font-size: 0.8rem; }
+[data-home-view='compact'] .daily-tab { font-size: 0.7rem; }
+[data-home-view='compact'] .daily-body { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 8px 10px; }
+[data-home-view='compact'] .daily-body--msg { grid-template-columns: minmax(0, 1fr); }
+[data-home-view='compact'] .daily-body .thumb { border-width: 2.5px; border-radius: 10px; }
+[data-home-view='compact'] .daily-text { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+[data-home-view='compact'] .daily-text h2 { flex: 1 0 100%; margin: 0; font-size: 1.1rem; }
+[data-home-view='compact'] .daily-sub, [data-home-view='compact'] .daily-state { font-size: 0.78rem; gap: 4px 6px; }
+[data-home-view='compact'] .daily-state { margin-top: 0; }
+[data-home-view='compact'] .daily-state .stamp { font-size: 0.64rem; }
+[data-home-view='compact'] .daily-play { grid-column: auto; min-width: 0; min-height: 44px; padding: 0.4em 0.9em 0.5em; font-size: 0.92rem; }
+[data-home-view='compact'] .daily-foot { margin-top: 6px; padding-top: 0; }
+
+/* ---------- Enquêtes passées ---------- */
+.daily-page { max-width: 720px; margin: 0 auto; padding: 14px 14px 48px; }
+.daily-page-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.daily-page-head h1 { margin: 0; font-size: 1.6rem; }
+.daily-page-head p { margin: 2px 0 0; font-size: 0.9rem; font-weight: 700; color: var(--ink-soft); }
+.daily-note { margin: 0 0 14px; font-size: 0.86rem; font-weight: 700; color: var(--ink-soft); }
+.daily-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.daily-row {
+  display: grid; grid-template-columns: 4.4em minmax(0, 1fr) auto; align-items: center; gap: 0 10px;
+  min-height: 58px; padding: 7px 12px 9px;
+  background: var(--paper-3); border: 2.5px solid var(--ink); border-radius: 18px;
+  color: var(--ink); text-decoration: none; box-shadow: inset 0 -4px 0 var(--band);
+}
+.daily-row:active { transform: translateY(1px); }
+.daily-row time { font-size: 0.76rem; font-weight: 700; line-height: 1.2; color: var(--ink-soft); }
+.daily-row time b { display: block; font-family: var(--display); font-weight: 600; font-size: 0.92rem; color: var(--ink); white-space: nowrap; }
+.daily-row-main { min-width: 0; }
+.daily-row-main b { display: block; font-family: var(--display); font-weight: 600; font-size: 1.02rem; line-height: 1.15; overflow-wrap: anywhere; }
+.daily-row-main small { font-size: 0.78rem; font-weight: 700; color: var(--ink-soft); }
+.daily-row-state { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.daily-row-state .stamp { font-size: 0.64rem; }
+.daily-row-state .daily-time { font-size: 0.86rem; }
+.daily-todo { font-size: 0.82rem; font-weight: 700; color: var(--ink-soft); }
+
+/* ---------- Thème sombre ---------- */
+:root[data-theme="dark"] :where(.daily-card, .daily-tab, .daily-body .thumb, .daily-row) { border-color: var(--edge); }
+:root[data-theme="dark"] .daily-tab { color: var(--on-vivid); }
+:root[data-theme="dark"] .daily-body .thumb { background: #F6E8C8; border-color: var(--edge); }
+:root[data-theme="dark"] .daily-body .thumb.thumb--rect { background: transparent; border-color: transparent; }
+@media (hover: hover) {
+  .daily-row:hover { background: #fff; }
+  :root[data-theme="dark"] .daily-row:hover { background: var(--tint-hover); }
+}

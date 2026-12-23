@@ -1,0 +1,41 @@
+{
+  "id": "jour-2027-01-02",
+  "date": "2027-01-02",
+  "title": "Le vieux moulin",
+  "difficulty": 3,
+  "size": 7,
+  "ambience": "river",
+  "intro": "Un sac de farine renversé, des empreintes partout, et Wassim au bout de la piste. Six invités s'étaient partagé la visite.",
+  "rooms": [
+    {"key":"a","name":"Remise","g":"f","floor":"dirt"},
+    {"key":"b","name":"Verger","g":"m","floor":"grass"},
+    {"key":"c","name":"Fournil","g":"m","floor":"brick"},
+    {"key":"d","name":"Grenier","g":"m","floor":"wood"},
+    {"key":"e","name":"Chambre","g":"f","floor":"parquet"},
+    {"key":"f","name":"Meunerie","g":"f","floor":"stone"}
+  ],
+  "roomMap": ["ccccbbb","ccccbbb","ccccebf","eeeeeff","eaaaaff","aaaaadd","aaaaadd"],
+  "objects": [
+    {"type":"stool","r":1,"c":0},
+    {"type":"swing","r":1,"c":5},
+    {"type":"table","r":2,"c":0},
+    {"type":"armchair","r":2,"c":4},
+    {"type":"tree","r":2,"c":5},
+    {"type":"stool","r":3,"c":5},
+    {"type":"crate","r":4,"c":4},
+    {"type":"tractor","r":5,"c":1,"h":2},
+    {"type":"barrel","r":5,"c":4},
+    {"type":"rug","r":5,"c":5,"h":2},
+    {"type":"bike","r":6,"c":3}
+  ],
+  "people": [
+    {"id":"T","name":"Thibault","gender":"m","look":{"skin":5,"hair":4,"hairColor":4,"accessory":"hat","bg":7},"clues":[{"t":"beside","obj":"bike"}]},
+    {"id":"W","name":"Wassim","gender":"m","look":{"skin":2,"hair":0,"hairColor":0,"accessory":"none","bg":2},"clues":[],"victim":true},
+    {"id":"P","name":"Pierre","gender":"m","look":{"skin":5,"hair":5,"hairColor":2,"accessory":"bow","bg":0},"clues":[{"t":"alone"},{"t":"dir","dir":"W","of":{"obj":"crate"},"exact":1}]},
+    {"id":"B","name":"Babette","gender":"f","look":{"skin":0,"hair":13,"hairColor":5,"accessory":"glasses","bg":5},"clues":[{"t":"sees","obj":"tractor"}]},
+    {"id":"U","name":"Ulla","gender":"f","look":{"skin":3,"hair":8,"hairColor":7,"accessory":"beret","bg":1},"clues":[{"t":"dir","dir":"N","of":{"who":"T"},"exact":3}]},
+    {"id":"J","name":"Jade","gender":"f","look":{"skin":4,"hair":3,"hairColor":1,"accessory":"bandana","bg":4},"clues":[{"t":"on","obj":"swing"},{"t":"alone"}]},
+    {"id":"E","name":"Estelle","gender":"f","look":{"skin":1,"hair":6,"hairColor":6,"accessory":"earrings","bg":3},"clues":[{"t":"sameRow","obj":"crate"}]}
+  ],
+  "solution": {"P":[0,3],"J":[1,5],"W":[2,4],"U":[3,1],"E":[4,6],"B":[5,0],"T":[6,2]}
+}

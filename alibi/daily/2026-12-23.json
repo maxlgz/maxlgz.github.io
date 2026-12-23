@@ -1,0 +1,37 @@
+{
+  "id": "jour-2026-12-23",
+  "date": "2026-12-23",
+  "title": "La salle d'escalade",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "hall",
+  "intro": "Soirée blocs à la salle d'escalade, et mauvaise prise pour Ismaël, qui ne redescendra pas. Cinq grimpeurs avaient encore de la magnésie sur les mains.",
+  "rooms": [
+    {"key":"a","name":"Arène","g":"f","floor":"tatami"},
+    {"key":"b","name":"Vestiaire","g":"m","floor":"tile"},
+    {"key":"c","name":"Accueil","g":"m","floor":"wood"},
+    {"key":"d","name":"Nef","g":"f","floor":"concrete"},
+    {"key":"e","name":"Mezzanine","g":"f","floor":"metal"}
+  ],
+  "roomMap": ["bccccc","bbeecc","bbeeaa","bbeeaa","bbdddd","dddddd"],
+  "objects": [
+    {"type":"plant","r":0,"c":2},
+    {"type":"shelf","r":0,"c":5},
+    {"type":"bench","r":1,"c":0,"h":2},
+    {"type":"table","r":2,"c":3},
+    {"type":"locker","r":3,"c":1},
+    {"type":"hammock","r":3,"c":2},
+    {"type":"rug","r":3,"c":5},
+    {"type":"rock","r":5,"c":0},
+    {"type":"ladder","r":5,"c":3}
+  ],
+  "people": [
+    {"id":"B","name":"Béatrice","gender":"f","look":{"skin":4,"hair":9,"hairColor":7,"accessory":"helmet","bg":0},"clues":[{"t":"room","room":"a"}]},
+    {"id":"T","name":"Tamara","gender":"f","look":{"skin":0,"hair":13,"hairColor":3,"accessory":"earrings","bg":7},"clues":[{"t":"beside","obj":"locker"}]},
+    {"id":"I","name":"Ismaël","gender":"m","look":{"skin":1,"hair":11,"hairColor":5,"accessory":"bandana","bg":6},"clues":[],"victim":true},
+    {"id":"N","name":"Norbert","gender":"m","look":{"skin":5,"hair":5,"hairColor":0,"accessory":"bow","bg":5},"clues":[{"t":"dir","dir":"E","of":{"who":"P"},"exact":2},{"t":"sameRow","obj":"table"}]},
+    {"id":"X","name":"Xavier","gender":"m","look":{"skin":3,"hair":7,"hairColor":6,"accessory":"cap","bg":1},"clues":[{"t":"room","room":"c"}]},
+    {"id":"P","name":"Paloma","gender":"f","look":{"skin":2,"hair":4,"hairColor":2,"accessory":"headphones","bg":3},"clues":[{"t":"alone"}]}
+  ],
+  "solution": {"X":[0,3],"I":[1,0],"N":[2,4],"B":[3,5],"T":[4,1],"P":[5,2]}
+}

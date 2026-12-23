@@ -1,0 +1,35 @@
+{
+  "id": "jour-2027-03-02",
+  "date": "2027-03-02",
+  "title": "Le studio de radio",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "music",
+  "intro": "Blanc à l'antenne : Stanislas n'a jamais lancé le journal de vingt heures. Les quatre collègues présents jurent tous qu'ils écoutaient l'émission.",
+  "rooms": [
+    {"key":"a","name":"Cabine","g":"f","floor":"wood"},
+    {"key":"b","name":"Cafétéria","g":"f","floor":"checker"},
+    {"key":"c","name":"Toit","g":"m","floor":"gravel"},
+    {"key":"d","name":"Accueil","g":"m","floor":"marble"},
+    {"key":"e","name":"Rédaction","g":"f","floor":"parquet"}
+  ],
+  "roomMap": ["eeedd","bbbdd","bbbaa","cbbaa","cccca"],
+  "objects": [
+    {"type":"desk","r":0,"c":0},
+    {"type":"sofa","r":0,"c":3,"w":2},
+    {"type":"table","r":1,"c":2},
+    {"type":"fridge","r":2,"c":1},
+    {"type":"piano","r":2,"c":4},
+    {"type":"cushion","r":3,"c":3},
+    {"type":"plant","r":4,"c":2},
+    {"type":"chair","r":4,"c":3}
+  ],
+  "people": [
+    {"id":"C","name":"Chantal","gender":"f","look":{"skin":4,"hair":0,"hairColor":3,"accessory":"none","bg":6},"clues":[{"t":"on","obj":"cushion"}]},
+    {"id":"A","name":"Adèle","gender":"f","look":{"skin":1,"hair":3,"hairColor":5,"accessory":"earrings","bg":0},"clues":[{"t":"room","room":"c"}]},
+    {"id":"D","name":"Djibril","gender":"m","look":{"skin":0,"hair":13,"hairColor":0,"accessory":"bow","bg":7},"clues":[{"t":"sameCol","obj":"fridge"}]},
+    {"id":"N","name":"Nour","gender":"f","look":{"skin":5,"hair":2,"hairColor":7,"accessory":"glasses","bg":4},"clues":[{"t":"on","obj":"sofa"}]},
+    {"id":"S","name":"Stanislas","gender":"m","look":{"skin":2,"hair":11,"hairColor":6,"accessory":"beard","bg":3},"clues":[],"victim":true}
+  ],
+  "solution": {"N":[0,4],"D":[1,1],"S":[2,2],"C":[3,3],"A":[4,0]}
+}

@@ -1,0 +1,39 @@
+{
+  "id": "jour-2027-01-17",
+  "date": "2027-01-17",
+  "title": "L'abbaye",
+  "difficulty": 2,
+  "size": 6,
+  "twist": {"weapon":true},
+  "ambience": "wind",
+  "intro": "Guillaume, qui copiait un vieux manuscrit, a laissé une phrase en suspens. Parmi les cinq pensionnaires, un seul aura vraiment besoin de se confesser.",
+  "rooms": [
+    {"key":"a","name":"Réfectoire","g":"m","floor":"tile"},
+    {"key":"b","name":"Cloître","g":"m","floor":"grass"},
+    {"key":"c","name":"Scriptorium","g":"m","floor":"parquet"},
+    {"key":"d","name":"Porche","g":"m","floor":"cobble"},
+    {"key":"e","name":"Chapelle","g":"f","floor":"marble"},
+    {"key":"f","name":"Cellier","g":"m","floor":"stone"}
+  ],
+  "roomMap": ["ddffbb","ddffbb","dfffbb","dccccb","daaeee","aaaaee"],
+  "objects": [
+    {"type":"statue","r":0,"c":0},
+    {"type":"stool","r":0,"c":3},
+    {"type":"bush","r":0,"c":4},
+    {"type":"barrel","r":2,"c":2},
+    {"type":"well","r":2,"c":4},
+    {"type":"lamp","r":3,"c":0},
+    {"type":"shelf","r":3,"c":1},
+    {"type":"chair","r":5,"c":2},
+    {"type":"bench","r":5,"c":4,"w":2}
+  ],
+  "people": [
+    {"id":"E","name":"Edwige","gender":"f","look":{"skin":0,"hair":3,"hairColor":2,"accessory":"beret","bg":3},"clues":[{"t":"on","obj":"bench"}]},
+    {"id":"G","name":"Guillaume","gender":"m","look":{"skin":4,"hair":7,"hairColor":5,"accessory":"moustache","bg":6},"clues":[],"victim":true},
+    {"id":"C","name":"Carlos","gender":"m","look":{"skin":5,"hair":6,"hairColor":3,"accessory":"scarf","bg":4},"clues":[{"t":"room","room":"a"},{"t":"sameCol","obj":"barrel"}]},
+    {"id":"N","name":"Nicolas","gender":"m","look":{"skin":3,"hair":11,"hairColor":0,"accessory":"none","bg":2},"clues":[{"t":"dir","dir":"E","of":{"who":"E"}}]},
+    {"id":"P","name":"Paloma","gender":"f","look":{"skin":2,"hair":0,"hairColor":4,"accessory":"glasses","bg":1},"clues":[{"t":"alone","not":true},{"t":"beside","obj":"barrel"}]},
+    {"id":"H","name":"Hanaé","gender":"f","look":{"skin":1,"hair":12,"hairColor":1,"accessory":"earrings","bg":0},"clues":[{"t":"room","room":"d"}]}
+  ],
+  "solution": {"G":[0,3],"H":[1,0],"P":[2,1],"N":[3,5],"C":[4,2],"E":[5,4]}
+}

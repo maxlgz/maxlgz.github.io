@@ -1,0 +1,44 @@
+{
+  "id": "jour-2027-03-27",
+  "date": "2027-03-27",
+  "title": "Le jardin japonais",
+  "difficulty": 3,
+  "size": 7,
+  "ambience": "birds",
+  "intro": "Yves, qui taillait les pins au ciseau depuis trente ans, a fait son dernier tour de jardin. Six promeneurs flânaient encore à la fermeture des grilles.",
+  "rooms": [
+    {"key":"a","name":"Galerie","g":"f","floor":"wood"},
+    {"key":"b","name":"Sentier","g":"m","floor":"stone"},
+    {"key":"c","name":"Remise","g":"f","floor":"dirt"},
+    {"key":"d","name":"Jardin sec","g":"m","floor":"gravel"},
+    {"key":"e","name":"Mousses","g":"p","floor":"grass"},
+    {"key":"f","name":"Pavillon","g":"m","floor":"tatami"}
+  ],
+  "roomMap": ["dddbfff","bdbbfff","bdbccff","bbbcccc","aaacccc","eaacccc","eeaaccc"],
+  "objects": [
+    {"type":"statue","r":0,"c":2},
+    {"type":"rug","r":0,"c":5,"w":2},
+    {"type":"rock","r":1,"c":1},
+    {"type":"tree","r":2,"c":0},
+    {"type":"ladder","r":2,"c":4},
+    {"type":"cushion","r":2,"c":5},
+    {"type":"lamp","r":3,"c":0},
+    {"type":"crate","r":3,"c":4},
+    {"type":"bench","r":4,"c":0,"w":2},
+    {"type":"rug","r":4,"c":2},
+    {"type":"stool","r":4,"c":3},
+    {"type":"shelf","r":4,"c":6},
+    {"type":"tree","r":5,"c":0},
+    {"type":"rock","r":6,"c":0}
+  ],
+  "people": [
+    {"id":"K","name":"Kamel","gender":"m","look":{"skin":5,"hair":5,"hairColor":6,"accessory":"moustache","bg":2},"clues":[{"t":"dir","dir":"N","of":{"who":"H"},"exact":2}]},
+    {"id":"A","name":"Alban","gender":"m","look":{"skin":0,"hair":4,"hairColor":0,"accessory":"hat","bg":6},"clues":[{"t":"on","obj":"rug"}]},
+    {"id":"Y","name":"Yves","gender":"m","look":{"skin":1,"hair":11,"hairColor":1,"accessory":"beret","bg":5},"clues":[],"victim":true},
+    {"id":"V","name":"Valentine","gender":"f","look":{"skin":3,"hair":12,"hairColor":5,"accessory":"cap","bg":4},"clues":[{"t":"sameCol","obj":"ladder"}]},
+    {"id":"B","name":"Béatrice","gender":"f","look":{"skin":4,"hair":13,"hairColor":2,"accessory":"scarf","bg":3},"clues":[{"t":"room","room":"b"}]},
+    {"id":"H","name":"Hugo","gender":"m","look":{"skin":0,"hair":6,"hairColor":7,"accessory":"beard","bg":1},"clues":[{"t":"sameCol","obj":"cushion"}]},
+    {"id":"F","name":"France","gender":"f","look":{"skin":2,"hair":3,"hairColor":4,"accessory":"earrings","bg":0},"clues":[{"t":"with","who":"K"},{"t":"sameCol","obj":"rug"}]}
+  ],
+  "solution": {"A":[0,6],"V":[1,4],"Y":[2,3],"B":[3,1],"K":[4,0],"F":[5,2],"H":[6,5]}
+}

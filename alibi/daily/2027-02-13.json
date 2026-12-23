@@ -1,0 +1,43 @@
+{
+  "id": "jour-2027-02-13",
+  "date": "2027-02-13",
+  "title": "Les thermes",
+  "difficulty": 3,
+  "size": 7,
+  "ambience": "pool",
+  "intro": "Ludivine, curiste de longue date, n'est pas allée au bout de son dernier soin. Sous les peignoirs, six suspects, et un seul qui transpire vraiment.",
+  "rooms": [
+    {"key":"a","name":"Bain chaud","g":"m","floor":"water"},
+    {"key":"b","name":"Solarium","g":"m","floor":"deck"},
+    {"key":"c","name":"Salon","g":"m","floor":"parquet"},
+    {"key":"d","name":"Vestiaire","g":"m","floor":"tile"},
+    {"key":"e","name":"Atrium","g":"m","floor":"marble"},
+    {"key":"f","name":"Bain froid","g":"m","floor":"ice"},
+    {"key":"g","name":"Hammam","g":"m","floor":"wood"}
+  ],
+  "roomMap": ["bbffffa","bbffaaa","effaaaa","eefaaag","eeddddg","ccdddgg","cccdddd"],
+  "objects": [
+    {"type":"bathtub","r":0,"c":3,"w":2},
+    {"type":"bathtub","r":0,"c":6},
+    {"type":"deckchair","r":1,"c":1},
+    {"type":"rock","r":1,"c":2},
+    {"type":"pillar","r":1,"c":5},
+    {"type":"fountain","r":3,"c":0},
+    {"type":"fountain","r":3,"c":2},
+    {"type":"buoy","r":3,"c":4},
+    {"type":"sink","r":4,"c":2},
+    {"type":"towel","r":4,"c":6,"h":2},
+    {"type":"shelf","r":5,"c":0},
+    {"type":"stool","r":5,"c":2}
+  ],
+  "people": [
+    {"id":"G","name":"Grégoire","gender":"m","look":{"skin":2,"hair":5,"hairColor":7,"accessory":"scarf","bg":5},"clues":[{"t":"dir","dir":"N","of":{"who":"I"},"exact":2},{"t":"on","obj":"deckchair"}]},
+    {"id":"O","name":"Osman","gender":"m","look":{"skin":1,"hair":8,"hairColor":5,"accessory":"moustache","bg":2},"clues":[{"t":"dir","dir":"S","of":{"who":"G"},"exact":3}]},
+    {"id":"I","name":"Ismaël","gender":"m","look":{"skin":0,"hair":4,"hairColor":4,"accessory":"none","bg":1},"clues":[{"t":"sameCol","obj":"pillar"}]},
+    {"id":"P","name":"Perrine","gender":"f","look":{"skin":3,"hair":12,"hairColor":2,"accessory":"hat","bg":7},"clues":[{"t":"alone"}]},
+    {"id":"L","name":"Ludivine","gender":"f","look":{"skin":3,"hair":3,"hairColor":0,"accessory":"bandana","bg":0},"clues":[],"victim":true},
+    {"id":"A","name":"Achille","gender":"m","look":{"skin":5,"hair":1,"hairColor":3,"accessory":"headphones","bg":6},"clues":[{"t":"on","obj":"towel"}]},
+    {"id":"M","name":"Margaux","gender":"f","look":{"skin":4,"hair":0,"hairColor":1,"accessory":"earrings","bg":3},"clues":[{"t":"beside","obj":"buoy"}]}
+  ],
+  "solution": {"L":[0,0],"G":[1,1],"M":[2,4],"I":[3,5],"O":[4,3],"A":[5,6],"P":[6,2]}
+}

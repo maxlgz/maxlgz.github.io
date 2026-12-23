@@ -1,0 +1,39 @@
+{
+  "id": "jour-2027-04-01",
+  "date": "2027-04-01",
+  "title": "Le studio de radio",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "music",
+  "intro": "Véra, la voix préférée des insomniaques, s'est tue pour de bon entre deux disques. Cinq personnes se trouvaient dans le studio quand le voyant rouge s'est allumé.",
+  "rooms": [
+    {"key":"a","name":"Cafétéria","g":"f","floor":"checker"},
+    {"key":"b","name":"Régie","g":"f","floor":"metal"},
+    {"key":"c","name":"Toit","g":"m","floor":"gravel"},
+    {"key":"d","name":"Accueil","g":"m","floor":"marble"},
+    {"key":"e","name":"Plateau","g":"m","floor":"carpet"}
+  ],
+  "roomMap": ["eebbba","eeccaa","eeccaa","edcdaa","ddddda","dddddd"],
+  "objects": [
+    {"type":"stage","r":0,"c":0,"h":3},
+    {"type":"console","r":0,"c":3,"w":2},
+    {"type":"fridge","r":0,"c":5},
+    {"type":"deckchair","r":1,"c":2},
+    {"type":"table","r":1,"c":5},
+    {"type":"plant","r":3,"c":1},
+    {"type":"plant","r":3,"c":2},
+    {"type":"armchair","r":3,"c":3},
+    {"type":"sofa","r":4,"c":1,"w":2},
+    {"type":"counter","r":4,"c":4},
+    {"type":"vending","r":4,"c":5}
+  ],
+  "people": [
+    {"id":"V","name":"Véra","gender":"f","look":{"skin":5,"hair":10,"hairColor":3,"accessory":"cap","bg":0},"clues":[],"victim":true},
+    {"id":"H","name":"Hanaé","gender":"f","look":{"skin":1,"hair":6,"hairColor":2,"accessory":"none","bg":1},"clues":[{"t":"on","obj":"deckchair"}]},
+    {"id":"J","name":"Justine","gender":"f","look":{"skin":0,"hair":12,"hairColor":0,"accessory":"headphones","bg":7},"clues":[{"t":"beside","obj":"vending"}]},
+    {"id":"P","name":"Patrice","gender":"m","look":{"skin":2,"hair":5,"hairColor":5,"accessory":"scarf","bg":6},"clues":[{"t":"on","obj":"stage"}]},
+    {"id":"Q","name":"Quentin","gender":"m","look":{"skin":3,"hair":13,"hairColor":4,"accessory":"bandana","bg":3},"clues":[{"t":"with","who":"J"}]},
+    {"id":"C","name":"Cédric","gender":"m","look":{"skin":4,"hair":8,"hairColor":1,"accessory":"beard","bg":2},"clues":[{"t":"sees","obj":"armchair"},{"t":"beside","obj":"sofa","not":true}]}
+  ],
+  "solution": {"P":[0,0],"H":[1,2],"Q":[2,4],"J":[3,5],"V":[4,1],"C":[5,3]}
+}

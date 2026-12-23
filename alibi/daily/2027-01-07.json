@@ -1,0 +1,37 @@
+{
+  "id": "jour-2027-01-07",
+  "date": "2027-01-07",
+  "title": "Le plateau télé",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "hall",
+  "intro": "Le public applaudissait encore sur commande quand on a trouvé Éliott. Cinq membres de l'équipe étaient sur le plateau.",
+  "rooms": [
+    {"key":"a","name":"Cuisine","g":"f","floor":"checker"},
+    {"key":"b","name":"Quai","g":"m","floor":"cobble"},
+    {"key":"c","name":"Gradins","g":"p","floor":"metal"},
+    {"key":"d","name":"Loges","g":"p","floor":"carpet"}
+  ],
+  "roomMap": ["cbbbbb","cccbdd","cccccd","ccccca","ccaaaa","aaaaaa"],
+  "objects": [
+    {"type":"car","r":0,"c":3,"w":2},
+    {"type":"trolley","r":0,"c":5},
+    {"type":"crate","r":1,"c":3},
+    {"type":"rug","r":1,"c":4,"w":2},
+    {"type":"ladder","r":2,"c":4},
+    {"type":"seat","r":3,"c":4},
+    {"type":"stove","r":3,"c":5},
+    {"type":"counter","r":4,"c":3},
+    {"type":"fridge","r":5,"c":0},
+    {"type":"stool","r":5,"c":3}
+  ],
+  "people": [
+    {"id":"J","name":"Julien","gender":"m","look":{"skin":3,"hair":13,"hairColor":3,"accessory":"glasses","bg":5},"clues":[{"t":"on","obj":"seat"}]},
+    {"id":"S","name":"Simone","gender":"f","look":{"skin":2,"hair":5,"hairColor":7,"accessory":"scarf","bg":7},"clues":[{"t":"sameCol","obj":"car"}]},
+    {"id":"O","name":"Ousmane","gender":"m","look":{"skin":1,"hair":8,"hairColor":1,"accessory":"headphones","bg":4},"clues":[{"t":"dir","dir":"S","of":{"obj":"rug"},"exact":1}]},
+    {"id":"E","name":"Éliott","gender":"m","look":{"skin":5,"hair":4,"hairColor":4,"accessory":"moustache","bg":1},"clues":[],"victim":true},
+    {"id":"B","name":"Blanche","gender":"f","look":{"skin":4,"hair":10,"hairColor":5,"accessory":"none","bg":0},"clues":[{"t":"alone"}]},
+    {"id":"C","name":"Coralie","gender":"f","look":{"skin":0,"hair":3,"hairColor":0,"accessory":"cap","bg":2},"clues":[{"t":"room","room":"b"}]}
+  ],
+  "solution": {"C":[0,1],"B":[1,5],"O":[2,0],"J":[3,4],"E":[4,2],"S":[5,3]}
+}

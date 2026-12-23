@@ -1,0 +1,35 @@
+{
+  "id": "jour-2027-03-31",
+  "date": "2027-03-31",
+  "title": "La salle d'escalade",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "hall",
+  "intro": "Tous les nœuds étaient bien faits, ce qui rend la fin d'Urbain très suspecte. Cinq grimpeurs avaient encore de la magnésie sur les mains.",
+  "rooms": [
+    {"key":"a","name":"Studio","g":"m","floor":"parquet"},
+    {"key":"b","name":"Arène","g":"f","floor":"tatami"},
+    {"key":"c","name":"Mezzanine","g":"f","floor":"metal"},
+    {"key":"d","name":"Accueil","g":"m","floor":"wood"}
+  ],
+  "roomMap": ["dddcca","bbccaa","bbccaa","bbccaa","bccaaa","bccaaa"],
+  "objects": [
+    {"type":"sofa","r":0,"c":0,"w":2},
+    {"type":"rock","r":1,"c":0},
+    {"type":"hammock","r":1,"c":2},
+    {"type":"cushion","r":2,"c":1},
+    {"type":"table","r":3,"c":3},
+    {"type":"plant","r":3,"c":5},
+    {"type":"rug","r":4,"c":4,"h":2},
+    {"type":"rug","r":5,"c":0}
+  ],
+  "people": [
+    {"id":"B","name":"Blanche","gender":"f","look":{"skin":0,"hair":5,"hairColor":0,"accessory":"scarf","bg":0},"clues":[{"t":"on","obj":"rug"}]},
+    {"id":"U","name":"Urbain","gender":"m","look":{"skin":4,"hair":11,"hairColor":5,"accessory":"moustache","bg":1},"clues":[],"victim":true},
+    {"id":"Z","name":"Zita","gender":"f","look":{"skin":1,"hair":13,"hairColor":6,"accessory":"cap","bg":2},"clues":[{"t":"beside","obj":"table"}]},
+    {"id":"A","name":"Ali","gender":"m","look":{"skin":5,"hair":6,"hairColor":4,"accessory":"none","bg":6},"clues":[{"t":"sameRow","obj":"rock"}]},
+    {"id":"L","name":"Léon","gender":"m","look":{"skin":3,"hair":7,"hairColor":2,"accessory":"helmet","bg":3},"clues":[{"t":"with","who":"Z"},{"t":"dir","dir":"E","of":{"obj":"table"}}]},
+    {"id":"I","name":"Imane","gender":"f","look":{"skin":2,"hair":0,"hairColor":7,"accessory":"bandana","bg":7},"clues":[{"t":"with","who":"B"}]}
+  ],
+  "solution": {"L":[0,4],"A":[1,5],"I":[2,1],"Z":[3,2],"U":[4,3],"B":[5,0]}
+}

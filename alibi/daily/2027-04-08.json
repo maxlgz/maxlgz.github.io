@@ -1,0 +1,37 @@
+{
+  "id": "jour-2027-04-08",
+  "date": "2027-04-08",
+  "title": "La clinique véto",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "rooms",
+  "intro": "Le perroquet de la salle d'attente répète le nom d'Eugène, et rien d'autre. Cinq personnes, maîtres et soigneurs mêlés, étaient dans les murs.",
+  "rooms": [
+    {"key":"a","name":"Cabinet","g":"m","floor":"tile"},
+    {"key":"b","name":"Cafétéria","g":"f","floor":"parquet"},
+    {"key":"c","name":"Pharmacie","g":"f","floor":"marble"},
+    {"key":"d","name":"Accueil","g":"m","floor":"wood"}
+  ],
+  "roomMap": ["bbcccc","bbcccc","bbacdd","bbaaad","bbaaad","bbaaad"],
+  "objects": [
+    {"type":"vending","r":0,"c":1},
+    {"type":"fridge","r":0,"c":3},
+    {"type":"tv","r":1,"c":1},
+    {"type":"shelf","r":1,"c":3},
+    {"type":"stool","r":2,"c":3},
+    {"type":"sofa","r":3,"c":0,"h":2},
+    {"type":"stool","r":3,"c":2},
+    {"type":"stretcher","r":3,"c":4},
+    {"type":"plant","r":3,"c":5},
+    {"type":"sink","r":4,"c":2}
+  ],
+  "people": [
+    {"id":"W","name":"Winnie","gender":"f","look":{"skin":3,"hair":9,"hairColor":4,"accessory":"beret","bg":0},"clues":[{"t":"on","obj":"sofa"},{"t":"dir","dir":"S","of":{"obj":"fridge"},"exact":3}]},
+    {"id":"M","name":"Mireille","gender":"f","look":{"skin":1,"hair":10,"hairColor":7,"accessory":"hat","bg":4},"clues":[{"t":"on","obj":"stool"}]},
+    {"id":"E","name":"Eugène","gender":"m","look":{"skin":4,"hair":7,"hairColor":6,"accessory":"none","bg":7},"clues":[],"victim":true},
+    {"id":"A","name":"Arthur","gender":"m","look":{"skin":5,"hair":5,"hairColor":3,"accessory":"cap","bg":3},"clues":[{"t":"room","room":"a"}]},
+    {"id":"C","name":"Cédric","gender":"m","look":{"skin":0,"hair":8,"hairColor":5,"accessory":"headphones","bg":5},"clues":[{"t":"sees","obj":"shelf"}]},
+    {"id":"Y","name":"Yvette","gender":"f","look":{"skin":2,"hair":0,"hairColor":2,"accessory":"glasses","bg":2},"clues":[{"t":"sameCol","obj":"stretcher"}]}
+  ],
+  "solution": {"Y":[0,4],"C":[1,5],"M":[2,3],"W":[3,0],"E":[4,1],"A":[5,2]}
+}

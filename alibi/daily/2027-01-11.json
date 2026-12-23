@@ -1,0 +1,33 @@
+{
+  "id": "jour-2027-01-11",
+  "date": "2027-01-11",
+  "title": "La bibliothèque",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "rooms",
+  "intro": "Il manque une page à un manuscrit rare, et Raoul à la bibliothèque. Quatre lecteurs n'avaient pas entendu l'annonce de fermeture.",
+  "rooms": [
+    {"key":"a","name":"Accueil","g":"m","floor":"marble"},
+    {"key":"b","name":"Cartothèque","g":"f","floor":"tile"},
+    {"key":"c","name":"Grande salle","g":"f","floor":"parquet"},
+    {"key":"d","name":"Rotonde","g":"f","floor":"checker"}
+  ],
+  "roomMap": ["bbddd","bbddd","aaacc","aaacc","aaccc"],
+  "objects": [
+    {"type":"chair","r":0,"c":0},
+    {"type":"globe","r":0,"c":1},
+    {"type":"sofa","r":0,"c":3,"h":2},
+    {"type":"desk","r":2,"c":1},
+    {"type":"trolley","r":3,"c":0},
+    {"type":"stool","r":3,"c":1},
+    {"type":"table","r":3,"c":3}
+  ],
+  "people": [
+    {"id":"N","name":"Nadia","gender":"f","look":{"skin":1,"hair":6,"hairColor":2,"accessory":"cap","bg":0},"clues":[{"t":"on","obj":"sofa"}]},
+    {"id":"M","name":"Mina","gender":"f","look":{"skin":5,"hair":5,"hairColor":1,"accessory":"bow","bg":4},"clues":[{"t":"alone"}]},
+    {"id":"R","name":"Raoul","gender":"m","look":{"skin":0,"hair":7,"hairColor":0,"accessory":"glasses","bg":1},"clues":[],"victim":true},
+    {"id":"J","name":"Joséphine","gender":"f","look":{"skin":2,"hair":4,"hairColor":5,"accessory":"headphones","bg":5},"clues":[{"t":"beside","obj":"chair"}]},
+    {"id":"S","name":"Sacha","gender":"m","look":{"skin":3,"hair":8,"hairColor":6,"accessory":"none","bg":2},"clues":[{"t":"room","room":"c"},{"t":"sameRow","obj":"desk"}]}
+  ],
+  "solution": {"N":[0,3],"J":[1,0],"S":[2,4],"M":[3,1],"R":[4,2]}
+}

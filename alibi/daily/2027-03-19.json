@@ -1,0 +1,43 @@
+{
+  "id": "jour-2027-03-19",
+  "date": "2027-03-19",
+  "title": "La scierie",
+  "difficulty": 2,
+  "rows": 6,
+  "cols": 8,
+  "ambience": "birds",
+  "intro": "Louise savait donner l'âge d'un arbre au premier coup d'œil ; le sien s'arrête là. Cinq ouvriers et clients étaient sur place.",
+  "rooms": [
+    {"key":"a","name":"Lisière","g":"f","floor":"grass"},
+    {"key":"b","name":"Parc à bois","g":"m","floor":"dirt"},
+    {"key":"c","name":"Séchoir","g":"m","floor":"wood"},
+    {"key":"d","name":"Menuiserie","g":"f","floor":"parquet"},
+    {"key":"e","name":"Parking","g":"m","floor":"gravel"}
+  ],
+  "roomMap": ["ddddaacc","dbddaacc","bbbaaeec","bbaaeeec","bbaeeeec","bbbeeeee"],
+  "objects": [
+    {"type":"stool","r":0,"c":1},
+    {"type":"bench","r":0,"c":2,"h":2},
+    {"type":"bush","r":0,"c":5},
+    {"type":"chair","r":0,"c":7},
+    {"type":"hammock","r":1,"c":4},
+    {"type":"rock","r":1,"c":5},
+    {"type":"ladder","r":1,"c":6},
+    {"type":"crate","r":2,"c":0},
+    {"type":"trolley","r":3,"c":4},
+    {"type":"tree","r":4,"c":0},
+    {"type":"bike","r":4,"c":5},
+    {"type":"shelf","r":4,"c":7},
+    {"type":"tractor","r":5,"c":0,"w":2},
+    {"type":"car","r":5,"c":4,"w":2}
+  ],
+  "people": [
+    {"id":"A","name":"Aïcha","gender":"f","look":{"skin":5,"hair":5,"hairColor":1,"accessory":"helmet","bg":3},"clues":[{"t":"alone"}]},
+    {"id":"L","name":"Louise","gender":"f","look":{"skin":2,"hair":12,"hairColor":0,"accessory":"beret","bg":7},"clues":[],"victim":true},
+    {"id":"C","name":"Clovis","gender":"m","look":{"skin":4,"hair":4,"hairColor":6,"accessory":"moustache","bg":1},"clues":[{"t":"on","obj":"car"},{"t":"dir","dir":"W","of":{"who":"F"},"exact":2}]},
+    {"id":"M","name":"Milo","gender":"m","look":{"skin":0,"hair":7,"hairColor":2,"accessory":"none","bg":6},"clues":[{"t":"dir","dir":"N","of":{"obj":"car"},"exact":2},{"t":"room","room":"b"}]},
+    {"id":"F","name":"Florent","gender":"m","look":{"skin":3,"hair":0,"hairColor":4,"accessory":"cap","bg":0},"clues":[{"t":"room","room":"e"}]},
+    {"id":"V","name":"Viviane","gender":"f","look":{"skin":1,"hair":3,"hairColor":3,"accessory":"headphones","bg":4},"clues":[{"t":"on","obj":"stool"},{"t":"alone"}]}
+  ],
+  "solution": {"V":[0,1],"A":[1,7],"L":[2,2],"M":[3,0],"F":[4,6],"C":[5,4]}
+}

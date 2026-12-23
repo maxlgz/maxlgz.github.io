@@ -1,0 +1,40 @@
+{
+  "id": "jour-2027-04-16",
+  "date": "2027-04-16",
+  "title": "Le bivouac",
+  "difficulty": 2,
+  "rows": 5,
+  "cols": 8,
+  "ambience": "fire",
+  "intro": "Ismaël, guide de la vallée, connaissait tous les sentiers sauf celui-là. Quatre randonneurs partageaient le campement.",
+  "rooms": [
+    {"key":"a","name":"Clairière","g":"f","floor":"grass"},
+    {"key":"b","name":"Sommet","g":"m","floor":"stone"},
+    {"key":"c","name":"Éboulis","g":"p","floor":"gravel"},
+    {"key":"d","name":"Névé","g":"m","floor":"snow"},
+    {"key":"e","name":"Cabanon","g":"m","floor":"wood"},
+    {"key":"f","name":"Berge","g":"f","floor":"sand"}
+  ],
+  "roomMap": ["cffbbaaa","ccfbbaaa","cffddaea","cfdddaea","dddddaee"],
+  "objects": [
+    {"type":"crate","r":0,"c":1},
+    {"type":"rock","r":0,"c":2},
+    {"type":"rock","r":1,"c":0},
+    {"type":"towel","r":1,"c":2},
+    {"type":"telescope","r":1,"c":4},
+    {"type":"snowman","r":2,"c":3},
+    {"type":"tent","r":2,"c":5},
+    {"type":"bunk","r":2,"c":6,"h":2},
+    {"type":"bench","r":2,"c":7,"h":2},
+    {"type":"tree","r":3,"c":5},
+    {"type":"campfire","r":4,"c":5}
+  ],
+  "people": [
+    {"id":"H","name":"Hamza","gender":"m","look":{"skin":2,"hair":0,"hairColor":5,"accessory":"bow","bg":6},"clues":[{"t":"room","room":"b","not":true},{"t":"alone"}]},
+    {"id":"C","name":"Côme","gender":"m","look":{"skin":5,"hair":1,"hairColor":4,"accessory":"scarf","bg":2},"clues":[{"t":"alone"},{"t":"on","obj":"bench"}]},
+    {"id":"J","name":"Julie","gender":"f","look":{"skin":1,"hair":8,"hairColor":1,"accessory":"bandana","bg":5},"clues":[{"t":"sameRow","obj":"tree"}]},
+    {"id":"I","name":"Ismaël","gender":"m","look":{"skin":4,"hair":4,"hairColor":6,"accessory":"cap","bg":1},"clues":[],"victim":true},
+    {"id":"D","name":"Daphné","gender":"f","look":{"skin":3,"hair":3,"hairColor":0,"accessory":"hat","bg":7},"clues":[{"t":"room","room":"e"}]}
+  ],
+  "solution": {"H":[0,0],"I":[1,2],"C":[2,7],"J":[3,1],"D":[4,6]}
+}

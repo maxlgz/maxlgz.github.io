@@ -1,0 +1,33 @@
+{
+  "id": "jour-2027-02-22",
+  "date": "2027-02-22",
+  "title": "L'abbaye",
+  "difficulty": 1,
+  "size": 5,
+  "ambience": "wind",
+  "intro": "La cloche des vêpres a sonné dans le vide : Urbain n'a pas tiré la corde. Parmi les quatre pensionnaires, un seul aura vraiment besoin de se confesser.",
+  "rooms": [
+    {"key":"a","name":"Scriptorium","g":"m","floor":"parquet"},
+    {"key":"b","name":"Jardin clos","g":"m","floor":"dirt"},
+    {"key":"c","name":"Cloître","g":"m","floor":"grass"},
+    {"key":"d","name":"Porche","g":"m","floor":"cobble"}
+  ],
+  "roomMap": ["ddccc","ddbcc","ddbbb","ddbaa","daaaa"],
+  "objects": [
+    {"type":"bench","r":0,"c":2,"w":2},
+    {"type":"well","r":1,"c":4},
+    {"type":"lamp","r":2,"c":1},
+    {"type":"well","r":2,"c":4},
+    {"type":"statue","r":3,"c":1},
+    {"type":"stool","r":4,"c":1},
+    {"type":"shelf","r":4,"c":2}
+  ],
+  "people": [
+    {"id":"P","name":"Paloma","gender":"f","look":{"skin":1,"hair":10,"hairColor":6,"accessory":"none","bg":3},"clues":[{"t":"on","obj":"bench"}]},
+    {"id":"A","name":"Alban","gender":"m","look":{"skin":2,"hair":4,"hairColor":1,"accessory":"scarf","bg":5},"clues":[{"t":"room","room":"b"},{"t":"beside","obj":"well"}]},
+    {"id":"B","name":"Bastien","gender":"m","look":{"skin":5,"hair":5,"hairColor":0,"accessory":"beard","bg":1},"clues":[{"t":"alone"}]},
+    {"id":"U","name":"Urbain","gender":"m","look":{"skin":0,"hair":1,"hairColor":7,"accessory":"cap","bg":4},"clues":[],"victim":true},
+    {"id":"T","name":"Thérèse","gender":"f","look":{"skin":4,"hair":3,"hairColor":2,"accessory":"glasses","bg":2},"clues":[{"t":"room","room":"a"},{"t":"sameCol","obj":"statue"}]}
+  ],
+  "solution": {"P":[0,2],"B":[1,0],"A":[2,3],"U":[3,4],"T":[4,1]}
+}

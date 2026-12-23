@@ -1,0 +1,45 @@
+{
+  "id": "jour-2027-04-17",
+  "date": "2027-04-17",
+  "title": "Le plateau télé",
+  "difficulty": 3,
+  "size": 7,
+  "ambience": "hall",
+  "intro": "Noé, animateur vedette du jeu de midi, a perdu la dernière manche. Six membres de l'équipe étaient sur le plateau.",
+  "rooms": [
+    {"key":"a","name":"Décor","g":"m","floor":"parquet"},
+    {"key":"b","name":"Cabine","g":"f","floor":"tile"},
+    {"key":"c","name":"Gradins","g":"p","floor":"metal"},
+    {"key":"d","name":"Loges","g":"p","floor":"carpet"},
+    {"key":"e","name":"Quai","g":"m","floor":"cobble"},
+    {"key":"f","name":"Cuisine","g":"f","floor":"checker"},
+    {"key":"g","name":"Régie","g":"f","floor":"concrete"}
+  ],
+  "roomMap": ["gggcfff","gggcfff","ggcceee","gddcdee","dddddee","daaaaee","daabbbb"],
+  "objects": [
+    {"type":"stool","r":0,"c":1},
+    {"type":"tv","r":1,"c":0},
+    {"type":"console","r":1,"c":1},
+    {"type":"stove","r":1,"c":4},
+    {"type":"stool","r":1,"c":6},
+    {"type":"seat","r":2,"c":3},
+    {"type":"car","r":2,"c":5,"w":2},
+    {"type":"vending","r":4,"c":0},
+    {"type":"wardrobe","r":4,"c":2},
+    {"type":"plant","r":5,"c":2},
+    {"type":"sofa","r":5,"c":3,"w":2},
+    {"type":"trolley","r":5,"c":6},
+    {"type":"wardrobe","r":6,"c":3},
+    {"type":"sink","r":6,"c":5}
+  ],
+  "people": [
+    {"id":"T","name":"Thibault","gender":"m","look":{"skin":1,"hair":8,"hairColor":3,"accessory":"cap","bg":1},"clues":[{"t":"on","obj":"car"}]},
+    {"id":"P","name":"Pablo","gender":"m","look":{"skin":2,"hair":0,"hairColor":7,"accessory":"moustache","bg":2},"clues":[{"t":"dir","dir":"S","of":{"who":"M"},"exact":3}]},
+    {"id":"S","name":"Simone","gender":"f","look":{"skin":2,"hair":6,"hairColor":5,"accessory":"headphones","bg":6},"clues":[{"t":"room","room":"g"}]},
+    {"id":"M","name":"Manon","gender":"f","look":{"skin":5,"hair":2,"hairColor":1,"accessory":"none","bg":0},"clues":[{"t":"with","who":"S"}]},
+    {"id":"A","name":"Anatole","gender":"m","look":{"skin":0,"hair":7,"hairColor":6,"accessory":"bandana","bg":7},"clues":[{"t":"beside","obj":"plant","not":true}]},
+    {"id":"L","name":"Leïla","gender":"f","look":{"skin":4,"hair":4,"hairColor":2,"accessory":"glasses","bg":3},"clues":[{"t":"dir","dir":"E","of":{"obj":"tv"},"exact":2}]},
+    {"id":"N","name":"Noé","gender":"m","look":{"skin":3,"hair":5,"hairColor":4,"accessory":"beard","bg":5},"clues":[],"victim":true}
+  ],
+  "solution": {"S":[0,1],"L":[1,2],"T":[2,6],"M":[3,0],"A":[4,3],"N":[5,5],"P":[6,4]}
+}

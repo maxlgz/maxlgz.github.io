@@ -12,6 +12,9 @@ import { play, setEnabled as setSoundEnabled } from './sound.js';
 import { setEnabled as setAmbienceEnabled } from './ambience.js';
 import { GUIDE_LEVEL } from './guide-level.js';
 import { createGuide } from './guide.js';
+import {
+  today, isDateKey, loadDaily, latestDate, recordDaily, mountDailyCard, mountArchive,
+} from './daily.js';
 
 const app = document.getElementById('app');
 const DIFFS = [
@@ -286,7 +289,7 @@ function setHomeView(v) {
   const el = document.querySelector('.home');
   if (!el || el.dataset.homeView === v) return;
   // Ancre : premier repère visible, pour garder la position dans la page.
-  const anchor = [...el.querySelectorAll('.section-head, .level-card, .custom-item')].find((n) => n.getBoundingClientRect().bottom > 8);
+  const anchor = [...el.querySelectorAll('.daily-card, .section-head, .level-card, .custom-item')].find((n) => n.getBoundingClientRect().bottom > 8);
   const before = anchor ? anchor.getBoundingClientRect().top : 0;
   el.dataset.homeView = v;
   saveSettings({ homeView: v });
@@ -417,6 +420,7 @@ function renderHome() {
         <button type="button" class="btn" data-act="home-settings" aria-haspopup="dialog">${ICONS.gear} Réglages</button>
       </div>
     </header>
+    <section class="home-section daily" data-tone="sky" data-daily aria-labelledby="h-daily"></section>
     ${filterNote}
     ${sections || specialHTML ? `${sections}${specialHTML}` : '<p class="empty-note">Aucun niveau officiel disponible.</p>'}
     <section class="home-section" aria-labelledby="h-perso">
@@ -453,13 +457,53 @@ function renderHome() {
       renderHome();
     }
   });
-  current = { destroy() {} };
+  current = mountDailyCard(el.querySelector('[data-daily]'), { thumbHTML, sizeLabel, twistBadges });
   maybeFirstTutorial();
 }
 
-function renderNotice(title, text) {
+function renderNotice(title, text, extra = null) {
   unmount();
-  app.innerHTML = `<div class="notice"><h1>${esc(title)}</h1><p>${esc(text)}</p><a class="btn btn--primary" href="#/">Retour à l’accueil</a></div>`;
+  app.innerHTML = `<div class="notice"><h1>${esc(title)}</h1><p>${esc(text)}</p>${extra ? `<p><a class="btn btn--accent" href="${esc(extra.href)}">${esc(extra.label)}</a></p>` : ''}<a class="btn btn--primary" href="#/">Retour à l’accueil</a></div>`;
+}
+
+/* ---------------- enquête du jour ---------------- */
+async function renderDaily(date, token) {
+  unmount();
+  document.title = 'Enquête du jour — Alibi';
+  app.innerHTML = '<p class="notice" role="status">Ouverture de l’enquête du jour…</p>';
+  let level;
+  try {
+    level = await loadDaily(date);
+  } catch (err) {
+    if (token !== routeToken) return;
+    if (err.kind !== 'missing') {
+      renderNotice('Hors connexion', 'Cette enquête n’a pas encore été téléchargée sur cet appareil. Reconnectez-vous, puis réessayez.');
+      return;
+    }
+    const last = await latestDate();
+    if (token !== routeToken) return;
+    renderNotice(date === today() ? 'Pas d’enquête aujourd’hui' : 'Enquête introuvable',
+      date === today() ? 'Le calendrier s’arrête là pour le moment.' : 'Aucune enquête n’a été publiée à cette date.',
+      last ? { href: `#/jour/${last}`, label: 'Jouer la dernière enquête' } : null);
+    return;
+  }
+  if (token !== routeToken) return;
+  unmount();
+  document.title = `${level.title} — Enquête du jour — Alibi`;
+  current = mountGame(app, {
+    level,
+    exitLabel: 'Accueil',
+    onExit: () => { location.hash = '#/'; },
+    onSolved: (res) => recordDaily(date, res),
+    onNext: null,
+    onHelp: showTutorial,
+  });
+  maybeFirstTutorial();
+}
+function renderArchive() {
+  unmount();
+  document.title = 'Enquêtes passées — Alibi';
+  current = mountArchive(app);
 }
 
 function renderGame(level, { test = false } = {}) {
@@ -560,6 +604,14 @@ function route() {
   }
   if (parts[0] === 'editeur') return renderEditor(parts.slice(1).join('/') || null, token);
   if (parts[0] === 'guide') return renderGuide();
+  if (parts[0] === 'jours') return renderArchive();
+  if (parts[0] === 'jour') {
+    if (!parts[1]) return renderDaily(today(), token);
+    if (!isDateKey(parts[1])) return renderNotice('Dossier introuvable', 'Cette date n’existe pas.');
+    // Un jour à venir n'est pas accessible : retour à l'enquête d'aujourd'hui.
+    if (parts[1] > today()) { location.replace('#/jour'); return undefined; }
+    return renderDaily(parts[1], token);
+  }
   return renderHome();
 }
 

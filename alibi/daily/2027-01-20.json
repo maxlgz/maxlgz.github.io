@@ -1,0 +1,36 @@
+{
+  "id": "jour-2027-01-20",
+  "date": "2027-01-20",
+  "title": "Le casino",
+  "difficulty": 2,
+  "size": 6,
+  "ambience": "hall",
+  "intro": "William gagnait beaucoup trop ce soir, au goût de quelqu'un. Un seul des cinq suspects bluffe : à vous de voir son jeu.",
+  "rooms": [
+    {"key":"a","name":"Jardin","g":"m","floor":"grass"},
+    {"key":"b","name":"Bar","g":"m","floor":"checker"},
+    {"key":"c","name":"Salle de jeu","g":"f","floor":"metal"},
+    {"key":"d","name":"Hall","g":"m","floor":"marble"}
+  ],
+  "roomMap": ["aabccc","abbccc","abbccc","aabbdd","bbbbdd","dddddd"],
+  "objects": [
+    {"type":"fountain","r":0,"c":0},
+    {"type":"palm","r":1,"c":0},
+    {"type":"fridge","r":1,"c":1},
+    {"type":"stool","r":1,"c":3},
+    {"type":"vending","r":2,"c":3},
+    {"type":"stool","r":4,"c":3},
+    {"type":"statue","r":4,"c":4},
+    {"type":"pillar","r":4,"c":5},
+    {"type":"bench","r":5,"c":3,"w":2}
+  ],
+  "people": [
+    {"id":"M","name":"Marius","gender":"m","look":{"skin":5,"hair":0,"hairColor":5,"accessory":"scarf","bg":2},"clues":[{"t":"alone"}]},
+    {"id":"C","name":"Clotilde","gender":"f","look":{"skin":0,"hair":6,"hairColor":4,"accessory":"earrings","bg":6},"clues":[{"t":"alone"},{"t":"beside","obj":"statue"}]},
+    {"id":"D","name":"Diane","gender":"f","look":{"skin":3,"hair":3,"hairColor":0,"accessory":"glasses","bg":0},"clues":[{"t":"room","room":"a"},{"t":"with","who":"U"}]},
+    {"id":"U","name":"Ulysse","gender":"m","look":{"skin":1,"hair":8,"hairColor":2,"accessory":"hat","bg":1},"clues":[{"t":"dir","dir":"N","of":{"who":"D"},"exact":2}]},
+    {"id":"W","name":"William","gender":"m","look":{"skin":2,"hair":4,"hairColor":6,"accessory":"bandana","bg":3},"clues":[],"victim":true},
+    {"id":"Y","name":"Ysaline","gender":"f","look":{"skin":4,"hair":10,"hairColor":3,"accessory":"bow","bg":4},"clues":[{"t":"on","obj":"stool"}]}
+  ],
+  "solution": {"U":[0,1],"M":[1,5],"D":[2,0],"W":[3,2],"Y":[4,3],"C":[5,4]}
+}
