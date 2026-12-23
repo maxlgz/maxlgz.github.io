@@ -1,5 +1,5 @@
 // Alibi — enquête du jour : dates, chargement, résultats et série, carte de l'accueil, enquêtes passées.
-import { readJSON, writeJSON, formatTime, esc, ICONS } from './game.js';
+import { readJSON, writeJSON, formatTime, esc, ICONS, rankButton } from './game.js';
 
 const STORE = 'alibi:daily';
 const DIFF_LABEL = { 1: 'Facile', 2: 'Moyen', 3: 'Difficile' };
@@ -37,7 +37,7 @@ export function recordDaily(date, { seconds, bonus }) {
   const prev = s.done[date];
   const record = !!prev && seconds < prev.seconds;
   s.done[date] = prev
-    ? { ...prev, seconds: Math.min(prev.seconds, seconds) }
+    ? { ...prev, seconds: Math.min(prev.seconds ?? seconds, seconds) }
     : { seconds, at: Date.now(), onTime: date === today() };
   if (bonus === true) s.done[date].bonus = true;
   s.bestStreak = Math.max(s.bestStreak, streak(s.done));
@@ -97,7 +97,7 @@ const starHTML = (r) => (r && r.bonus ? '<span class="bonus-star" title="Bonus d
 
 /* ---------------- carte de l'accueil ---------------- */
 /** Remplit `root` et l'entretient (compte à rebours, changement de jour, retour du réseau). */
-export function mountDailyCard(root, { thumbHTML, sizeLabel, twistBadges }) {
+export function mountDailyCard(root, { thumbHTML, sizeLabel, twistBadges, showRank = () => false, onRank }) {
   let alive = true;
   let day = '';
   let state = ''; // 'loading' | 'ready' | 'missing' | 'offline'
@@ -129,7 +129,10 @@ export function mountDailyCard(root, { thumbHTML, sizeLabel, twistBadges }) {
             <p class="daily-sub"><span class="size-pill">${sizeLabel(level)}</span> <span>${DIFF_LABEL[level.difficulty] || ''}</span> ${twistBadges(level)}</p>
             <p class="daily-state">${stateHTML}</p>
           </div>
-          <a class="btn ${res ? '' : 'btn--accent'} daily-play" href="${hrefOf(day)}" aria-label="${res ? 'Rejouer' : 'Jouer'} l’enquête du jour : ${esc(level.title)}">${res ? 'Rejouer' : 'Jouer'}</a>
+          <div class="daily-actions">
+            <a class="btn ${res ? '' : 'btn--accent'} daily-play" href="${hrefOf(day)}" aria-label="${res ? 'Rejouer' : 'Jouer'} l’enquête du jour : ${esc(level.title)}">${res ? 'Rejouer' : 'Jouer'}</a>
+            ${rankButton(`data-daily-rank aria-label="Classement de l’enquête du jour"${showRank() ? '' : ' hidden'}`)}
+          </div>
         </div>
         ${footHTML()}
       </div>`);
@@ -182,7 +185,10 @@ export function mountDailyCard(root, { thumbHTML, sizeLabel, twistBadges }) {
   }
   const onVisible = () => { if (!document.hidden) tick(); };
   const onOnline = () => { if (state === 'offline') refresh(); };
-  const onClick = (e) => { if (e.target.closest('[data-daily-retry]')) refresh(); };
+  const onClick = (e) => {
+    if (e.target.closest('[data-daily-retry]')) refresh();
+    else if (e.target.closest('[data-daily-rank]')) onRank(`jour-${day}`, levels.get(day).title);
+  };
   document.addEventListener('visibilitychange', onVisible);
   window.addEventListener('online', onOnline);
   root.addEventListener('click', onClick);
@@ -207,7 +213,7 @@ export function mountArchive(root) {
   const { done, bestStreak } = getStore();
   el.innerHTML = `<header class="daily-page-head">
       <a class="icon-btn" href="#/" aria-label="Accueil">${ICONS.back}</a>
-      <div><h1>Enquêtes passées</h1><p>Série : <b>${daysLabel(streak(done))}</b> · Record : <b>${daysLabel(bestStreak)}</b></p></div>
+      <div><h1>Enquêtes passées</h1><p>Série : <b>${daysLabel(streak(done))}</b> · Record : <b>${daysLabel(Math.max(bestStreak, streak(done)))}</b></p></div>
     </header>
     <p class="daily-note">Une enquête résolue après coup ne compte pas dans la série.</p>
     <div data-daily-list><p class="daily-msg" role="status">Ouverture des dossiers…</p></div>`;

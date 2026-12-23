@@ -15,6 +15,8 @@ import { createGuide } from './guide.js';
 import {
   today, isDateKey, loadDaily, latestDate, recordDaily, mountDailyCard, mountArchive,
 } from './daily.js';
+import * as online from './online.js';
+import { accountGate, rankFor, openRanking, closeOnlineDialogs, mountOnlineSettings } from './online-ui.js';
 
 const app = document.getElementById('app');
 const TEST_SAVE = 'alibi:save:test';
@@ -348,6 +350,7 @@ function openHomeSettings() {
       else if (key === 'hideSolved') { saveSettings({ hideSolved: on }); if (document.querySelector('.home')) renderHome(); }
       else saveSettings({ [key]: on });
     });
+    mountOnlineSettings(body.querySelector('.set-list'));
   }, { label: 'Réglages', className: 'modal--settings', onCancel: back });
 }
 
@@ -458,7 +461,7 @@ function renderHome() {
       renderHome();
     }
   });
-  current = mountDailyCard(el.querySelector('[data-daily]'), { thumbHTML, sizeLabel, twistBadges });
+  current = mountDailyCard(el.querySelector('[data-daily]'), { thumbHTML, sizeLabel, twistBadges, showRank: online.visible, onRank: openRanking });
   maybeFirstTutorial();
 }
 
@@ -466,6 +469,27 @@ function renderNotice(title, text, extra = null) {
   unmount();
   app.innerHTML = `<div class="notice"><h1>${esc(title)}</h1><p>${esc(text)}</p>${extra ? `<p><a class="btn btn--accent" href="${esc(extra.href)}">${esc(extra.label)}</a></p>` : ''}<a class="btn btn--primary" href="#/">Retour à l’accueil</a></div>`;
 }
+
+/* ---------------- fonctions en ligne ---------------- */
+// Avant une partie classable, le jeu demande une fois un nom de joueur (si le service répond),
+// puis ouvre le niveau. Sans service, le niveau s'ouvre tout de suite, comme si de rien n'était.
+let gate = null;
+function afterGate(token, open) {
+  gate = accountGate();
+  if (!gate) { open(); return; }
+  gate.ready.then(() => { gate = null; if (token === routeToken) open(); });
+}
+// Progression complétée par un autre appareil : l'écran qui la montre se redessine sur place.
+online.events.addEventListener('progress', () => {
+  const redraw = document.querySelector('.home') ? renderHome : document.querySelector('.daily-page') ? renderArchive : null;
+  if (!redraw) return;
+  const y = window.scrollY;
+  redraw();
+  window.scrollTo(0, y);
+});
+online.events.addEventListener('change', () => {
+  document.querySelectorAll('[data-daily-rank]').forEach((b) => { b.hidden = !online.visible(); });
+});
 
 /* ---------------- enquête du jour ---------------- */
 async function renderDaily(date, token) {
@@ -489,6 +513,9 @@ async function renderDaily(date, token) {
     return;
   }
   if (token !== routeToken) return;
+  afterGate(token, () => openDaily(date, level));
+}
+function openDaily(date, level) {
   unmount();
   document.title = `${level.title} — Enquête du jour — Alibi`;
   current = mountGame(app, {
@@ -498,6 +525,7 @@ async function renderDaily(date, token) {
     onSolved: (res) => recordDaily(date, res),
     onNext: null,
     onHelp: showTutorial,
+    rank: rankFor(level.id, level.title),
   });
   maybeFirstTutorial();
 }
@@ -527,6 +555,7 @@ function renderGame(level, { test = false } = {}) {
     onSolved: test ? () => null : (res) => recordSolve(level.id, res),
     onNext: next ? () => { location.hash = `#/jouer/${encodeURIComponent(next.id)}`; } : null,
     onHelp: showTutorial,
+    rank: test ? null : rankFor(level.id, level.title),
   });
   if (!test) maybeFirstTutorial();
 }
@@ -591,6 +620,9 @@ async function renderEditor(id, token) {
 
 function route() {
   const token = ++routeToken;
+  if (gate) { gate.cancel(); gate = null; }
+  closeOnlineDialogs();
+  online.wake();
   const hash = decodeURIComponent((location.hash || '').replace(/^#/, ''));
   const parts = hash.split('/').filter(Boolean);
   window.scrollTo(0, 0);
@@ -598,7 +630,8 @@ function route() {
   if (parts[0] === 'jouer' && parts[1]) {
     const lvl = findLevel(parts.slice(1).join('/'));
     if (!lvl) return renderNotice('Dossier introuvable', 'Ce niveau n’existe pas (ou plus) sur cet appareil.');
-    return renderGame(lvl);
+    if (!online.isRankable(lvl.id)) return renderGame(lvl);
+    return afterGate(token, () => renderGame(lvl));
   }
   if (parts[0] === 'test') {
     const lvl = readJSON('alibi:test', null, 'session');
@@ -619,4 +652,12 @@ function route() {
 }
 
 window.addEventListener('hashchange', route);
+// Notification touchée alors que le jeu était déjà ouvert : sw.js demande l'enquête du jour.
+if (navigator.serviceWorker) {
+  navigator.serviceWorker.addEventListener('message', (e) => {
+    if (e.data !== 'alibi:jour') return;
+    if (location.hash === '#/jour') route(); else location.hash = '#/jour';
+  });
+}
+online.start();
 route();

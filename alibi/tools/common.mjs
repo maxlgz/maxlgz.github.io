@@ -16,9 +16,13 @@ export async function ensureServer(base) {
   return () => { server.closeAllConnections(); server.close(); };
 }
 
-/** Contexte « téléphone tactile » neuf. Les réglages déjà présents ne sont pas écrasés. */
-export async function phoneContext(browser, { dark = false } = {}) {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
+/**
+ * Contexte « téléphone tactile » neuf. Les réglages déjà présents ne sont pas écrasés.
+ * `api` : adresse du service en ligne ; vide par défaut, pour que les tests n'appellent jamais la production.
+ */
+export async function phoneContext(browser, { dark = false, api = '', ...options } = {}) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2, ...options });
+  await context.addInitScript((url) => { globalThis.__ALIBI_API__ = url; }, api);
   await context.addInitScript((theme) => {
     try {
       const s = JSON.parse(localStorage.getItem('alibi:settings') || '{}');
