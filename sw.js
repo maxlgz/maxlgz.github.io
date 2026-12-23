@@ -61,7 +61,8 @@ self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
     await Promise.all(keys.map((k) => {
-      if (k !== CORE && k !== CDN) return caches.delete(k);
+      // Seulement les caches d'Étude : les autres jeux du site (Alibi) gardent les leurs.
+      if (k.startsWith('etude-') && k !== CORE && k !== CDN) return caches.delete(k);
     }));
     await self.clients.claim();
   })());
@@ -122,6 +123,6 @@ async function staleWhileRevalidate(req, cacheName) {
 self.addEventListener('message', (event) => {
   if (event.data === 'skip-waiting') self.skipWaiting();
   if (event.data === 'clear-cache') {
-    caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k))));
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('etude-')).map((k) => caches.delete(k))));
   }
 });

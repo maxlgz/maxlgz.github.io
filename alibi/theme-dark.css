@@ -271,3 +271,6 @@
 :root[data-theme="dark"] .set-list { border-color: var(--edge); }
 :root[data-theme="dark"] .set-list .sw + .sw { border-top-color: var(--edge-soft, rgba(138, 144, 216, 0.35)); }
 :root[data-theme="dark"] .modal--settings .modal-actions { background: var(--raise); }
+
+/* ---------- installation ---------- */
+:root[data-theme="dark"] :where(.install, .ios-ico) { border-color: var(--edge); }

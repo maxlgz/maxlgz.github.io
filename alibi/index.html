@@ -27,14 +27,19 @@
   <meta name="apple-mobile-web-app-title" content="Alibi">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="application-name" content="Alibi">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
   <style>html[data-theme="dark"] body { background: #14162E; color: #FFF6E3; } body { margin: 0; background: #FFF6E3; color: #1F2147; font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; } .notice { padding: 24px; font-family: 'Fredoka', 'Nunito', system-ui, sans-serif; font-weight: 600; }</style>
 </head>
 <body>
   <div id="app"><p class="notice">Chargement du dossier…</p></div>
   <noscript><p class="notice">Alibi a besoin de JavaScript pour fonctionner.</p></noscript>
+  <script>
+    // Chrome propose d'installer le jeu, parfois avant que js/pwa.js soit chargé : on garde l'invitation.
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__alibiInstall = e;
+      window.dispatchEvent(new Event('alibi:install'));
+    });
+  </script>
   <script>
     // Toujours à jour : le service worker du jeu (sw.js) redemande chaque fichier au réseau.
     // Tant qu'il ne contrôle pas encore la page (première visite), on attend qu'il prenne la main
@@ -64,6 +69,18 @@
       }
       var sw = navigator.serviceWorker;
       if (!sw) { boot(); return; }
+      // Démarrage raté (réseau perdu en route, fichiers de deux versions) : sw.js dit s'il faut relancer, une fois.
+      window.addEventListener('error', function () {
+        try {
+          if (window.__alibiPret || !sw.controller || sessionStorage.getItem('alibi:relance')) return;
+          sw.controller.postMessage('alibi:panne');
+        } catch (e) {}
+      }, true);
+      sw.addEventListener('message', function (e) {
+        if (!e.data || e.data.type !== 'alibi:relance') return;
+        try { sessionStorage.setItem('alibi:relance', '1'); } catch (err) { return; }
+        location.reload();
+      });
       function ours() {
         return !!(sw.controller && /\/alibi\/sw\.js$/.test(new URL(sw.controller.scriptURL).pathname));
       }

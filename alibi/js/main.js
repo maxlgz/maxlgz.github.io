@@ -17,6 +17,7 @@ import {
 } from './daily.js';
 import * as online from './online.js';
 import { accountGate, rankFor, openRanking, closeOnlineDialogs, mountOnlineSettings } from './online-ui.js';
+import { startPwa, paint as paintPwa, onInstallClick, INSTALL_SLOT, COPY_SLOT } from './pwa.js';
 
 const app = document.getElementById('app');
 const TEST_SAVE = 'alibi:save:test';
@@ -425,6 +426,7 @@ function renderHome() {
       </div>
     </header>
     <section class="home-section daily" data-tone="sky" data-daily aria-labelledby="h-daily"></section>
+    ${INSTALL_SLOT}
     ${filterNote}
     ${sections || specialHTML ? `${sections}${specialHTML}` : '<p class="empty-note">Aucun niveau officiel disponible.</p>'}
     <section class="home-section" aria-labelledby="h-perso">
@@ -432,9 +434,12 @@ function renderHome() {
       ${customHTML}
       <a class="btn btn--small" href="#/editeur">+ Nouveau niveau</a>
     </section>
-    <p class="home-foot">Alibi — une enquête logique, faite main.</p>`;
+    <p class="home-foot">Alibi — une enquête logique, faite main.</p>
+    ${COPY_SLOT}`;
   app.appendChild(el);
+  paintPwa();
   el.addEventListener('click', async (e) => {
+    if (onInstallClick(e.target)) return;
     if (e.target.closest('[data-act="home-settings"]')) { openHomeSettings(); return; }
     if (e.target.closest('[data-act="show-solved"]')) { play('tap'); saveSettings({ hideSolved: false }); renderHome(); return; }
     // En compact, toute la ligne d'un niveau perso ouvre le niveau (hors boutons d'action).
@@ -661,3 +666,7 @@ if (navigator.serviceWorker) {
 }
 online.start();
 route();
+startPwa();
+// Démarrage réussi : le filet de sécurité d'index.html n'a plus à intervenir.
+window.__alibiPret = true;
+try { sessionStorage.removeItem('alibi:relance'); } catch { /* rien */ }
