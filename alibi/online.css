@@ -86,8 +86,19 @@
 .intro-replay span { display: block; margin-top: 2px; font-weight: 800; }
 
 /* « Classement » à gauche du bouton principal, ou dessous et pleine largeur s'il n'y a pas la place */
-.intro-actions { flex-wrap: wrap-reverse; }
-.intro-actions .btn { flex: 1 1 auto; }
+/* fenêtre d'ouverture d'un niveau : jouer en grand, puis classement et retour côte à côte */
+.intro-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.intro-actions .btn { min-width: 0; justify-content: center; }
+.intro-actions [data-go], .intro-actions--solo [data-back] { grid-column: 1 / -1; }
+.intro-actions [data-back] svg { width: 1.1em; height: 1.1em; flex: none; }
+
+/* croix de fermeture du classement */
+.modal-x {
+  position: absolute; top: 12px; right: 12px; z-index: 1; width: 44px; height: 44px; padding: 0;
+  display: grid; place-items: center; font: 600 1.1rem/1 var(--display); color: var(--ink);
+  background: var(--paper-3); border: 2.5px solid var(--ink); border-radius: 50%; cursor: pointer;
+}
+.modal--ranking h2 { padding-right: 50px; }
 
 /* ---------- Carte de l'accueil, affichage compact ---------- */
 [data-home-view='compact'] .daily-actions { grid-column: auto; flex-direction: row; gap: 6px; }

@@ -185,8 +185,10 @@ function listHTML({ top, me }, max) {
 
 export function openRanking(level, title) {
   const back = document.activeElement;
-  dialog((body, close) => {
-    body.innerHTML = `<div class="modal-kicker">Classement</div>
+  const shut = (close) => { close(); if (back?.isConnected) back.focus({ preventScroll: true }); };
+  const m = dialog((body, close) => {
+    body.innerHTML = `<button type="button" class="modal-x" data-close aria-label="Fermer le classement">✕</button>
+      <div class="modal-kicker">Classement</div>
       <h2>${esc(title)}</h2>
       <div class="rk-full" aria-live="polite"></div>
       <div class="modal-actions"><button type="button" class="btn btn--primary" data-close>Fermer</button></div>`;
@@ -203,10 +205,12 @@ export function openRanking(level, title) {
       }
     };
     body.addEventListener('click', (e) => {
-      if (e.target.closest('[data-close]')) { close(); if (back?.isConnected) back.focus({ preventScroll: true }); } else if (e.target.closest('[data-retry]')) { play('tap'); load(); }
+      if (e.target.closest('[data-close]')) shut(close); else if (e.target.closest('[data-retry]')) { play('tap'); load(); }
     });
     load();
   }, { label: 'Classement', className: 'modal--online modal--ranking' });
+  // Toucher le fond (hors de la fenêtre) la ferme aussi.
+  m.el.addEventListener('click', (e) => { if (e.target === m.el) shut(m.close); });
 }
 
 /** Tout ce que l'écran de jeu doit savoir du classement d'un niveau (null : niveau non classable). */
