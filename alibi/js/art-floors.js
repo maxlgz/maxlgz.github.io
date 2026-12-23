@@ -447,6 +447,68 @@ const FLOORS = {
       return s;
     },
   },
+
+  // ---------------------------------------------------------------- lot C
+
+  // Granito : fond ivoire, éclats arrondis menthe, corail et ardoise pâles, joints de grandes dalles.
+  terrazzo: {
+    c: '#EEF1E8', base: '#F3F5EE',
+    svg() {
+      const fills = ['#BFE3D3', '#F3CFC4', '#C9CFE2', '#EBDDB4'];
+      let s = '';
+      for (const [k, p] of scatter(131, 17, 17).entries()) {
+        const a = 3.4 + p.k * 3.2, b = 2.4 + p.k2 * 2, t = Math.round(p.k * 180);
+        s += wrap(p.x, p.y, a + 3, (X, Y) =>
+          `<path d='M${r1(X - a)} ${Y} L${r1(X - a * 0.3)} ${r1(Y - b)} L${r1(X + a)} ${r1(Y - b * 0.5)} L${r1(X + a * 0.5)} ${r1(Y + b)} Z' transform='rotate(${t} ${X} ${Y})' fill='${fills[k % 4]}' stroke='${fills[k % 4]}' stroke-width='2' stroke-linejoin='round'/>`);
+      }
+      s += `<path d='M0 0 H100 M0 100 H100 M0 0 V100 M100 0 V100' stroke='#CBD3C4' stroke-width='2.6'/>`;
+      return s;
+    },
+  },
+
+  // Bitume : gris lavande, gravillons clairs et foncés, une fissure.
+  asphalt: {
+    c: '#C6C6D6', base: '#C9C9D8',
+    svg() {
+      let s = '';
+      for (const p of scatter(167, 34, 10)) {
+        s += wrap(p.x, p.y, 2.4, (X, Y) => `<circle cx='${X}' cy='${Y}' r='${r1(1.1 + p.k * 0.9)}' fill='${p.k2 > 0.55 ? '#E2E2EC' : '#AFAFC3'}'/>`);
+      }
+      s += `<path d='M0 34 L10 37 L16 31 L27 35 L33 30' stroke='#A3A3B9' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' fill='none'/>`;
+      return s;
+    },
+  },
+
+  // Tomettes : hexagones terre rosée, joints clairs (période 2 × 2 hexagones par case).
+  hex: {
+    c: '#F0C3AE', base: '#FBE7DC',
+    svg() {
+      const fills = ['#F2C6B2', '#EEBCA5', '#F5D0BF', '#F0C1AC'];
+      let s = '';
+      for (let j = 0; j < 4; j++) for (let i = 0; i < 2; i++) {
+        // sommets en haut : largeur 50, pas vertical 25 → hexagones légèrement écrasés
+        const cx = i * 50 + (j % 2 ? 50 : 25), cy = j * 25 + 12.5;
+        s += wrap(cx, cy, 26, (X, Y) =>
+          `<path d='M${X} ${r1(Y - 14.6)} L${r1(X + 22.6)} ${r1(Y - 6.6)} V${r1(Y + 6.6)} L${X} ${r1(Y + 14.6)} L${r1(X - 22.6)} ${r1(Y + 6.6)} V${r1(Y - 6.6)} Z' fill='${fills[(i + j * 3) % 4]}' stroke='#D99A80' stroke-width='1.6' stroke-linejoin='round'/>` +
+          `<path d='M${r1(X - 15)} ${r1(Y - 5)} L${r1(X - 6)} ${r1(Y - 8.4)}' stroke='#FBE3D8' stroke-width='2.2' stroke-linecap='round'/>`);
+      }
+      return s;
+    },
+  },
+
+  // Roche de galerie : plaques anguleuses brun mauve, arêtes claires, petites veines dorées.
+  cave: {
+    c: '#CDBBC0', base: '#D0BFC3',
+    svg() {
+      const J = '#B19CA6';
+      let s = `<path d='M0 28 L30 18 L46 42 L20 60 L0 52 Z M100 28 L74 34 L62 14 L70 0 H100 Z M46 42 L74 34 L82 62 L58 76 Z M0 52 L20 60 L26 88 L12 100 H0 Z' fill='#C5B2B8'/>`;
+      s += `<path d='M0 28 L30 18 L26 0 M26 100 L26 88 L12 100 M12 0 L30 18 L46 42 L20 60 L0 52 M100 52 L82 62 L74 34 L100 28 M46 42 L74 34 L62 14 L30 18 M62 14 L70 0 M70 100 L58 76 L46 42 M58 76 L82 62 L100 72 M0 72 L23 74 M20 60 L26 88 L58 76' stroke='${J}' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' fill='none'/>`;
+      s += `<path d='M8 30 L22 25 M52 45 L66 41 M30 90 L42 85.5 M78 9 L88 9' stroke='#E8DCDF' stroke-width='2.4' stroke-linecap='round'/>`;
+      s += `<path d='M34 60 L40 63 L39 69 M84 42 L90 45' stroke='#E3BC66' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/>`;
+      for (const [x, y] of [[14, 42], [88, 82], [70, 90], [50, 28], [66, 58]]) s += `<circle cx='${x}' cy='${y}' r='1.6' fill='${J}'/>`;
+      return s;
+    },
+  },
 };
 
 const FALLBACK = '#F3EBDC';

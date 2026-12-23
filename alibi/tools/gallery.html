@@ -6,6 +6,7 @@
 <title>Alibi — planche de contrôle</title>
 <style>
   :root { --paper:#f4ecdd; --paper-2:#eadfca; --ink:#23212b; --ink-soft:#5b5766; --accent:#b3262f; --brass:#c8973a; --teal:#2f6f73; }
+  [data-theme="dark"] { --paper:#1b1d3a; --paper-2:#262a52; --ink:#fff6e3; --ink-soft:#c9c6dd; color-scheme: dark; }
   * { box-sizing: border-box; }
   body { margin: 0; padding: 20px; background: var(--paper); color: var(--ink); font: 13px/1.4 system-ui, sans-serif; }
   h1, h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: normal; }
@@ -18,7 +19,7 @@
   .cell { border-right: 1px dashed rgba(35,33,43,.25); border-bottom: 1px dashed rgba(35,33,43,.25); }
   .obj { position: absolute; pointer-events: none; }
   .obj svg { display: block; width: 100%; height: 100%; }
-  .token { position: absolute; border-radius: 50%; border: 2px solid var(--ink); background: #f4ecdd; box-shadow: 0 1px 2px rgba(0,0,0,.3); display:flex; align-items:center; justify-content:center; font: bold 11px Georgia, serif; }
+  .token { position: absolute; border-radius: 50%; border: 2px solid var(--ink); background: #f4ecdd; box-shadow: 0 1px 2px rgba(0,0,0,.3); display:flex; align-items:center; justify-content:center; font: bold 11px Georgia, serif; color: #23212b; }
   .row { display: flex; gap: 6px; align-items: flex-end; }
   .faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; }
   .face { display: flex; flex-direction: column; align-items: center; gap: 4px; }
@@ -32,6 +33,9 @@
 <h2>Objets 1×1 (44 px et 72 px, jeton sur les occupables)</h2>
 <div class="wrap" id="singles"></div>
 
+<h2>Objets du lot C (40 px et 72 px, jeton sur les occupables)</h2>
+<div class="wrap" id="lotc"></div>
+
 <h2>Objets multi-cases</h2>
 <div class="wrap" id="multis"></div>
 
@@ -43,14 +47,23 @@
 
 <script type="module">
 import { objectSVG, floorCSS, floorColor, avatarSVG, LOOK_OPTIONS } from '../js/art.js';
+import { OBJECTS } from '../js/engine.js';
+import { OBJECT_TYPES as LOT_C } from '../js/art-objects-c.js';
+
+// ?theme=dark : planche sur fond sombre
+if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
 
 const BLOCK = ['tree','bush','rock','plant','shelf','table','desk','counter','wardrobe','barrel','crate','statue','fountain','piano','stove','fireplace','lamp','telescope','aquarium','well'];
 const OCC = ['chair','armchair','sofa','stool','bench','bed','deckchair','hammock','rug','bathtub','boat','car','tent','stage'];
-const FLOORS = ['grass','wood','parquet','tile','stone','carpet','sand','snow','concrete','deck','marble','gravel'];
+const FLOORS = ['grass','wood','parquet','tile','stone','carpet','sand','snow','concrete','deck','marble','gravel',
+  'metal','water','tatami','checker','dirt','ice','moon','brick','cobble','terrazzo','asphalt','hex','cave'];
 const FLOOR_FOR = { tree:'grass', bush:'grass', rock:'gravel', plant:'parquet', shelf:'wood', table:'tile', desk:'carpet', counter:'tile',
   wardrobe:'parquet', barrel:'stone', crate:'concrete', statue:'marble', fountain:'stone', piano:'parquet', stove:'wood', fireplace:'stone',
   lamp:'carpet', telescope:'deck', aquarium:'marble', well:'grass', chair:'wood', armchair:'carpet', sofa:'parquet', stool:'tile',
-  bench:'gravel', bed:'wood', deckchair:'sand', hammock:'grass', rug:'wood', bathtub:'tile', boat:'sand', car:'concrete', tent:'snow', stage:'deck' };
+  bench:'gravel', bed:'wood', deckchair:'sand', hammock:'grass', rug:'wood', bathtub:'tile', boat:'sand', car:'concrete', tent:'snow', stage:'deck',
+  gondola:'asphalt', bumper:'metal', trampoline:'grass', ferris:'asphalt', candyfloss:'cobble', target:'grass', cage:'terrazzo', basket:'terrazzo',
+  scale:'tile', firetruck:'asphalt', hydrant:'asphalt', extinguisher:'concrete', minecart:'cave', goldpile:'cave', drill:'cave', lantern:'dirt',
+  camera:'concrete', spotlight:'wood', backdrop:'wood', vanity:'carpet', sewing:'hex', dressform:'hex', ironing:'parquet', pouf:'hex' };
 
 function board(type, w, h, cell, floor, token, gw = w, gh = h) {
   const b = document.createElement('div');
@@ -105,7 +118,16 @@ for (const t of [...BLOCK, ...OCC, 'mystere']) {
   singles.appendChild(item(t, ...nodes));
 }
 
+const lotc = document.getElementById('lotc');
+for (const t of LOT_C) {
+  const f = FLOOR_FOR[t] || 'wood', nodes = [board(t, 1, 1, 40, f), board(t, 1, 1, 72, f)];
+  if (OBJECTS[t].occ) nodes.push(board(t, 1, 1, 72, f, true));
+  lotc.appendChild(item(t, ...nodes));
+}
+
 const MULTI = [
+  ['ferris',2,2],['trampoline',2,2],['firetruck',2,1],['firetruck',3,1],['firetruck',1,2],['drill',2,1],['drill',1,2],
+  ['backdrop',2,1],['backdrop',3,1],['backdrop',1,2],['ironing',2,1],['ironing',1,2],
   ['sofa',2,1],['sofa',1,2],['bench',2,1],['bench',1,2],['bed',1,2],['bed',2,1],['bed',2,2],['rug',2,1],['rug',1,2],['rug',2,2],
   ['car',2,1],['car',1,2],['boat',2,1],['boat',1,2],['stage',2,1],['stage',3,2],['stage',2,2],['stage',2,3],
   ['table',2,1],['table',1,2],['table',2,2],['desk',2,1],['desk',1,2],['counter',2,1],['counter',3,1],['counter',1,2],
@@ -116,7 +138,7 @@ const MULTI = [
 const multis = document.getElementById('multis');
 for (const [t, w, h] of MULTI) {
   const f = FLOOR_FOR[t] || 'wood';
-  multis.appendChild(item(`${t} ${w}×${h}`, board(t, w, h, 56, f, OCC.includes(t))));
+  multis.appendChild(item(`${t} ${w}×${h}`, board(t, w, h, 56, f, !!(OBJECTS[t] && OBJECTS[t].occ))));
 }
 
 const floors = document.getElementById('floors');

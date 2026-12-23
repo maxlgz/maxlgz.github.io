@@ -77,11 +77,11 @@ const P = id => L.people.find(p => p.id === id);
 const chk = (pl, id, clue) => checkClue(L, pl, P(id), clue);
 
 console.log('Catalogue et préparation');
-test('OBJECTS contient les 34 types du contrat d’origine et les 38 nouveaux, complets', () => {
+test('OBJECTS contient les 34 types du contrat d’origine et les 62 ajoutés, complets', () => {
   const ids = ['tree', 'bush', 'rock', 'plant', 'shelf', 'table', 'desk', 'counter', 'wardrobe', 'barrel', 'crate',
     'statue', 'fountain', 'piano', 'stove', 'fireplace', 'lamp', 'telescope', 'aquarium', 'well',
     'chair', 'armchair', 'sofa', 'stool', 'bench', 'bed', 'deckchair', 'hammock', 'rug', 'bathtub', 'boat', 'car', 'tent', 'stage'];
-  assert.equal(Object.keys(OBJECTS).length, 34 + 38);
+  assert.equal(Object.keys(OBJECTS).length, 34 + 38 + 24);
   for (const id of ids) {
     const o = OBJECTS[id];
     assert.ok(o, id);
@@ -94,7 +94,7 @@ test('OBJECTS contient les 34 types du contrat d’origine et les 38 nouveaux, c
   assert.equal(OBJECTS.chair.on, 'assis sur');
   assert.equal(OBJECTS.tent.on, 'sous');
   assert.equal(OBJECTS.well.pl, 'puits');
-  assert.equal(FLOORS.length, 12 + 9);
+  assert.equal(FLOORS.length, 12 + 9 + 4);
   assert.ok(CLUE_TYPES.length === 10 && CLUE_TYPES.every(c => c.t && c.label && Array.isArray(c.fields)));
 });
 
@@ -375,6 +375,8 @@ test('solve : niveaux d’exemple uniques, solution conforme', () => {
 });
 
 console.log('Génération d’indices');
+// Les plans aléatoires sont tirés parmi les 72 premiers types : agrandir le catalogue ne change pas ces plans figés.
+const TIRAGE = Object.keys(OBJECTS).slice(0, 72);
 function randomLevel(N, seed) {
   const R = lcg(seed);
   for (;;) {
@@ -390,7 +392,7 @@ function randomLevel(N, seed) {
       if (rr < 0 || cc < 0 || rr >= N || cc >= N || map[rr][cc]) continue;
       map[rr][cc] = map[r][c]; fr.push([rr, cc]); left--;
     }
-    const types = Object.keys(OBJECTS), objects = [], used = new Set();
+    const types = TIRAGE, objects = [], used = new Set();
     for (let i = 0; i < Math.floor(N * N * 0.22); i++) {
       const r = Math.floor(R() * N), c = Math.floor(R() * N);
       if (used.has(r * N + c)) continue;
@@ -737,7 +739,7 @@ function randomRect(H, W, seed, density = 0.2) {
       if (rr < 0 || cc < 0 || rr >= H || cc >= W || map[rr][cc]) continue;
       map[rr][cc] = map[r][c]; fr.push([rr, cc]); left--;
     }
-    const types = Object.keys(OBJECTS), objects = [], used = new Set();
+    const types = TIRAGE, objects = [], used = new Set();
     for (let i = 0; i < Math.floor(H * W * density); i++) {
       const r = Math.floor(Rn() * H), c = Math.floor(Rn() * W);
       if (used.has(r * W + c)) continue;
@@ -1174,7 +1176,7 @@ test('objets : « de l’horloge », « l’herbier », mais « le hamac », « 
   assert.equal(strip(clueHTML(one, one.people[1], { t: 'beside', obj: 'hammock' })), 'Il était à côté du hamac.');
   assert.equal(strip(clueHTML(one, one.people[1], { t: 'dir', dir: 'S', of: { obj: 'hammock' } })), 'Il était sur une ligne en dessous de celle du hamac.');
   assert.equal(strip(clueHTML(one, one.people[1], { t: 'sees', obj: 'hammock', not: true })), 'Il ne voyait pas le hamac.');
-  assert.equal(Object.keys(OBJECTS).length, 34 + 38);
+  assert.equal(Object.keys(OBJECTS).length, 34 + 38 + 24);
 });
 
 console.log('Aide qui explique');
