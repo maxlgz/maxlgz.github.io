@@ -52,7 +52,10 @@
 import { objectSVG, floorCSS, floorColor, avatarSVG, LOOK_OPTIONS } from '../js/art.js';
 import { OBJECTS, OBJECT_SIZES } from '../js/engine.js';
 import { OBJECT_TYPES as LOT_C } from '../js/art-objects-c.js';
-import { OBJECT_TYPES as ANIMAUX } from '../js/art-animals.js';
+import { OBJECT_TYPES as SERIE_1 } from '../js/art-animals.js';
+import { OBJECT_TYPES as SERIE_2 } from '../js/art-animals-2.js';
+
+const ANIMAUX = [...SERIE_1, ...SERIE_2];
 
 // ?theme=dark : planche sur fond sombre
 if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
@@ -71,7 +74,11 @@ const FLOOR_FOR = { tree:'grass', bush:'grass', rock:'gravel', plant:'parquet', 
   lion:'sand', tiger:'grass', elephant:'sand', giraffe:'grass', zebra:'sand', hippo:'dirt', rhino:'sand', monkey:'grass', gorilla:'grass',
   panda:'grass', bear:'stone', kangaroo:'sand', crocodile:'sand', snake:'sand', turtle:'sand', flamingo:'grass', parrot:'deck', penguin:'ice',
   sealion:'ice', dolphin:'stone', peacock:'cobble', ostrich:'sand', wolf:'snow', fox:'grass', camel:'sand', pig:'dirt', cow:'grass', sheep:'grass',
-  pen:'grass', feeder:'dirt', trough:'dirt', bucket:'concrete', pool:'grass', perch:'deck', kennel:'grass', monkeyrock:'grass' };
+  pen:'grass', feeder:'dirt', trough:'dirt', bucket:'concrete', pool:'grass', perch:'deck', kennel:'grass', monkeyrock:'grass',
+  donkey:'grass', goat:'grass', hen:'dirt', rooster:'grass', duck:'grass', goose:'grass', rabbit:'grass', dog:'tile', cat:'carpet',
+  deer:'grass', boar:'dirt', hedgehog:'grass', squirrel:'grass', owl:'snow', beaver:'stone', raccoon:'concrete', eagle:'snow', reindeer:'snow',
+  shark:'water', whale:'water', octopus:'sand', jellyfish:'water', crab:'sand', ray:'sand', seahorse:'water', seaturtle:'sand', walrus:'ice', polarbear:'ice',
+  koala:'grass', sloth:'grass', llama:'grass', toucan:'grass', chameleon:'sand', frog:'water', meerkat:'sand', cheetah:'grass', dinosaur:'sand', unicorn:'grass' };
 
 function board(type, w, h, cell, floor, token, gw = w, gh = h) {
   const b = document.createElement('div');

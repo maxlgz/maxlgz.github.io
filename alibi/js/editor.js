@@ -39,6 +39,11 @@ const sizesOf = (t) => {
   const list = table[t];
   return Array.isArray(list) && list.length ? list : [[1, 1]];
 };
+// Rayons d'animaux du catalogue d'objets : clé `fam` du moteur, nom court (filtre), titre.
+const ANIMAL_SHELVES = [
+  ['ferme', 'Ferme', 'ferme et maison'], ['foret', 'Forêt', 'forêt et montagne'], ['mer', 'Mer', 'mer et banquise'],
+  ['loin', 'Lointains', 'pays lointains'], ['fable', 'Légendes', 'bêtes extraordinaires'],
+];
 // Dimensions : lignes 4 à 12, colonnes 4 à 9 ; personnages = min(lignes, colonnes).
 const ROWS_MIN = 4, ROWS_MAX = 12, COLS_MIN = 4, COLS_MAX = 9;
 const clampInt = (v, lo, hi, d) => { const n = Number(v) | 0; return n ? Math.min(hi, Math.max(lo, n)) : d; };
@@ -148,7 +153,7 @@ export function mountEditor(root, { level = null, onTest, onExit } = {}) {
 
   /* ---- état ---- */
   const S = Object.assign(defaultState(), {
-    tab: 'general', sub: 'fiches', brush: 'a', objTool: { type: 'chair', w: 1, h: 1 }, objMode: 'put', who: null, unplace: false,
+    tab: 'general', sub: 'fiches', shelf: '', brush: 'a', objTool: { type: 'chair', w: 1, h: 1 }, objMode: 'put', who: null, unplace: false,
     clueWho: null, openLook: -1, jsonText: '', fileMsgs: [], diag: { status: 'pending' }, savedSnap: '', prep: null, focusCell: null,
   });
   let board = null;
@@ -576,21 +581,24 @@ export function mountEditor(root, { level = null, onTest, onExit } = {}) {
   }
 
   function tabObjects() {
-    const animals = Object.keys(OBJECTS).filter((t) => OBJECTS[t].kind === 'animal');
     const keys = Object.keys(OBJECTS).filter((t) => OBJECTS[t].kind !== 'animal');
     const group = (title, list) => `<h3 class="ed-h3">${title}</h3><div class="ed-pal">${list.map((t) => `
       <button type="button" class="ed-palbtn" data-act="pal" data-t="${t}" aria-pressed="${S.objMode === 'put' && S.objTool.type === t}">
         <span class="ed-palimg">${objectSVG(t)}</span><span class="ed-paln">${esc(objLabel(t))}</span>
         <span class="ed-badge ${OBJECTS[t].occ ? 'occ' : 'blk'}">${OBJECTS[t].occ ? '✓ occupable' : '⊘ bloquant'}</span></button>`).join('')}</div>`;
+    const shelves = [
+      ['occ', 'Occupables', 'Occupables', keys.filter((t) => OBJECTS[t].occ)],
+      ['blk', 'Bloquants', 'Bloquants', keys.filter((t) => !OBJECTS[t].occ)],
+      ...ANIMAL_SHELVES.map(([k, short, title]) => [k, short, `Animaux : ${title}`, Object.keys(OBJECTS).filter((t) => OBJECTS[t].fam === k)]),
+    ];
     const sz = sizesOf(S.objTool.type);
     return `
       <p class="ed-lead">Choisissez un objet puis touchez le plateau. Les objets ne peuvent ni se chevaucher ni sortir de la grille.</p>
       <div class="ed-row"><button type="button" class="ed-btn" data-act="oerase" aria-pressed="${S.objMode === 'erase'}">Gomme</button>
         <span class="ed-lead ed-inline">${S.objects.length} objet${S.objects.length > 1 ? 's' : ''} sur le plateau</span></div>
       ${sz.length > 1 ? `<div class="ed-field"><span>Taille de « ${esc(objLabel(S.objTool.type))} »</span><div class="ed-seg" role="group">${sz.map(([w, h]) => `<button type="button" class="ed-btn" data-act="osize" data-w="${w}" data-h="${h}" aria-pressed="${S.objTool.w === w && S.objTool.h === h}">${w}×${h}</button>`).join('')}</div></div>` : ''}
-      ${group('Occupables', keys.filter((t) => OBJECTS[t].occ))}
-      ${group('Bloquants', keys.filter((t) => !OBJECTS[t].occ))}
-      ${group('Animaux', animals)}`;
+      <div class="ed-field"><span>Catalogue</span><div class="ed-seg ed-seg-wrap" role="group" aria-label="Rayon du catalogue">${[['', 'Tout'], ...shelves].map(([k, l]) => `<button type="button" class="ed-btn" data-act="shelf" data-v="${k}" aria-pressed="${S.shelf === k}">${l}</button>`).join('')}</div></div>
+      ${shelves.filter(([k]) => !S.shelf || S.shelf === k).map(([, , title, list]) => group(title, list)).join('')}`;
   }
 
   function lookStepper(p, i) {
@@ -930,6 +938,7 @@ export function mountEditor(root, { level = null, onTest, onExit } = {}) {
       changed();
     },
     floor: (b) => { roomOf(S.brush).floor = b.dataset.v; changed(); },
+    shelf: (b) => { S.shelf = b.dataset.v; renderPanel(); },
     pal: (b) => { S.objMode = 'put'; S.objTool = { type: b.dataset.t, w: sizesOf(b.dataset.t)[0][0], h: sizesOf(b.dataset.t)[0][1] }; renderPanel(); },
     osize: (b) => { S.objTool.w = +b.dataset.w; S.objTool.h = +b.dataset.h; renderPanel(); },
     oerase: () => { S.objMode = S.objMode === 'erase' ? 'put' : 'erase'; renderPanel(); },

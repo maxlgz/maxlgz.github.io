@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alibi — planche des animaux</title>
-<!-- Planche de présentation : les dessins de js/art-animals.js, tels que le catalogue du jeu les décrit.
+<!-- Planche de présentation : les dessins de js/art-animals.js et js/art-animals-2.js, tels que le catalogue du jeu les décrit.
      ?theme=dark pour le thème sombre. -->
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../theme-dark.css">
@@ -16,7 +16,7 @@
   .planche section { padding: 14px 12px; }
   .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
   .fiche { padding: 10px 9px 12px; background: var(--paper-3); border: 3px solid var(--edge, var(--ink)); border-radius: 16px; }
-  #grands { grid-template-columns: 1fr 1fr; }
+  #grands, .grands { grid-template-columns: 1fr 1fr; }
   .fiche.large { grid-column: span 2; }
   .tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
   .nom { font: 700 17px/1.1 var(--display); }
@@ -43,25 +43,37 @@
     <h2 style="margin-top:20px">Grands formats, sur plusieurs cases</h2><div class="grille" id="grands"></div></section>
   <section id="situation"><h2>En situation</h2><p>Deux plans d'exemple, à l'échelle d'un vrai niveau.</p>
     <div class="plans"><div><h3>Le zoo (6 × 6)</h3><div id="zoo"></div></div><div><h3>La ferme (5 × 5)</h3><div id="ferme"></div></div></div></section>
-  <section id="mini"><h2>Tous les dessins à 40 px</h2><div class="mini-grille"></div></section>
+  <section id="serie2-1"><h2>Série 2 : ferme, forêt et montagne</h2><div class="grille"></div></section>
+  <section id="serie2-2"><h2>Série 2 : mer et banquise</h2><div class="grille"></div></section>
+  <section id="serie2-3"><h2>Série 2 : lointains, dinosaure et licorne</h2><div class="grille"></div>
+    <h2 style="margin-top:20px">Série 2 : grands formats, sur deux cases</h2><div class="grille grands"></div></section>
+  <section id="situation-2"><h2>Série 2 : en situation</h2><p>Deux plans d'exemple, à l'échelle d'un vrai niveau.</p>
+    <div class="plans"><div><h3>L'aquarium (6 × 6)</h3><div id="aquarium"></div></div><div><h3>La forêt (5 × 5)</h3><div id="foret"></div></div></div></section>
+  <section id="mini"><h2>Tous les dessins à 40 px</h2><p>Série 1</p><div class="mini-grille"></div><p style="margin-top:14px">Série 2</p><div class="mini-grille" id="mini-2"></div></section>
 </main>
 
 <script type="module">
-import { objectSVG, OBJECT_TYPES } from '../js/art-animals.js';
+import { OBJECT_TYPES as SERIE_1 } from '../js/art-animals.js';
+import { OBJECT_TYPES as SERIE_2 } from '../js/art-animals-2.js';
 import { OBJECTS, OBJECT_SIZES } from '../js/engine.js';
-import { floorCSS } from '../js/art.js';
+import { objectSVG, floorCSS } from '../js/art.js';
 import { createBoard, tokenHTML } from '../js/board.js';
 import { personColor } from '../js/palette.js';
 
 if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
 
-const ANIMAL_OBJECTS = Object.fromEntries(Object.keys(OBJECTS).filter((t) => OBJECT_TYPES.includes(t))
+const ANIMAL_OBJECTS = Object.fromEntries(Object.keys(OBJECTS).filter((t) => SERIE_1.includes(t) || SERIE_2.includes(t))
   .map((t) => [t, { ...OBJECTS[t], sizes: OBJECT_SIZES[t] || [[1, 1]] }]));
 const SOL = {
   lion: 'sand', tiger: 'grass', elephant: 'sand', giraffe: 'grass', zebra: 'sand', hippo: 'dirt', rhino: 'sand', monkey: 'grass',
   gorilla: 'grass', panda: 'grass', bear: 'stone', kangaroo: 'sand', crocodile: 'sand', snake: 'sand', turtle: 'sand', flamingo: 'grass',
   parrot: 'deck', penguin: 'ice', sealion: 'ice', dolphin: 'stone', peacock: 'cobble', ostrich: 'sand', wolf: 'snow', fox: 'grass',
   camel: 'sand', pig: 'dirt', cow: 'grass', sheep: 'grass', pen: 'grass', feeder: 'dirt', trough: 'dirt', bucket: 'concrete',
+  pool: 'grass', perch: 'deck', kennel: 'grass', monkeyrock: 'grass',
+  donkey: 'grass', goat: 'grass', hen: 'dirt', rooster: 'grass', duck: 'grass', goose: 'grass', rabbit: 'grass', dog: 'tile', cat: 'carpet',
+  deer: 'grass', boar: 'dirt', hedgehog: 'grass', squirrel: 'grass', owl: 'snow', beaver: 'stone', raccoon: 'concrete', eagle: 'snow', reindeer: 'snow',
+  shark: 'water', whale: 'water', octopus: 'sand', jellyfish: 'water', crab: 'sand', ray: 'sand', seahorse: 'water', seaturtle: 'sand', walrus: 'ice', polarbear: 'ice',
+  koala: 'grass', sloth: 'grass', llama: 'grass', toucan: 'grass', chameleon: 'sand', frog: 'water', meerkat: 'sand', cheetah: 'grass', dinosaur: 'sand', unicorn: 'grass',
   pool: 'grass', perch: 'deck', kennel: 'grass', monkeyrock: 'grass',
 };
 const TEMOIN = { id: 'A', name: 'Agathe', gender: 'f', look: { skin: 3, hair: 7, hairColor: 2, accessory: 'hat', bg: 6 } };
@@ -102,7 +114,7 @@ function fiche(type, vues, { titre, large } = {}) {
   return f;
 }
 
-const tous = Object.keys(ANIMAL_OBJECTS), animaux = tous.filter((t) => ANIMAL_OBJECTS[t].kind === 'animal'), decor = tous.filter((t) => !animaux.includes(t));
+const tous = Object.keys(ANIMAL_OBJECTS).filter((t) => SERIE_1.includes(t)), animaux = tous.filter((t) => ANIMAL_OBJECTS[t].kind === 'animal'), decor = tous.filter((t) => !animaux.includes(t));
 const simple = (t) => ANIMAL_OBJECTS[t].sizes.some(([w, h]) => w * h === 1);
 const trois = (t, w = 1, h = 1) => [40, 72, 120].map((px) => vue(t, w, h, px));
 const grille = (id) => document.querySelector(`#${id} .grille`);
@@ -127,7 +139,18 @@ for (const t of tous) for (const [w, h] of ANIMAL_OBJECTS[t].sizes) {
   document.querySelector('.mini-grille').append(vue(t, w, h, 40));
 }
 
-// ------------------------------------------------------------------ deux plans d'exemple
+// ------------------------------------------------------------------ série 2
+const tous2 = Object.keys(ANIMAL_OBJECTS).filter((t) => SERIE_2.includes(t));
+tous2.forEach((t, i) => {
+  const occ = ANIMAL_OBJECTS[t].occ;
+  grille(i < 18 ? 'serie2-1' : i < 28 ? 'serie2-2' : 'serie2-3').append(fiche(t, occ ? [...trois(t), vue(t, 1, 1, 120, [0, 0])] : trois(t), { large: occ }));
+});
+for (const t of tous2) for (const [w, h] of ANIMAL_OBJECTS[t].sizes) {
+  document.getElementById('mini-2').append(vue(t, w, h, 40));
+  if (w > 1) document.querySelector('.grands:not(#grands)').append(fiche(t, [vue(t, w, h, 40), vue(t, w, h, 72), vue(t, w, h, 120)], { titre: `${maj(ANIMAL_OBJECTS[t].n)} ${w} × ${h}` }));
+}
+
+// ------------------------------------------------------------------ plans d'exemple
 const P = (id, name, gender, look) => ({ id, name, gender, look, clues: [] });
 const GENS = [
   TEMOIN,
@@ -173,6 +196,34 @@ plan('ferme', {
   ],
   people: GENS.slice(0, 5),
 }, [[0, 2], [1, 0], [2, 4], [3, 1], [4, 3]]);
+
+plan('aquarium', {
+  size: 6,
+  rooms: [
+    { key: 'a', name: 'Grand bassin', floor: 'water' }, { key: 'b', name: 'Banquise', floor: 'ice' }, { key: 'c', name: 'Galerie', floor: 'tile' },
+    { key: 'd', name: 'Lagon', floor: 'sand' }, { key: 'e', name: 'Récif', floor: 'water' },
+  ],
+  roomMap: ['aaaabb', 'aaaabb', 'accccb', 'dddcee', 'dddcee', 'dddcee'],
+  objects: [
+    ob('whale', 0, 0, 2, 1), ob('shark', 1, 1, 2, 1), ob('jellyfish', 0, 3), ob('polarbear', 0, 4), ob('walrus', 1, 5), ob('penguin', 2, 5), ob('seaturtle', 2, 0),
+    ob('bench', 2, 2, 2, 1), ob('crab', 3, 0), ob('ray', 4, 1), ob('octopus', 5, 0, 2, 1), ob('seahorse', 3, 4), ob('dolphin', 4, 5), ob('frog', 5, 4), ob('bucket', 5, 3),
+  ],
+  people: GENS,
+}, [[0, 5], [1, 0], [2, 3], [3, 1], [4, 4], [5, 2]]);
+
+plan('foret', {
+  size: 5,
+  rooms: [
+    { key: 'a', name: 'Clairière', floor: 'grass' }, { key: 'b', name: 'Sommet', floor: 'snow' }, { key: 'c', name: 'Sentier', floor: 'dirt' },
+    { key: 'd', name: 'Rivière', floor: 'water' }, { key: 'e', name: 'Sous-bois', floor: 'grass' },
+  ],
+  roomMap: ['aaabb', 'aaabb', 'ccccb', 'ddeee', 'ddeee'],
+  objects: [
+    ob('deer', 0, 1), ob('unicorn', 1, 0), ob('rabbit', 1, 2), ob('tree', 0, 0), ob('eagle', 0, 4), ob('reindeer', 1, 3), ob('hedgehog', 2, 1), ob('donkey', 2, 2),
+    ob('raccoon', 2, 0), ob('beaver', 3, 0), ob('duck', 4, 1), ob('squirrel', 3, 3), ob('owl', 3, 4), ob('boar', 4, 2), ob('bear', 4, 3),
+  ],
+  people: GENS.slice(0, 5),
+}, [[1, 0], [0, 3], [2, 2], [3, 1], [4, 4]]);
 
 document.body.dataset.ready = '1';
 </script>
