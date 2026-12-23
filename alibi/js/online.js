@@ -387,9 +387,23 @@ export function wake({ load = false } = {}) {
   });
 }
 
+// Le navigateur annonce le retour du réseau avant qu'il soit vraiment utilisable : le premier envoi
+// peut échouer. Tant que des scores attendent, on réessaie quelques fois, de plus en plus tard.
+const RETRY_AFTER = [2500, 8000, 20000];
+let retryTimer = 0;
+function retryLater(n = 0) {
+  clearTimeout(retryTimer);
+  if (n >= RETRY_AFTER.length) return;
+  retryTimer = setTimeout(() => {
+    if (offline() || !hasAccount() || !getOutbox().length) return;
+    wake({ load: true });
+    retryLater(n + 1);
+  }, RETRY_AFTER[n]);
+}
+
 export function start() {
   if (!enabled()) return;
-  window.addEventListener('online', () => { patchState({ up: null }); emit('change'); wake({ load: true }); });
+  window.addEventListener('online', () => { patchState({ up: null }); emit('change'); wake({ load: true }); retryLater(); });
   window.addEventListener('offline', () => emit('change'));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
   wake({ load: true });
