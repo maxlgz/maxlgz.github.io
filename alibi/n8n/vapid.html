@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Alibi : clés des notifications</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; }
+  textarea { width: 100%; box-sizing: border-box; font: 13px/1.4 ui-monospace, monospace; padding: .6rem; }
+  button { font: inherit; padding: .5rem 1rem; cursor: pointer; }
+  h2 { font-size: 1.1rem; margin: 1.6rem 0 .3rem; }
+  p { margin: .3rem 0 .6rem; }
+</style>
+</head>
+<body>
+<h1>Clés des notifications d’Alibi</h1>
+<p>Les clés sont créées dans ce navigateur. Elles ne sont ni envoyées, ni enregistrées : en quittant la page, elles sont perdues.
+  À faire <strong>une seule fois</strong> : changer de clés annule tous les abonnements aux notifications.</p>
+<p><button id="make" type="button">Créer une paire de clés</button> <span id="state" role="status"></span></p>
+<div id="out" hidden>
+  <h2>1. Clé publique</h2>
+  <p>À coller dans <code>vapidPublicKey</code>, nœud « Config », dans les <strong>deux</strong> workflows.</p>
+  <textarea id="public" rows="2" readonly></textarea>
+  <button type="button" data-copy="public">Copier</button>
+  <h2>2. Clé privée (secrète)</h2>
+  <p>Dans n8n : nouvel identifiant « JWT Auth », Key Type « PEM Key », Algorithm « ES256 », champ « Private Key ». À coller telle quelle, sur une seule ligne. Ne la mettez nulle part ailleurs.</p>
+  <textarea id="private" rows="6" readonly></textarea>
+  <button type="button" data-copy="private">Copier</button>
+  <h2>3. Clé publique au format PEM</h2>
+  <p>Même identifiant, champ « Public Key ».</p>
+  <textarea id="publicPem" rows="5" readonly></textarea>
+  <button type="button" data-copy="publicPem">Copier</button>
+</div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const base64 = (buffer) => btoa(String.fromCharCode(...new Uint8Array(buffer)));
+  const base64url = (buffer) => base64(buffer).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  // PEM sur une seule ligne, avec des espaces : le champ de n8n supprime les retours à la ligne au collage
+  // (la clé deviendrait illisible), alors qu'il sait rétablir les lignes à partir des espaces.
+  const pem = (label, buffer) => `-----BEGIN ${label}----- ${base64(buffer).match(/.{1,64}/g).join(' ')} -----END ${label}-----`;
+
+  $('make').addEventListener('click', async () => {
+    try {
+      const { publicKey, privateKey } = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+      $('public').value = base64url(await crypto.subtle.exportKey('raw', publicKey));
+      $('private').value = pem('PRIVATE KEY', await crypto.subtle.exportKey('pkcs8', privateKey));
+      $('publicPem').value = pem('PUBLIC KEY', await crypto.subtle.exportKey('spki', publicKey));
+      $('out').hidden = false;
+      $('make').disabled = true;
+      $('state').textContent = 'Clés créées.';
+    } catch (e) {
+      $('state').textContent = 'Ce navigateur ne permet pas de créer les clés ici. Ouvrez la page en https ou depuis un autre navigateur.';
+    }
+  });
+  document.addEventListener('click', async (e) => {
+    const id = e.target.dataset && e.target.dataset.copy;
+    if (!id) return;
+    $(id).select();
+    try { await navigator.clipboard.writeText($(id).value); $('state').textContent = 'Copié.'; } catch { document.execCommand('copy'); }
+  });
+</script>
+</body>
+</html>

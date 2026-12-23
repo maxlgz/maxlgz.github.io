@@ -14,6 +14,7 @@ import { GUIDE_LEVEL } from './guide-level.js';
 import { createGuide } from './guide.js';
 
 const app = document.getElementById('app');
+const TEST_SAVE = 'alibi:save:test';
 const DIFFS = [
   { d: 1, label: 'Facile', meta: 'pour se faire la main', tone: 'mint' },
   { d: 2, label: 'Moyen', meta: 'quelques détours', tone: 'sun' },
@@ -475,7 +476,8 @@ function renderGame(level, { test = false } = {}) {
   };
   current = mountGame(app, {
     level,
-    persist: !test,
+    // Essai depuis l'éditeur : sauvegarde à part, pour survivre à un rechargement sans toucher au vrai niveau.
+    saveAs: test ? { key: TEST_SAVE, store: 'session' } : null,
     exitLabel: test ? 'Retour à l’éditeur' : 'Accueil',
     onExit: test ? backToEditor : () => { location.hash = '#/'; },
     onSolved: test ? () => null : (res) => recordSolve(level.id, res),
@@ -532,6 +534,7 @@ async function renderEditor(id, token) {
       level: level ? JSON.parse(JSON.stringify(level)) : null,
       onTest: (raw) => {
         writeJSON('alibi:test', raw, 'session');
+        writeJSON(TEST_SAVE, undefined, 'session'); // chaque nouvel essai repart d'un plan vide
         location.hash = '#/test';
       },
       onExit: () => { location.hash = '#/'; },

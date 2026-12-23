@@ -20,6 +20,8 @@ const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const FLOOR_NAMES = {
   grass: 'Herbe', wood: 'Bois', parquet: 'Parquet', tile: 'Carrelage', stone: 'Pierre', carpet: 'Moquette',
   sand: 'Sable', snow: 'Neige', concrete: 'Béton', deck: 'Terrasse', marble: 'Marbre', gravel: 'Gravier',
+  metal: 'Métal', water: 'Eau', tatami: 'Tatami', checker: 'Damier', dirt: 'Terre', ice: 'Glace', moon: 'Sol lunaire',
+  brick: 'Brique', cobble: 'Pavés', terrazzo: 'Granito', asphalt: 'Bitume', hex: 'Tomettes', cave: 'Roche',
 };
 const ACCESSORIES = ['none', 'glasses', 'hat', 'cap', 'beard', 'moustache', 'earrings', 'scarf', 'bow'];
 const ACC_NAMES = {
@@ -330,7 +332,13 @@ export function mountEditor(root, { level = null, onTest, onExit } = {}) {
     updateDirty();
     if (rp) renderPanel();
   }
-  function updateDirty() { $('.ed-dirty').textContent = isDirty() ? '● modifications non enregistrées' : ''; }
+  // Modifications non enregistrées : le navigateur demande confirmation avant de recharger ou fermer.
+  const onBeforeUnload = (e) => { e.preventDefault(); e.returnValue = ''; };
+  function updateDirty() {
+    const dirty = isDirty();
+    $('.ed-dirty').textContent = dirty ? '● modifications non enregistrées' : '';
+    window[dirty ? 'addEventListener' : 'removeEventListener']('beforeunload', onBeforeUnload);
+  }
 
   /* ---- interactions plateau ---- */
   function applyCell(r, c) {
@@ -1040,6 +1048,7 @@ export function mountEditor(root, { level = null, onTest, onExit } = {}) {
   return {
     destroy() {
       destroyed = true;
+      window.removeEventListener('beforeunload', onBeforeUnload);
       if (isListening()) stopAmbience();
       timers.forEach((t) => clearTimeout(t));
       timers.clear();

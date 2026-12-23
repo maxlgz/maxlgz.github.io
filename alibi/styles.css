@@ -46,7 +46,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+/* overscroll : pas de « tirer pour rafraîchir » (Android) ; le défilement de la page reste normal. */
+html { -webkit-text-size-adjust: 100%; overscroll-behavior-y: contain; }
 
 body {
   margin: 0;

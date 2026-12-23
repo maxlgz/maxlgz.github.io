@@ -90,6 +90,34 @@ export const OBJECTS = {
   snowman:    { occ: false, g: 'm', n: 'bonhomme de neige', pl: 'bonshommes de neige' },
   hay:        { occ: false, g: 'f', n: 'botte de foin',     pl: 'bottes de foin' },
   billiard:   { occ: false, g: 'm', n: 'billard',           pl: 'billards' },
+
+  // Lot C — fête, secours, mine, cinéma, couture
+  // Occupables
+  gondola:    { occ: true, g: 'f', n: 'nacelle',          pl: 'nacelles',           on: 'dans' },
+  bumper:     { occ: true, g: 'f', n: 'auto tamponneuse', pl: 'autos tamponneuses', on: 'dans' },
+  trampoline: { occ: true, g: 'm', n: 'trampoline',       pl: 'trampolines',        on: 'sur' },
+  basket:     { occ: true, g: 'm', n: 'panier',           pl: 'paniers',            on: 'assis dans' },
+  scale:      { occ: true, g: 'f', n: 'balance',          pl: 'balances',           on: 'sur' },
+  firetruck:  { occ: true, g: 'm', n: 'camion',           pl: 'camions',            on: 'dans' },
+  minecart:   { occ: true, g: 'm', n: 'wagonnet',         pl: 'wagonnets',          on: 'dans' },
+  pouf:       { occ: true, g: 'm', n: 'pouf',             pl: 'poufs',              on: 'assis sur' },
+  // Bloquants
+  ferris:       { occ: false, g: 'f', n: 'grande roue',        pl: 'grandes roues' },
+  candyfloss:   { occ: false, g: 'f', n: 'barbe à papa',       pl: 'barbes à papa' },
+  target:       { occ: false, g: 'f', n: 'cible',              pl: 'cibles' },
+  cage:         { occ: false, g: 'f', n: 'cage',               pl: 'cages' },
+  hydrant:      { occ: false, g: 'f', n: "borne d'incendie",   pl: "bornes d'incendie" },
+  extinguisher: { occ: false, g: 'm', n: 'extincteur',         pl: 'extincteurs' },
+  goldpile:     { occ: false, g: 'm', n: "tas d'or",           pl: "tas d'or" },
+  drill:        { occ: false, g: 'f', n: 'foreuse',            pl: 'foreuses' },
+  lantern:      { occ: false, g: 'f', n: 'lanterne',           pl: 'lanternes' },
+  camera:       { occ: false, g: 'f', n: 'caméra',             pl: 'caméras' },
+  spotlight:    { occ: false, g: 'm', n: 'projecteur',         pl: 'projecteurs' },
+  backdrop:     { occ: false, g: 'm', n: 'décor',              pl: 'décors' },
+  vanity:       { occ: false, g: 'f', n: 'table de maquillage', pl: 'tables de maquillage' },
+  sewing:       { occ: false, g: 'f', n: 'machine à coudre',   pl: 'machines à coudre' },
+  dressform:    { occ: false, g: 'm', n: 'mannequin',          pl: 'mannequins' },
+  ironing:      { occ: false, g: 'f', n: 'planche à repasser', pl: 'planches à repasser' },
 };
 
 // Tailles autorisées [w, h] par type (orientations listées) ; type absent = 1×1 seul.
@@ -106,11 +134,15 @@ export const OBJECT_SIZES = {
   console: [[1, 1], [2, 1], [1, 2]],
   // Lot B
   towel: [[1, 1], [1, 2], [2, 1]], blackboard: [[1, 1], [2, 1], [1, 2]], billiard: [[2, 1], [1, 2]],
+  // Lot C
+  trampoline: [[1, 1], [2, 2]], firetruck: [[2, 1], [3, 1]], ferris: [[2, 2]], drill: [[2, 1]],
+  backdrop: [[2, 1], [3, 1]], ironing: [[2, 1], [1, 2]],
 };
 
 export const FLOORS = ['grass', 'wood', 'parquet', 'tile', 'stone', 'carpet', 'sand', 'snow',
   'concrete', 'deck', 'marble', 'gravel',
-  'metal', 'water', 'tatami', 'checker', 'dirt', 'ice', 'moon', 'brick', 'cobble'];
+  'metal', 'water', 'tatami', 'checker', 'dirt', 'ice', 'moon', 'brick', 'cobble',
+  'terrazzo', 'asphalt', 'hex', 'cave'];
 
 export const CLUE_TYPES = [
   { t: 'room',         label: 'Dans la pièce',                 fields: ['room'], negatable: true },
