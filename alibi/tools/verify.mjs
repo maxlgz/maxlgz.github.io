@@ -2,9 +2,10 @@
 // Vérifie chaque niveau de alibi/js/levels.js : structure, unicité de la solution, meurtrier,
 // et pour les variantes : le témoin menteur (twist.liar) et l'arme du crime (twist.weapon).
 // Usage : node alibi/tools/verify.mjs [module.js]   (code de sortie ≠ 0 si un niveau n'a pas exactement une solution)
-// Sans argument : alibi/js/levels.js ; sinon un module qui exporte LEVELS (essais de niveaux).
+// Sans argument : alibi/js/levels.js, et contrôle de la liste hors ligne precache.json ; sinon un module qui exporte LEVELS (essais de niveaux).
 import { pathToFileURL } from 'node:url';
 const { LEVELS } = await import(process.argv[2] ? pathToFileURL(process.argv[2]).href : '../js/levels.js');
+import { precacheProblems } from './gen-precache.mjs';
 import { validateLevel, solve, murdererOf, evaluate, prepare, dims, liarOf, weaponOf, OBJECTS } from '../js/engine.js';
 
 // « 6×6 » pour un carré ; « 6×9 » = lignes×colonnes pour un rectangle.
@@ -69,6 +70,14 @@ for (const raw of LEVELS) {
     + (extra.length ? `  ${extra.join('  ')}` : '')
     + (problems.length ? `  ⚠ ${problems.join(' ; ')}` : '')
     + (warnings.length ? `\n    avertissements : ${warnings.join(' | ')}` : ''));
+}
+
+if (!process.argv[2]) {
+  const problems = precacheProblems();
+  if (problems.length) failed++;
+  console.log(problems.length
+    ? `\n✗ precache.json n’est plus à jour (relancer node alibi/tools/gen-precache.mjs) :\n  ${problems.join('\n  ')}`
+    : '\n✓ precache.json à jour : tout le jeu sera disponible hors ligne.');
 }
 
 console.log(failed ? `\n${failed} problème(s).` : `\n${LEVELS.length} niveau(x) vérifié(s), tous à solution unique.`);

@@ -3,6 +3,7 @@
 import { openModal, esc, formatTime, ICONS } from './game.js';
 import { play } from './sound.js';
 import * as online from './online.js';
+import { isIOS, installed } from './pwa.js';
 
 const WAIT_MS = 2000; // attente maximale de la première réponse du service avant de laisser jouer
 const RANK_WAIT_MS = 10_000;
@@ -354,8 +355,6 @@ function openAccount(back) {
 }
 
 /* ---------------- réglages : rappel quotidien ---------------- */
-const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const installed = () => navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
 const canPush = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 const PUSH_TITLE = 'Rappel de l’enquête du jour';
 const PUSH_REFUSED = 'Notifications refusées : autorise-les dans les réglages du navigateur.';

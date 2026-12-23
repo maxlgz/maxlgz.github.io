@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Générateur des enquêtes du jour : un fichier par date dans alibi/daily/, plus index.json.
+// Générateur des enquêtes du jour : un fichier par date dans alibi/daily/, plus index.json (et precache.json).
 //   node alibi/tools/gen-daily.mjs                              prolonge de 60 jours après la dernière date
 //   node alibi/tools/gen-daily.mjs --days 120                   idem, 120 jours
 //   node alibi/tools/gen-daily.mjs --from 2026-12-23 --days 120
@@ -11,6 +11,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { generateClues, explain, weaponOf, prepare, OBJECTS, OBJECT_SIZES } from '../js/engine.js';
 import { LOOK_OPTIONS } from '../js/art-people.js';
+import { writePrecache } from './gen-precache.mjs';
 import { THEMES, NAMES } from './daily-themes.mjs';
 import {
   DAILY_DIR, dayNumber, dateOfDay, isDate, weekdayOf, formatOf, roomRange, planProblems, clueProblems, levelProblems, infoOf, labelFits,
@@ -371,6 +372,7 @@ function main() {
   const info = Object.fromEntries(dates.map((d) => [d, infoOf(JSON.parse(fs.readFileSync(path.join(out, `${d}.json`), 'utf8')))]));
   const index = JSON.stringify({ dates, generated: new Date().toISOString(), info }).replace(/("info":\{|\],)/g, '$1\n');
   fs.writeFileSync(path.join(out, 'index.json'), `${index}\n`);
+  if (out === DAILY_DIR) writePrecache(); // les nouvelles enquêtes doivent aussi être disponibles hors ligne
   if (total.made) {
     console.log(`\n${total.made} jour(s) écrit(s) en ${(total.ms / 1000).toFixed(1)} s (${(total.ms / total.made).toFixed(0)} ms en moyenne, ${total.max.toFixed(0)} ms au pire).`);
     console.log(`${total.plans} plans, ${total.tries} appels au générateur d'indices, ${total.sets} jeux obtenus, ${total.kept} conformes (rejet : ${(100 * (1 - total.kept / total.sets)).toFixed(0)} %).`);
