@@ -77,11 +77,11 @@ const P = id => L.people.find(p => p.id === id);
 const chk = (pl, id, clue) => checkClue(L, pl, P(id), clue);
 
 console.log('Catalogue et préparation');
-test('OBJECTS contient les 34 types du contrat d’origine et les 98 ajoutés, complets', () => {
+test('OBJECTS contient les 34 types du contrat d’origine et les 136 ajoutés, complets', () => {
   const ids = ['tree', 'bush', 'rock', 'plant', 'shelf', 'table', 'desk', 'counter', 'wardrobe', 'barrel', 'crate',
     'statue', 'fountain', 'piano', 'stove', 'fireplace', 'lamp', 'telescope', 'aquarium', 'well',
     'chair', 'armchair', 'sofa', 'stool', 'bench', 'bed', 'deckchair', 'hammock', 'rug', 'bathtub', 'boat', 'car', 'tent', 'stage'];
-  assert.equal(Object.keys(OBJECTS).length, 34 + 38 + 24 + 36);
+  assert.equal(Object.keys(OBJECTS).length, 34 + 38 + 24 + 36 + 38);
   for (const id of ids) {
     const o = OBJECTS[id];
     assert.ok(o, id);
@@ -1176,10 +1176,10 @@ test('objets : « de l’horloge », « l’herbier », mais « le hamac », « 
   assert.equal(strip(clueHTML(one, one.people[1], { t: 'beside', obj: 'hammock' })), 'Il était à côté du hamac.');
   assert.equal(strip(clueHTML(one, one.people[1], { t: 'dir', dir: 'S', of: { obj: 'hammock' } })), 'Il était sur une ligne en dessous de celle du hamac.');
   assert.equal(strip(clueHTML(one, one.people[1], { t: 'sees', obj: 'hammock', not: true })), 'Il ne voyait pas le hamac.');
-  assert.equal(Object.keys(OBJECTS).length, 34 + 38 + 24 + 36);
+  assert.equal(Object.keys(OBJECTS).length, 34 + 38 + 24 + 36 + 38);
 });
 
-test('animaux et accessoires : les 36 types, genres, élisions, pluriels et prépositions', () => {
+test('animaux et accessoires : les 74 types, genres, élisions, pluriels et prépositions', () => {
   // [au singulier défini avec « à côté », à l'indéfini, au pluriel]
   const T = {
     lion: ['du lion', "d'un lion", 'lions'], tiger: ['du tigre', "d'un tigre", 'tigres'],
@@ -1200,9 +1200,32 @@ test('animaux et accessoires : les 36 types, genres, élisions, pluriels et pré
     trough: ["de l'abreuvoir", "d'un abreuvoir", 'abreuvoirs'], bucket: ['du seau de poissons', "d'un seau de poissons", 'seaux de poissons'],
     pool: ['du bassin', "d'un bassin", 'bassins'], perch: ['du perchoir', "d'un perchoir", 'perchoirs'],
     kennel: ['de la niche', "d'une niche", 'niches'], monkeyrock: ['du rocher à singes', "d'un rocher à singes", 'rochers à singes'],
+    // seconde série
+    donkey: ["de l'âne", "d'un âne", 'ânes'], goat: ['de la chèvre', "d'une chèvre", 'chèvres'],
+    hen: ['de la poule', "d'une poule", 'poules'], rooster: ['du coq', "d'un coq", 'coqs'],
+    duck: ['du canard', "d'un canard", 'canards'], goose: ["de l'oie", "d'une oie", 'oies'],
+    rabbit: ['du lapin', "d'un lapin", 'lapins'], dog: ['du chien', "d'un chien", 'chiens'],
+    cat: ['du chat', "d'un chat", 'chats'], deer: ['du cerf', "d'un cerf", 'cerfs'],
+    boar: ['du sanglier', "d'un sanglier", 'sangliers'], hedgehog: ['du hérisson', "d'un hérisson", 'hérissons'],
+    squirrel: ["de l'écureuil", "d'un écureuil", 'écureuils'], owl: ['du hibou', "d'un hibou", 'hiboux'],
+    beaver: ['du castor', "d'un castor", 'castors'], raccoon: ['du raton laveur', "d'un raton laveur", 'ratons laveurs'],
+    eagle: ["de l'aigle", "d'un aigle", 'aigles'], reindeer: ['du renne', "d'un renne", 'rennes'],
+    shark: ['du requin', "d'un requin", 'requins'], whale: ['de la baleine', "d'une baleine", 'baleines'],
+    octopus: ['de la pieuvre', "d'une pieuvre", 'pieuvres'], jellyfish: ['de la méduse', "d'une méduse", 'méduses'],
+    crab: ['du crabe', "d'un crabe", 'crabes'], ray: ['de la raie', "d'une raie", 'raies'],
+    seahorse: ["de l'hippocampe", "d'un hippocampe", 'hippocampes'], seaturtle: ['de la tortue de mer', "d'une tortue de mer", 'tortues de mer'],
+    walrus: ['du morse', "d'un morse", 'morses'], polarbear: ["de l'ours polaire", "d'un ours polaire", 'ours polaires'],
+    koala: ['du koala', "d'un koala", 'koalas'], sloth: ['du paresseux', "d'un paresseux", 'paresseux'],
+    llama: ['du lama', "d'un lama", 'lamas'], toucan: ['du toucan', "d'un toucan", 'toucans'],
+    chameleon: ['du caméléon', "d'un caméléon", 'caméléons'], frog: ['de la grenouille', "d'une grenouille", 'grenouilles'],
+    meerkat: ['du suricate', "d'un suricate", 'suricates'], cheetah: ['du guépard', "d'un guépard", 'guépards'],
+    dinosaur: ['du dinosaure', "d'un dinosaure", 'dinosaures'], unicorn: ['de la licorne', "d'une licorne", 'licornes'],
   };
-  const ON = { camel: 'sur le chameau', pen: "dans l'enclos", pool: 'dans le bassin', monkeyrock: 'sur le rocher à singes' };
+  const ON = { camel: 'sur le chameau', pen: "dans l'enclos", pool: 'dans le bassin', monkeyrock: 'sur le rocher à singes',
+    donkey: "sur l'âne", llama: 'sur le lama', unicorn: 'sur la licorne' };
   assert.deepEqual(Object.keys(OBJECTS).slice(96), Object.keys(T));
+  for (const [t, o] of Object.entries(OBJECTS)) assert.equal(!!o.fam, o.kind === 'animal', t); // tout animal a son rayon dans l'éditeur
+  assert.equal(Object.values(OBJECTS).filter(o => o.kind === 'animal').length, 66);
   for (const [t, [def, indef, pl]] of Object.entries(T)) {
     const plan = n => prepare(base({ objects: Array.from({ length: n }, (_, i) => ({ type: t, r: i * 2, c: 0 })) }));
     const one = plan(1), two = plan(2), say = (lv, clue) => strip(clueHTML(lv, lv.people[0], clue));
