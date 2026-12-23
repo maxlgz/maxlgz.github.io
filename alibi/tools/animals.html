@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alibi — planche des animaux</title>
-<!-- Planche de présentation : les dessins de js/art-animals.js, avant leur entrée dans le jeu.
+<!-- Planche de présentation : les dessins de js/art-animals.js, tels que le catalogue du jeu les décrit.
      ?theme=dark pour le thème sombre. -->
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../theme-dark.css">
@@ -36,7 +36,7 @@
 </head>
 <body>
 <main class="planche">
-  <section id="intro"><h1>Les animaux d'Alibi</h1><p>Dessins proposés : rien n'est encore dans le jeu. Trois tailles : 40, 72 et 120 px. « Bloquant » : personne ne s'y tient. « Occupable » : une personne peut s'y tenir.</p></section>
+  <section id="intro"><h1>Les animaux d'Alibi</h1><p>Tous sont dans le catalogue du jeu. Trois tailles : 40, 72 et 120 px. « Bloquant » : personne ne s'y tient. « Occupable » : une personne peut s'y tenir.</p></section>
   <section id="animaux-1"><h2>Animaux (1 sur 2)</h2><div class="grille"></div></section>
   <section id="animaux-2"><h2>Animaux (2 sur 2)</h2><div class="grille"></div></section>
   <section id="accessoires"><h2>Accessoires de zoo et de ferme</h2><div class="grille"></div>
@@ -47,13 +47,16 @@
 </main>
 
 <script type="module">
-import { objectSVG, ANIMAL_OBJECTS } from '../js/art-animals.js';
+import { objectSVG, OBJECT_TYPES } from '../js/art-animals.js';
+import { OBJECTS, OBJECT_SIZES } from '../js/engine.js';
 import { floorCSS } from '../js/art.js';
 import { createBoard, tokenHTML } from '../js/board.js';
 import { personColor } from '../js/palette.js';
 
 if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
 
+const ANIMAL_OBJECTS = Object.fromEntries(Object.keys(OBJECTS).filter((t) => OBJECT_TYPES.includes(t))
+  .map((t) => [t, { ...OBJECTS[t], sizes: OBJECT_SIZES[t] || [[1, 1]] }]));
 const SOL = {
   lion: 'sand', tiger: 'grass', elephant: 'sand', giraffe: 'grass', zebra: 'sand', hippo: 'dirt', rhino: 'sand', monkey: 'grass',
   gorilla: 'grass', panda: 'grass', bear: 'stone', kangaroo: 'sand', crocodile: 'sand', snake: 'sand', turtle: 'sand', flamingo: 'grass',
@@ -137,12 +140,7 @@ const GENS = [
 const ob = (type, r, c, w = 1, h = 1) => ({ type, r, c, w, h });
 
 function plan(id, niveau, places) {
-  const { el, cells, level } = createBoard({ id, title: id, ...niveau });
-  // createBoard ne connaît pas encore ces dessins : on les pose à la place de l'image de repli.
-  for (const o of el.querySelectorAll('.board-object')) {
-    const t = o.dataset.type, [w, h] = (({ w = 1, h = 1 }) => [w, h])(level.objects[[...o.parentNode.children].indexOf(o)]);
-    if (ANIMAL_OBJECTS[t]) o.innerHTML = objectSVG(t, { w, h });
-  }
+  const { el, cells } = createBoard({ id, title: id, ...niveau });
   niveau.people.forEach((p, i) => { const [r, c] = places[i]; cells[r][c].querySelector('.cell-layer').innerHTML = tokenHTML(p); });
   document.getElementById(id).append(el);
 }

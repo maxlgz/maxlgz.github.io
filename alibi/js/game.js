@@ -1,5 +1,5 @@
 // Alibi — écran de jeu.
-import { prepare, personCluesHTML, checkClue, evaluate, solve, canPlace, explain, weaponOf, OBJECTS, CLUE_TYPES } from './engine.js';
+import { prepare, personCluesHTML, checkClue, evaluate, solve, canPlace, explain, elides, weaponOf, OBJECTS, CLUE_TYPES } from './engine.js';
 import { objectSVG } from './art.js';
 import { createBoard, tokenHTML } from './board.js';
 import { colorOf } from './palette.js';
@@ -99,7 +99,7 @@ const cap1 = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 function objDef(type) {
   const o = OBJECTS[type];
   if (!o) return esc(type);
-  if (/^[aeiouyéèêâîô]/i.test(o.n) || (/^h/i.test(o.n) && !/^h(all|angar|alle|amac|ublot|aut|ach|arpe|ibou|être|oux|otte)/i.test(o.n))) return `l’${esc(o.n)}`;
+  if (elides(o.n)) return `l’${esc(o.n)}`;
   return o.g === 'f' ? `la ${esc(o.n)}` : `le ${esc(o.n)}`;
 }
 
@@ -360,7 +360,7 @@ export function mountGame(root, opts = {}) {
       if (!items.length) return '';
       return `<div class="legend-group${occ ? '' : ' legend-group--block'}"><h3>${title}</h3><ul>${items.map(([t, k]) => {
         const o = OBJECTS[t];
-        return `<li><button type="button" class="legend-chip" data-type="${esc(t)}" aria-label="Montrer ${k > 1 ? `les ${esc(o.pl)}` : (/^[aeiouyéèêâî]/i.test(o.n) ? `l’${esc(o.n)}` : o.g === 'f' ? `la ${esc(o.n)}` : `le ${esc(o.n)}`)} sur le plan">`
+        return `<li><button type="button" class="legend-chip" data-type="${esc(t)}" aria-label="Montrer ${k > 1 ? `les ${esc(o.pl)}` : (elides(o.n) ? `l’${esc(o.n)}` : o.g === 'f' ? `la ${esc(o.n)}` : `le ${esc(o.n)}`)} sur le plan">`
           + `<span class="legend-thumb" aria-hidden="true">${objectSVG(t, { w: 1, h: 1 })}</span>`
           + `<span class="legend-name">${esc(cap(o.n))}</span>${k > 1 ? `<span class="legend-count">×${k}</span>` : ''}</button></li>`;
       }).join('')}</ul></div>`;

@@ -1,5 +1,5 @@
 // Alibi — les ANIMAUX (et quelques accessoires de zoo et de ferme), style « Cartoon franc ».
-// Lot PROPOSÉ, pas encore branché dans le jeu : seule la planche tools/animals.html l'importe.
+// Libellés, genres, rôles et tailles : OBJECTS et OBJECT_SIZES de engine.js. Planche : tools/animals.html.
 // Module pur : aucun DOM. objectSVG(type, { w, h }) → <svg viewBox="0 0 w*100 h*100"> ; 100 unités par
 // case, marge ≈ 6. Autonome : les petits outils de dessin sont recopiés de art-objects-c.js.
 
@@ -550,48 +550,6 @@ const FIT = {
   perch: 'translate(1.1 2.2) scale(0.98)',
   kennel: 'translate(2.6 4.5) scale(0.95)',
   monkeyrock: 'translate(1.1 2.9) scale(0.97)',
-};
-
-/** Tableau proposé (non branché). n = libellé, g = genre, pl = pluriel, occ = occupable, on = préposition,
- *  sizes = tailles [w, h] dessinées. Même forme que OBJECTS et OBJECT_SIZES de engine.js. */
-export const ANIMAL_OBJECTS = {
-  lion:       { kind: 'animal', occ: false, g: 'm', n: 'lion',        pl: 'lions',        sizes: [[1, 1]] },
-  tiger:      { kind: 'animal', occ: false, g: 'm', n: 'tigre',       pl: 'tigres',       sizes: [[1, 1]] },
-  elephant:   { kind: 'animal', occ: false, g: 'm', n: 'éléphant',    pl: 'éléphants',    sizes: [[1, 1], [2, 1]] },
-  giraffe:    { kind: 'animal', occ: false, g: 'f', n: 'girafe',      pl: 'girafes',      sizes: [[1, 1], [1, 2]] },
-  zebra:      { kind: 'animal', occ: false, g: 'm', n: 'zèbre',       pl: 'zèbres',       sizes: [[1, 1]] },
-  hippo:      { kind: 'animal', occ: false, g: 'm', n: 'hippopotame', pl: 'hippopotames', sizes: [[1, 1]] },
-  rhino:      { kind: 'animal', occ: false, g: 'm', n: 'rhinocéros',  pl: 'rhinocéros',   sizes: [[1, 1]] },
-  monkey:     { kind: 'animal', occ: false, g: 'm', n: 'singe',       pl: 'singes',       sizes: [[1, 1]] },
-  gorilla:    { kind: 'animal', occ: false, g: 'm', n: 'gorille',     pl: 'gorilles',     sizes: [[1, 1]] },
-  panda:      { kind: 'animal', occ: false, g: 'm', n: 'panda',       pl: 'pandas',       sizes: [[1, 1]] },
-  bear:       { kind: 'animal', occ: false, g: 'm', n: 'ours',        pl: 'ours',         sizes: [[1, 1]] },
-  kangaroo:   { kind: 'animal', occ: false, g: 'm', n: 'kangourou',   pl: 'kangourous',   sizes: [[1, 1]] },
-  crocodile:  { kind: 'animal', occ: false, g: 'm', n: 'crocodile',   pl: 'crocodiles',   sizes: [[1, 1], [2, 1]] },
-  snake:      { kind: 'animal', occ: false, g: 'm', n: 'serpent',     pl: 'serpents',     sizes: [[1, 1], [2, 1]] },
-  turtle:     { kind: 'animal', occ: false, g: 'f', n: 'tortue',      pl: 'tortues',      sizes: [[1, 1]] },
-  flamingo:   { kind: 'animal', occ: false, g: 'm', n: 'flamant rose', pl: 'flamants roses', sizes: [[1, 1]] },
-  parrot:     { kind: 'animal', occ: false, g: 'm', n: 'perroquet',   pl: 'perroquets',   sizes: [[1, 1]] },
-  penguin:    { kind: 'animal', occ: false, g: 'm', n: 'manchot',     pl: 'manchots',     sizes: [[1, 1]] },
-  sealion:    { kind: 'animal', occ: false, g: 'f', n: 'otarie',      pl: 'otaries',      sizes: [[1, 1]] },
-  dolphin:    { kind: 'animal', occ: false, g: 'm', n: 'dauphin',     pl: 'dauphins',     sizes: [[1, 1], [2, 1]] },
-  peacock:    { kind: 'animal', occ: false, g: 'm', n: 'paon',        pl: 'paons',        sizes: [[1, 1]] },
-  ostrich:    { kind: 'animal', occ: false, g: 'f', n: 'autruche',    pl: 'autruches',    sizes: [[1, 1]] },
-  wolf:       { kind: 'animal', occ: false, g: 'm', n: 'loup',        pl: 'loups',        sizes: [[1, 1]] },
-  fox:        { kind: 'animal', occ: false, g: 'm', n: 'renard',      pl: 'renards',      sizes: [[1, 1]] },
-  camel:      { kind: 'animal', occ: true,  g: 'm', n: 'chameau',     pl: 'chameaux',     on: 'sur', sizes: [[1, 1]] },
-  pig:        { kind: 'animal', occ: false, g: 'm', n: 'cochon',      pl: 'cochons',      sizes: [[1, 1]] },
-  cow:        { kind: 'animal', occ: false, g: 'f', n: 'vache',       pl: 'vaches',       sizes: [[1, 1]] },
-  sheep:      { kind: 'animal', occ: false, g: 'm', n: 'mouton',      pl: 'moutons',      sizes: [[1, 1]] },
-  // Accessoires
-  pen:        { kind: 'decor', occ: true,  g: 'm', n: 'enclos',          pl: 'enclos',            on: 'dans', sizes: [[2, 1], [1, 2]] },
-  feeder:     { kind: 'decor', occ: false, g: 'f', n: 'mangeoire',       pl: 'mangeoires',        sizes: [[1, 1]] },
-  trough:     { kind: 'decor', occ: false, g: 'm', n: 'abreuvoir',       pl: 'abreuvoirs',        sizes: [[1, 1], [2, 1]] },
-  bucket:     { kind: 'decor', occ: false, g: 'm', n: 'seau de poissons', pl: 'seaux de poissons', sizes: [[1, 1]] },
-  pool:       { kind: 'decor', occ: true,  g: 'm', n: 'bassin',          pl: 'bassins',           on: 'dans', sizes: [[2, 1], [2, 2]] },
-  perch:      { kind: 'decor', occ: false, g: 'm', n: 'perchoir',        pl: 'perchoirs',         sizes: [[1, 1]] },
-  kennel:     { kind: 'decor', occ: false, g: 'f', n: 'niche',           pl: 'niches',            sizes: [[1, 1]] },
-  monkeyrock: { kind: 'decor', occ: true,  g: 'm', n: 'rocher à singes', pl: 'rochers à singes',  on: 'sur', sizes: [[1, 1]] },
 };
 
 function unknown(W, H) {
